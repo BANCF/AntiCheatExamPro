@@ -350,16 +350,25 @@ class ServerStore {
     let calculatedScore = 0;
     let earnedPoints = 0;
     let totalPossiblePoints = 0;
+    let correctAnswersCount = 0;
+    let perQuestionScores: Record<string, number> = {};
+    let perQuestionMaxPoints: Record<string, number> = {};
 
     if (params.incomingRecord && typeof params.incomingRecord.calculated_score === 'number' && effectiveConfig.exam_mode !== 'pdf') {
       calculatedScore = params.incomingRecord.calculated_score;
       earnedPoints = params.incomingRecord.correct_points_earned ?? calculatedScore;
-      totalPossiblePoints = params.incomingRecord.max_possible_points ?? originalQuestions.length;
+      totalPossiblePoints = params.incomingRecord.max_possible_points ?? (effectiveConfig.total_questions_to_pick || originalQuestions.length);
+      correctAnswersCount = params.incomingRecord.correct_answers_count ?? 0;
+      perQuestionScores = params.incomingRecord.per_question_scores ?? {};
+      perQuestionMaxPoints = params.incomingRecord.per_question_max_points ?? {};
     } else {
       const res = calculateExamScore(params.answers, originalQuestions, effectiveConfig);
       calculatedScore = res.calculatedScore;
       earnedPoints = res.earnedPoints;
       totalPossiblePoints = res.totalPossiblePoints;
+      correctAnswersCount = res.correctAnswersCount;
+      perQuestionScores = res.perQuestionScores;
+      perQuestionMaxPoints = res.perQuestionMaxPoints;
     }
 
     const submitTime = new Date().toISOString();
@@ -383,9 +392,12 @@ class ServerStore {
       violations_log: params.violationsLog,
       student_answers: params.answers,
       calculated_score: calculatedScore,
-      total_questions: params.incomingRecord?.total_questions ?? (effectiveConfig.exam_mode === 'pdf' ? totalPossiblePoints : originalQuestions.length),
+      total_questions: params.incomingRecord?.total_questions ?? (effectiveConfig.exam_mode === 'pdf' ? totalPossiblePoints : (effectiveConfig.total_questions_to_pick || originalQuestions.length)),
       correct_points_earned: earnedPoints,
-      max_possible_points: params.incomingRecord?.max_possible_points ?? totalPossiblePoints
+      max_possible_points: params.incomingRecord?.max_possible_points ?? totalPossiblePoints,
+      correct_answers_count: correctAnswersCount,
+      per_question_scores: perQuestionScores,
+      per_question_max_points: perQuestionMaxPoints
     };
 
     // Deduplicate: replace any existing record with same submission_id or same student + class + assigned_code

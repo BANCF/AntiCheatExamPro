@@ -317,6 +317,9 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
           true_false_points: examFormTrueFalsePoints
         }
       };
+      delete (updatedConfig as any).pdf_answer_key;
+      delete (updatedConfig as any).pdf_url;
+      delete (updatedConfig as any).pdf_filename;
     } else {
       // Default / Inherit from global config
       updatedConfig = {

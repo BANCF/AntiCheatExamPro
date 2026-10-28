@@ -5276,7 +5276,10 @@ function calculateExamScore(studentAnswers, originalQuestions, configOrKey) {
   const perQuestionScores = {};
   const perQuestionMaxPoints = {};
   let correctAnswersCount = 0;
-  const isPdf = configOrKey && "exam_mode" in configOrKey && configOrKey.exam_mode === "pdf" || configOrKey && "pdf_answer_key" in configOrKey && Boolean(configOrKey.pdf_answer_key) || configOrKey && !("exam_mode" in configOrKey) && !("title" in configOrKey) && Object.keys(configOrKey).length > 0 && typeof Object.values(configOrKey)[0] === "string";
+  const isRawKeyMap = Boolean(
+    configOrKey && !("exam_mode" in configOrKey) && !("title" in configOrKey) && !("distribution" in configOrKey) && Object.keys(configOrKey).length > 0 && typeof Object.values(configOrKey)[0] === "string"
+  );
+  const isPdf = configOrKey && "exam_mode" in configOrKey ? configOrKey.exam_mode === "pdf" : Boolean(configOrKey && "pdf_answer_key" in configOrKey && configOrKey.pdf_answer_key && Object.keys(configOrKey.pdf_answer_key).length > 0) || isRawKeyMap;
   if (isPdf) {
     let answerKey = {};
     let totalQ = 40;
@@ -5317,13 +5320,24 @@ function calculateExamScore(studentAnswers, originalQuestions, configOrKey) {
       perQuestionMaxPoints
     };
   }
-  const config = configOrKey && "exam_id" in configOrKey ? configOrKey : {};
+  const config = configOrKey && typeof configOrKey === "object" && !isRawKeyMap ? configOrKey : {};
   let questionsToScore = originalQuestions;
   const answeredKeys = Object.keys(studentAnswers);
-  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length && originalQuestions.length > 50) {
+  const expectedTotalQuestions = Number(config.total_questions_to_pick) || 0;
+  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length) {
     const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
     if (matchedOnly.length > 0) {
-      questionsToScore = matchedOnly;
+      if (expectedTotalQuestions > 0 && expectedTotalQuestions < originalQuestions.length) {
+        if (matchedOnly.length >= expectedTotalQuestions) {
+          questionsToScore = matchedOnly.slice(0, expectedTotalQuestions);
+        } else {
+          const matchedIds = new Set(matchedOnly.map((q) => q.id));
+          const remainingPool = originalQuestions.filter((q) => !matchedIds.has(q.id));
+          questionsToScore = [...matchedOnly, ...remainingPool.slice(0, expectedTotalQuestions - matchedOnly.length)];
+        }
+      } else if (originalQuestions.length > 30 && matchedOnly.length <= 40) {
+        questionsToScore = matchedOnly;
+      }
     }
   }
   const scQuestions = questionsToScore.filter((q) => q.type === "single_choice");
@@ -5461,18 +5475,21 @@ async function handler(req, res) {
     const examId = matchedClass?.id || config.exam_id;
     const examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
     let finalRecord;
-    if (incomingRecord && incomingRecord.submission_id && typeof incomingRecord.calculated_score === "number" && effectiveConfig.exam_mode !== "pdf") {
+    if (incomingRecord && incomingRecord.submission_id && typeof incomingRecord.calculated_score === "number" && incomingRecord.calculated_score > 0 && effectiveConfig.exam_mode !== "pdf") {
       finalRecord = {
         ...incomingRecord,
         exam_id: incomingRecord.exam_id || examId,
-        exam_title: incomingRecord.exam_title || examTitle
+        exam_title: incomingRecord.exam_title || examTitle,
+        correct_answers_count: incomingRecord.correct_answers_count ?? incomingRecord.correct_points_earned,
+        per_question_scores: incomingRecord.per_question_scores || {},
+        per_question_max_points: incomingRecord.per_question_max_points || {}
       };
     } else {
       const scoreRes = calculateExamScore(targetAnswers, bank, effectiveConfig);
       const calculatedScore = scoreRes.calculatedScore;
       const earnedPoints = scoreRes.earnedPoints;
       const totalPossiblePoints = scoreRes.totalPossiblePoints;
-      const totalQ = scoreRes.totalQuestions || Object.keys(targetAnswers).length || 10;
+      const totalQ = scoreRes.totalQuestions || incomingRecord?.total_questions || Object.keys(targetAnswers).length || 10;
       const submitTime = incomingRecord?.submit_time || (/* @__PURE__ */ new Date()).toISOString();
       const startTime = incomingRecord?.start_time || submitTime;
       if (incomingRecord && incomingRecord.submission_id) {

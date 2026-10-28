@@ -74,13 +74,17 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       incomingRecord &&
       incomingRecord.submission_id &&
       typeof incomingRecord.calculated_score === 'number' &&
+      incomingRecord.calculated_score > 0 &&
       effectiveConfig.exam_mode !== 'pdf'
     ) {
       // Client has already computed accurate score based on picked randomized variant
       finalRecord = {
         ...incomingRecord,
         exam_id: incomingRecord.exam_id || examId,
-        exam_title: incomingRecord.exam_title || examTitle
+        exam_title: incomingRecord.exam_title || examTitle,
+        correct_answers_count: incomingRecord.correct_answers_count ?? incomingRecord.correct_points_earned,
+        per_question_scores: incomingRecord.per_question_scores || {},
+        per_question_max_points: incomingRecord.per_question_max_points || {}
       };
     } else {
       // Calculate / validate score on server using effectiveConfig (handles class PDF answer key & Bank)
@@ -88,7 +92,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       const calculatedScore = scoreRes.calculatedScore;
       const earnedPoints = scoreRes.earnedPoints;
       const totalPossiblePoints = scoreRes.totalPossiblePoints;
-      const totalQ = scoreRes.totalQuestions || Object.keys(targetAnswers).length || 10;
+      const totalQ = scoreRes.totalQuestions || (incomingRecord?.total_questions) || Object.keys(targetAnswers).length || 10;
 
       const submitTime = incomingRecord?.submit_time || new Date().toISOString();
       const startTime = incomingRecord?.start_time || submitTime;

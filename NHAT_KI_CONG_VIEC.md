@@ -389,5 +389,34 @@
 
 ---
 
-*Nhật ký được cập nhật lần cuối vào: 23/10/2026 bởi Đội ngũ Phát triển AntiCheatExamPro.*
+## 🚀 10. KHẮC PHỤC TRIỆT ĐỂ SỰ CỐ CHẤM ĐIỂM 0.00 & TÍNH NĂNG CHẤM LẠI TOÀN BỘ ĐIỂM (28/10/2026)
+
+### 📌 Nguyên nhân sự cố:
+1. **Lỗi nhận diện chế độ thi (`isPdf`) trong `calculateExamScore` (`src/utils/randomEngine.ts`):**
+   - Biểu thức nhận diện dùng toán tử `||` kèm kiểm tra `Boolean(configOrKey.pdf_answer_key)`.
+   - Trong JS, object rỗng `{}` luôn trả về `true`. Khi lớp học hoặc đề thi chung có `pdf_answer_key: {}`, dù `exam_mode: 'bank'`, hệ thống vẫn bị ép sang chế độ PDF.
+   - Nhánh PDF chấm theo key số `"1"`, `"2"` trong khi đáp án học sinh thi ngân hàng có key là ID câu hỏi (`q_tin6_ot_7`...), dẫn đến 100% học sinh bị tính ra **0.00 điểm (0 câu đúng)** dù câu trả lời hiển thị là ĐÚNG.
+2. **Thiếu các trường điểm chi tiết ở backend (`server/store.ts` & `api_src/exam/submit.ts`):**
+   - Các trường `correct_answers_count`, `per_question_scores`, `per_question_max_points` bị thiếu khi lưu bản ghi nộp bài.
+
+### 🛠️ Các giải pháp đã triển khai & hoàn thành:
+1. **Sửa hàm tính điểm `calculateExamScore` (`src/utils/randomEngine.ts`):**
+   - Ưu tiên tuyệt đối `config.exam_mode === 'bank'` để không bao giờ bị ép sang nhánh PDF.
+   - Chỉ nhận diện PDF khi `exam_mode === 'pdf'` hoặc có `pdf_answer_key` chứa dữ liệu thực (`length > 0`).
+   - Tối ưu bộ lọc câu hỏi `questionsToScore` bảo đảm chia điểm đúng chuẩn cho số câu của đề thi (VD: 40 câu trắc nghiệm đơn $\to$ 0.25đ/câu).
+2. **Bổ sung tính năng "⚡ Chấm lại toàn bộ bài thi" (Recalculate Grades) trong `GradebookTab.tsx`:**
+   - Nút bấm `⚡ Chấm lại điểm` trên thanh công cụ Bảng điểm giúp giáo viên quét lại toàn bộ bài đã nộp, đối chiếu với ngân hàng và cập nhật lại điểm số chuẩn xác (lưu vào cả LocalStorage và Server API).
+   - Banner cảnh báo thông minh tự động xuất hiện khi phát hiện bài thi có đáp án nhưng bị điểm 0.00, kèm nút bấm 1 click để sửa điểm ngay.
+   - Modal xem bài làm tự động tính điểm real-time khi mở, hiển thị đúng điểm từng câu (`✓ ĐÚNG (+0.25đ)` thay vì `(+0.00đ)`).
+3. **Dọn dẹp thuộc tính PDF khi lưu đề Ngân Hàng:**
+   - Dọn sạch `pdf_answer_key`, `pdf_url` trong `ClassManagementTab.tsx` và `ExamConfigTab.tsx` khi chọn `exam_mode: 'bank'`.
+4. **Đồng bộ Backend Server & Vercel Serverless Functions:**
+   - Cập nhật `server/store.ts` và `api_src/exam/submit.ts`.
+   - Đóng gói (Build) thành công toàn bộ 9 serverless functions trong `api/` bằng `esbuild`.
+   - Build production bundle `dist/` thành công không có lỗi type hay linting.
+
+---
+
+*Nhật ký được cập nhật lần cuối vào: 28/10/2026 bởi Đội ngũ Phát triển AntiCheatExamPro.*
+
 

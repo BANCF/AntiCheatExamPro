@@ -247,11 +247,23 @@ export function calculateExamScore(
   const perQuestionMaxPoints: Record<string, number> = {};
   let correctAnswersCount = 0;
 
-  // Check if PDF exam mode
+  // 1. Phân biệt chính xác chế độ PDF và Ngân hàng (Bank)
+  const isRawKeyMap = Boolean(
+    configOrKey &&
+    !('exam_mode' in configOrKey) &&
+    !('title' in configOrKey) &&
+    !('distribution' in configOrKey) &&
+    Object.keys(configOrKey).length > 0 &&
+    typeof Object.values(configOrKey)[0] === 'string'
+  );
+
   const isPdf =
-    (configOrKey && 'exam_mode' in configOrKey && configOrKey.exam_mode === 'pdf') ||
-    (configOrKey && 'pdf_answer_key' in configOrKey && Boolean(configOrKey.pdf_answer_key)) ||
-    (configOrKey && !('exam_mode' in configOrKey) && !('title' in configOrKey) && Object.keys(configOrKey).length > 0 && typeof Object.values(configOrKey)[0] === 'string');
+    configOrKey && 'exam_mode' in configOrKey
+      ? configOrKey.exam_mode === 'pdf'
+      : (
+          Boolean(configOrKey && 'pdf_answer_key' in configOrKey && configOrKey.pdf_answer_key && Object.keys(configOrKey.pdf_answer_key).length > 0) ||
+          isRawKeyMap
+        );
 
   if (isPdf) {
     let answerKey: Record<string, string> = {};
@@ -305,16 +317,28 @@ export function calculateExamScore(
   }
 
   // --- BANK EXAM MODE: PHÂN BỔ ĐIỂM THEO TỪNG PHẦN ---
-  const config = (configOrKey && 'exam_id' in configOrKey ? configOrKey : {}) as Partial<ExamConfig>;
+  const config = (configOrKey && typeof configOrKey === 'object' && !isRawKeyMap ? configOrKey : {}) as Partial<ExamConfig>;
 
   // Defensive filtering: If originalQuestions was accidentally passed full bank (e.g. 105 items),
-  // filter down to only the questions that appear in student answers or match expected count
+  // filter down to only the questions that belong to this student's exam
   let questionsToScore = originalQuestions;
   const answeredKeys = Object.keys(studentAnswers);
-  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length && originalQuestions.length > 50) {
+  const expectedTotalQuestions = Number(config.total_questions_to_pick) || 0;
+
+  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length) {
     const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
     if (matchedOnly.length > 0) {
-      questionsToScore = matchedOnly;
+      if (expectedTotalQuestions > 0 && expectedTotalQuestions < originalQuestions.length) {
+        if (matchedOnly.length >= expectedTotalQuestions) {
+          questionsToScore = matchedOnly.slice(0, expectedTotalQuestions);
+        } else {
+          const matchedIds = new Set(matchedOnly.map((q) => q.id));
+          const remainingPool = originalQuestions.filter((q) => !matchedIds.has(q.id));
+          questionsToScore = [...matchedOnly, ...remainingPool.slice(0, expectedTotalQuestions - matchedOnly.length)];
+        }
+      } else if (originalQuestions.length > 30 && matchedOnly.length <= 40) {
+        questionsToScore = matchedOnly;
+      }
     }
   }
 

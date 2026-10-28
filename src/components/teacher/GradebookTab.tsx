@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { SubmissionRecord, Question, ClassRoom } from '../../types/exam';
+import { SubmissionRecord, Question, ClassRoom, ExamConfig } from '../../types/exam';
 import { exportGradebookToExcel } from '../../utils/excelHelper';
 import { fetchSubmissionsApi } from '../../services/api';
-import { getStoredSubmissions } from '../../utils/storage';
+import { getStoredSubmissions, saveSubmissions, getStoredExamConfig } from '../../utils/storage';
+import { calculateExamScore } from '../../utils/randomEngine';
 import { getSocket } from '../../services/socket';
 import { MathRenderer } from '../common/MathRenderer';
 import {
@@ -290,6 +291,71 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
     exportGradebookToExcel(sortedSubmissions, `${examTitle}_${scopeLabel}`);
   };
 
+  // Check if there are any submissions with 0 score but non-empty answers (affected by scoring bug)
+  const hasZeroScoreAnomaly = useMemo(() => {
+    return submissions.some(
+      (s) => s.calculated_score === 0 && Object.keys(s.student_answers || {}).length > 0
+    );
+  }, [submissions]);
+
+  // Recalculate grades for all submissions using updated calculation logic
+  const handleRecalculateAllSubmissions = async () => {
+    if (submissions.length === 0) return;
+    setIsRefreshing(true);
+    showToast('⚡ Đang chấm lại toàn bộ bài thi theo đáp án chuẩn...');
+
+    const globalConfig = getStoredExamConfig();
+
+    const recalculatedList = submissions.map((sub) => {
+      const matchedClass = classes.find(
+        (c) => c.code.trim().toUpperCase() === sub.student_class.trim().toUpperCase()
+      );
+      const classCfg = matchedClass?.examConfig || {};
+      const effectiveTotal = classCfg.total_questions_to_pick ?? (sub.total_questions || 40);
+
+      const effectiveConfig: ExamConfig = {
+        ...globalConfig,
+        ...classCfg,
+        title: matchedClass?.examTitle || sub.exam_title || globalConfig.title,
+        duration_minutes: classCfg.duration_minutes || globalConfig.duration_minutes,
+        total_questions_to_pick: effectiveTotal,
+        distribution: classCfg.distribution || globalConfig.distribution
+      };
+
+      const scoreRes = calculateExamScore(sub.student_answers, bank, effectiveConfig);
+
+      return {
+        ...sub,
+        calculated_score: scoreRes.calculatedScore,
+        correct_points_earned: scoreRes.earnedPoints,
+        max_possible_points: scoreRes.totalPossiblePoints,
+        total_questions: scoreRes.totalQuestions || sub.total_questions,
+        correct_answers_count: scoreRes.correctAnswersCount,
+        per_question_scores: scoreRes.perQuestionScores,
+        per_question_max_points: scoreRes.perQuestionMaxPoints
+      };
+    });
+
+    setSubmissions(recalculatedList);
+    saveSubmissions(recalculatedList);
+
+    // Sync recalculated submissions to server in background
+    try {
+      await Promise.all(
+        recalculatedList.map((rec) =>
+          fetch('/api/submissions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(rec)
+          }).catch(() => null)
+        )
+      );
+    } catch {}
+
+    setIsRefreshing(false);
+    showToast(`✅ Đã chấm lại thành công ${recalculatedList.length} bài thi! Điểm số đã được khôi phục chính xác.`);
+  };
+
   // Helper to resolve question details for modal
   const resolveExamQuestionsForSubmission = (sub: SubmissionRecord) => {
     const matchedClass = classes.find(
@@ -300,6 +366,36 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
 
     return { isPdf, pdfKey };
   };
+
+  // Auto compute display score if submission has 0 score anomaly
+  const displayScore = useMemo(() => {
+    if (!selectedSubmission) return null;
+    if (selectedSubmission.calculated_score > 0 || Object.keys(selectedSubmission.student_answers || {}).length === 0) {
+      return null;
+    }
+    const matchedClass = classes.find(
+      (c) => c.code.trim().toUpperCase() === selectedSubmission.student_class.trim().toUpperCase()
+    );
+    const globalConfig = getStoredExamConfig();
+    const classCfg = matchedClass?.examConfig || {};
+    const effectiveTotal = classCfg.total_questions_to_pick ?? (selectedSubmission.total_questions || 40);
+    const effectiveConfig: ExamConfig = {
+      ...globalConfig,
+      ...classCfg,
+      title: matchedClass?.examTitle || selectedSubmission.exam_title || globalConfig.title,
+      duration_minutes: classCfg.duration_minutes || globalConfig.duration_minutes,
+      total_questions_to_pick: effectiveTotal,
+      distribution: classCfg.distribution || globalConfig.distribution
+    };
+    const res = calculateExamScore(selectedSubmission.student_answers, bank, effectiveConfig);
+    return {
+      calculatedScore: res.calculatedScore,
+      earnedPoints: res.earnedPoints,
+      maxPossiblePoints: res.totalPossiblePoints,
+      correctCount: res.correctAnswersCount,
+      totalQuestions: res.totalQuestions || selectedSubmission.total_questions
+    };
+  }, [selectedSubmission, classes, bank]);
 
   return (
     <div className="space-y-6">
@@ -335,6 +431,32 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
           </button>
         </div>
       </div>
+
+      {/* ⚠️ CẢNH BÁO PHÁT HIỆN BÀI THI CHƯA ĐƯỢC CHẤM ĐIỂM (0.00đ) */}
+      {hasZeroScoreAnomaly && (
+        <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-amber-100 text-amber-700 shrink-0">
+              <AlertTriangle className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="font-bold block text-sm">Phát hiện bài thi học sinh đã nộp nhưng bị chấm 0.00 điểm!</span>
+              <span className="text-xs text-amber-800">
+                Toàn bộ đáp án của học sinh vẫn được lưu đầy đủ 100%. Hãy bấm nút bên cạnh để hệ thống tự động chấm lại điểm chuẩn xác cho học sinh.
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleRecalculateAllSubmissions}
+            disabled={isRefreshing}
+            className="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-sm transition-all shrink-0 disabled:opacity-50"
+          >
+            <Sparkles className="w-4 h-4 text-white" />
+            <span>⚡ Chấm Lại Toàn Bộ Điểm Ngay</span>
+          </button>
+        </div>
+      )}
 
       {/* Active Filter Clear Banner */}
       {selectedClass !== 'all' && (
@@ -646,6 +768,17 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
 
           <button
             type="button"
+            onClick={handleRecalculateAllSubmissions}
+            disabled={isRefreshing || submissions.length === 0}
+            className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-amber-300 disabled:opacity-40"
+            title="Chấm lại điểm số cho toàn bộ các bài thi đã nộp theo ngân hàng và đáp án chuẩn"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <span>⚡ Chấm lại điểm</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleTriggerDeduplicate}
             className="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-purple-200"
             title="Tự động lọc và loại bỏ các bài nộp trùng lặp của cùng một học sinh"
@@ -904,17 +1037,17 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
               <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
                 <span className="text-[11px] text-indigo-700 font-medium block">Điểm số (Thang 10)</span>
                 <span className="text-2xl font-black text-indigo-900 font-mono">
-                  {selectedSubmission.calculated_score.toFixed(2)}
+                  {(displayScore ? displayScore.calculatedScore : selectedSubmission.calculated_score).toFixed(2)}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
                 <span className="text-[11px] text-slate-600 font-medium block">Điểm đạt (Thang 10)</span>
                 <span className="text-base font-bold text-slate-800 font-mono">
-                  {(selectedSubmission.correct_points_earned !== undefined ? selectedSubmission.correct_points_earned : selectedSubmission.calculated_score).toFixed(2)} /{' '}
-                  {(selectedSubmission.max_possible_points ?? 10.0).toFixed(1)}
+                  {(displayScore ? displayScore.earnedPoints : (selectedSubmission.correct_points_earned !== undefined && selectedSubmission.correct_points_earned > 0 ? selectedSubmission.correct_points_earned : selectedSubmission.calculated_score)).toFixed(2)} /{' '}
+                  {(displayScore ? displayScore.maxPossiblePoints : (selectedSubmission.max_possible_points ?? 10.0)).toFixed(1)}
                 </span>
                 <span className="text-[10px] text-emerald-700 block mt-0.5 font-sans font-semibold">
-                  ({selectedSubmission.correct_answers_count ?? selectedSubmission.correct_points_earned ?? '?'} / {selectedSubmission.total_questions} câu đúng)
+                  ({displayScore ? displayScore.correctCount : (selectedSubmission.correct_answers_count ?? selectedSubmission.correct_points_earned ?? '?')} / {displayScore ? displayScore.totalQuestions : selectedSubmission.total_questions} câu đúng)
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
@@ -1074,12 +1207,12 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
                           const correctOpt = matchedQuestion.options.find((opt) => opt.is_correct);
                           const isCorrect = studentAnswer === correctOpt?.id;
                           const isSkipped = !studentAnswer;
-                          const qEarned = selectedSubmission.per_question_scores?.[qId] !== undefined
-                            ? selectedSubmission.per_question_scores[qId]
-                            : (isCorrect ? (selectedSubmission.calculated_score / Math.max(1, selectedSubmission.total_questions)) : 0);
-                          const qMax = selectedSubmission.per_question_max_points?.[qId] !== undefined
+                          const qMax = selectedSubmission.per_question_max_points?.[qId] !== undefined && selectedSubmission.per_question_max_points[qId] > 0
                             ? selectedSubmission.per_question_max_points[qId]
                             : ((selectedSubmission.max_possible_points || 10.0) / Math.max(1, selectedSubmission.total_questions));
+                          const qEarned = selectedSubmission.per_question_scores?.[qId] !== undefined && selectedSubmission.per_question_scores[qId] > 0
+                            ? selectedSubmission.per_question_scores[qId]
+                            : (isCorrect ? qMax : 0);
 
                           return (
                             <div

@@ -194,9 +194,15 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
       ...formData,
       exam_mode: examMode,
       total_questions_to_pick: totalCalculated,
-      pdf_total_questions: pdfQuestionCount,
-      pdf_answer_key: formData.pdf_answer_key || {}
+      pdf_total_questions: examMode === 'pdf' ? pdfQuestionCount : undefined,
+      pdf_answer_key: examMode === 'pdf' ? (formData.pdf_answer_key || {}) : undefined
     };
+
+    if (examMode !== 'pdf') {
+      delete (updated as any).pdf_answer_key;
+      delete (updated as any).pdf_url;
+      delete (updated as any).pdf_filename;
+    }
 
     onSaveConfig(updated);
 
