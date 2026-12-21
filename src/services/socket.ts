@@ -29,11 +29,17 @@ class SafeMockSocket {
 
 export function getSocket(): Socket {
   if (!socket) {
-    const isVercel = typeof window !== 'undefined' && window.location.hostname.includes('vercel.app');
     const customUrl = import.meta.env.VITE_API_URL;
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    const isLocalHost =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.startsWith('192.168.') ||
+      host.startsWith('10.') ||
+      host.startsWith('172.');
 
-    // On Vercel without a dedicated external WebSocket server, use SafeMockSocket to avoid 404 poll storm
-    if (isVercel && !customUrl) {
+    // On serverless / non-local hosts without a dedicated external WebSocket server, use SafeMockSocket to avoid poll storms
+    if (!isLocalHost && !customUrl) {
       socket = (new SafeMockSocket() as unknown) as Socket;
       return socket;
     }

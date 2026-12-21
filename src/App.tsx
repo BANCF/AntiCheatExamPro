@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef, Suspense, lazy } from 'react';
 import {
   Question,
   ExamConfig,
@@ -27,12 +27,34 @@ import {
 } from './utils/storage';
 import { DEFAULT_CLASSES } from './data/defaultClasses';
 import { generateAllExamVariants, generateStudentExam, buildSubmissionRecord } from './utils/randomEngine';
-import { TeacherConsole } from './components/teacher/TeacherConsole';
 import { ExamLobby } from './components/student/ExamLobby';
-import { ExamRunner } from './components/student/ExamRunner';
-import { ExamCompleted } from './components/student/ExamCompleted';
-import { TeacherLoginModal } from './components/teacher/TeacherLoginModal';
-import { Shield, GraduationCap, Lock, LogOut } from 'lucide-react';
+import { Shield, GraduationCap, Lock, LogOut, Loader2 } from 'lucide-react';
+
+const TeacherConsole = lazy(() =>
+  import('./components/teacher/TeacherConsole').then((m) => ({ default: m.TeacherConsole }))
+);
+const ExamRunner = lazy(() =>
+  import('./components/student/ExamRunner').then((m) => ({ default: m.ExamRunner }))
+);
+const ExamCompleted = lazy(() =>
+  import('./components/student/ExamCompleted').then((m) => ({ default: m.ExamCompleted }))
+);
+const TeacherLoginModal = lazy(() =>
+  import('./components/teacher/TeacherLoginModal').then((m) => ({ default: m.TeacherLoginModal }))
+);
+
+function getSubmissionsFingerprint(list: SubmissionRecord[]): string {
+  return list
+    .map((s) => `${s.submission_id}:${s.submit_time}:${s.calculated_score}:${s.violation_count}`)
+    .join('|');
+}
+
+const ViewLoadingFallback = () => (
+  <div className="flex-1 flex items-center justify-center p-12 text-slate-600 text-sm font-semibold gap-2">
+    <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+    <span>Đang tải giao diện...</span>
+  </div>
+);
 import {
   fetchQuestionBank,
   saveQuestionBankApi,
@@ -115,33 +137,18 @@ export function App() {
     submitTime: string;
   } | null>(null);
 
-  // Fetch initial data from backend API
-  useEffect(() => {
-    fetchQuestionBank().then((serverBank) => {
-      if (serverBank && serverBank.length > 0) {
-        setBank(serverBank);
-        saveQuestionBank(serverBank);
-      }
-    });
+  const isPollingSubmissionsRef = useRef(false);
 
+  // Fetch ONLY lightweight lobby data on initial mount (classes + config)
+  useEffect(() => {
     fetchExamConfig().then((serverConfig) => {
       if (serverConfig && serverConfig.title) {
-        setConfig(serverConfig);
-        saveExamConfig(serverConfig);
-      }
-    });
-
-    fetchSubmissionsApi().then((serverSubmissions) => {
-      if (serverSubmissions && Array.isArray(serverSubmissions)) {
-        setSubmissions((prev) => {
-          const map = new Map<string, SubmissionRecord>();
-          prev.forEach((s) => map.set(s.submission_id, s));
-          serverSubmissions.forEach((s) => map.set(s.submission_id, s));
-          const merged = Array.from(map.values()).sort(
-            (a, b) => new Date(b.submit_time).getTime() - new Date(a.submit_time).getTime()
-          );
-          saveSubmissions(merged);
-          return merged;
+        setConfig((prev) => {
+          const prevJson = JSON.stringify(prev);
+          const nextJson = JSON.stringify(serverConfig);
+          if (prevJson === nextJson) return prev;
+          saveExamConfig(serverConfig);
+          return serverConfig;
         });
       }
     });
@@ -159,12 +166,48 @@ export function App() {
             }
           });
           const merged = Array.from(map.values());
+          if (JSON.stringify(prev) === JSON.stringify(merged)) return prev;
           saveStoredClasses(merged);
           return merged;
         });
       }
     });
   }, []);
+
+  // Fetch heavy question bank & submissions only when authenticated in teacher mode
+  useEffect(() => {
+    if (appMode !== 'teacher' || !isTeacherAuthenticated) return;
+
+    fetchQuestionBank().then((serverBank) => {
+      if (serverBank && serverBank.length > 0) {
+        setBank((prev) => {
+          const prevIds = prev.map((q) => q.id).join(',');
+          const nextIds = serverBank.map((q) => q.id).join(',');
+          if (prev.length === serverBank.length && prevIds === nextIds) return prev;
+          saveQuestionBank(serverBank);
+          return serverBank;
+        });
+      }
+    });
+
+    fetchSubmissionsApi().then((serverSubmissions) => {
+      if (serverSubmissions && Array.isArray(serverSubmissions)) {
+        setSubmissions((prev) => {
+          const map = new Map<string, SubmissionRecord>();
+          prev.forEach((s) => map.set(s.submission_id, s));
+          serverSubmissions.forEach((s) => map.set(s.submission_id, s));
+          const merged = Array.from(map.values()).sort(
+            (a, b) => new Date(b.submit_time).getTime() - new Date(a.submit_time).getTime()
+          );
+          if (getSubmissionsFingerprint(prev) === getSubmissionsFingerprint(merged)) {
+            return prev;
+          }
+          saveSubmissions(merged);
+          return merged;
+        });
+      }
+    });
+  }, [appMode, isTeacherAuthenticated]);
 
   // Cross-tab synchronization via storage events (ensures new class / submission is instantly reflected across tabs)
   useEffect(() => {
@@ -186,31 +229,40 @@ export function App() {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
-  // Background polling (every 3s) for submissions when in teacher mode to guarantee instant gradebook updates
+  // Background polling (every 10s, only when tab is visible) for submissions in teacher mode
   useEffect(() => {
-    if (appMode !== 'teacher') return;
+    if (appMode !== 'teacher' || !isTeacherAuthenticated) return;
     const pollInterval = setInterval(() => {
-      fetchSubmissionsApi().then((remote) => {
-        if (remote && Array.isArray(remote)) {
-          setSubmissions((prev) => {
-            const map = new Map<string, SubmissionRecord>();
-            prev.forEach((s) => map.set(s.submission_id, s));
-            remote.forEach((s) => map.set(s.submission_id, s));
-            getStoredSubmissions().forEach((s) => map.set(s.submission_id, s));
-            const merged = Array.from(map.values()).sort(
-              (a, b) => new Date(b.submit_time).getTime() - new Date(a.submit_time).getTime()
-            );
-            saveSubmissions(merged);
-            return merged;
-          });
-        }
-      });
-    }, 3000);
+      if (document.visibilityState !== 'visible' || isPollingSubmissionsRef.current) return;
+      isPollingSubmissionsRef.current = true;
+      fetchSubmissionsApi()
+        .then((remote) => {
+          if (remote && Array.isArray(remote)) {
+            setSubmissions((prev) => {
+              const map = new Map<string, SubmissionRecord>();
+              prev.forEach((s) => map.set(s.submission_id, s));
+              remote.forEach((s) => map.set(s.submission_id, s));
+              const merged = Array.from(map.values()).sort(
+                (a, b) => new Date(b.submit_time).getTime() - new Date(a.submit_time).getTime()
+              );
+              if (getSubmissionsFingerprint(prev) === getSubmissionsFingerprint(merged)) {
+                return prev;
+              }
+              saveSubmissions(merged);
+              return merged;
+            });
+          }
+        })
+        .finally(() => {
+          isPollingSubmissionsRef.current = false;
+        });
+    }, 10000);
     return () => clearInterval(pollInterval);
-  }, [appMode]);
+  }, [appMode, isTeacherAuthenticated]);
 
-  // Real-time listener for submissions from remote students via WebSocket
+  // Real-time listener for submissions from remote students via WebSocket (teacher mode only)
   useEffect(() => {
+    if (appMode !== 'teacher' || !isTeacherAuthenticated) return;
     const socket = getSocket();
     const handleRemoteSubmitted = ({ submission }: { submission: SubmissionRecord }) => {
       setSubmissions((prev) => {
@@ -225,7 +277,7 @@ export function App() {
     return () => {
       socket.off('student:submitted', handleRemoteSubmitted);
     };
-  }, []);
+  }, [appMode, isTeacherAuthenticated]);
 
   // Sync state to local storage and server when changed
   const handleUpdateBank = (newBank: Question[]) => {
@@ -861,79 +913,81 @@ export function App() {
 
       {/* Main Content Router */}
       <div className="flex-1 flex flex-col">
-        {appMode === 'teacher' && isTeacherAuthenticated ? (
-          <TeacherConsole
-            bank={bank}
-            config={config}
-            submissions={submissions}
-            classes={classes}
-            currentTeacher={currentTeacher}
-            onUpdateBank={handleUpdateBank}
-            onUpdateConfig={handleUpdateConfig}
-            onSaveClass={handleSaveClass}
-            onDeleteClass={handleDeleteClass}
-            onClearSubmissions={handleClearSubmissions}
-            onDeleteSubmission={handleDeleteSubmission}
-            onDeduplicateSubmissions={handleDeduplicateSubmissions}
-            onAddSampleSubmissions={handleAddSampleSubmissions}
-            onLaunchStudentExam={(classItem) => {
-              if (classItem) {
-                setTargetClassCode(classItem.code);
-              }
-              setAppMode('student');
-              sessionStorage.setItem('anticheat_app_mode', 'student');
-              setStudentFlow('lobby');
-              try {
-                const url = new URL(window.location.href);
-                url.searchParams.delete('mode');
-                if (classItem) url.searchParams.set('class', classItem.code);
-                window.history.replaceState({}, '', url.toString());
-              } catch {}
-            }}
-            onLogoutTeacher={handleTeacherLogout}
-            onSwitchTeacher={handleSwitchTeacher}
-          />
-        ) : (
-          <>
-            {studentFlow === 'lobby' && (
-              <ExamLobby
-                config={config}
-                classes={classes}
-                initialClassCode={targetClassCode}
-                onStartExam={handleStartExam}
-              />
-            )}
+        <Suspense fallback={<ViewLoadingFallback />}>
+          {appMode === 'teacher' && isTeacherAuthenticated ? (
+            <TeacherConsole
+              bank={bank}
+              config={config}
+              submissions={submissions}
+              classes={classes}
+              currentTeacher={currentTeacher}
+              onUpdateBank={handleUpdateBank}
+              onUpdateConfig={handleUpdateConfig}
+              onSaveClass={handleSaveClass}
+              onDeleteClass={handleDeleteClass}
+              onClearSubmissions={handleClearSubmissions}
+              onDeleteSubmission={handleDeleteSubmission}
+              onDeduplicateSubmissions={handleDeduplicateSubmissions}
+              onAddSampleSubmissions={handleAddSampleSubmissions}
+              onLaunchStudentExam={(classItem) => {
+                if (classItem) {
+                  setTargetClassCode(classItem.code);
+                }
+                setAppMode('student');
+                sessionStorage.setItem('anticheat_app_mode', 'student');
+                setStudentFlow('lobby');
+                try {
+                  const url = new URL(window.location.href);
+                  url.searchParams.delete('mode');
+                  if (classItem) url.searchParams.set('class', classItem.code);
+                  window.history.replaceState({}, '', url.toString());
+                } catch {}
+              }}
+              onLogoutTeacher={handleTeacherLogout}
+              onSwitchTeacher={handleSwitchTeacher}
+            />
+          ) : (
+            <>
+              {studentFlow === 'lobby' && (
+                <ExamLobby
+                  config={config}
+                  classes={classes}
+                  initialClassCode={targetClassCode}
+                  onStartExam={handleStartExam}
+                />
+              )}
 
-            {studentFlow === 'running' && currentSession && (
-              <ExamRunner
-                config={currentSession.effectiveConfig || config}
-                attemptId={currentSession.attemptId}
-                studentName={currentSession.studentName}
-                studentClass={currentSession.studentClass}
-                assignedCode={currentSession.assignedCode}
-                questions={currentSession.sanitizedQuestions}
-                initialAnswers={currentSession.answers}
-                durationSeconds={currentSession.durationSeconds}
-                initialRemainingSeconds={currentSession.remainingSeconds}
-                startTime={currentSession.startTime}
-                onSubmit={handleSubmitExam}
-                onSaveProgress={handleSaveProgress}
-              />
-            )}
+              {studentFlow === 'running' && currentSession && (
+                <ExamRunner
+                  config={currentSession.effectiveConfig || config}
+                  attemptId={currentSession.attemptId}
+                  studentName={currentSession.studentName}
+                  studentClass={currentSession.studentClass}
+                  assignedCode={currentSession.assignedCode}
+                  questions={currentSession.sanitizedQuestions}
+                  initialAnswers={currentSession.answers}
+                  durationSeconds={currentSession.durationSeconds}
+                  initialRemainingSeconds={currentSession.remainingSeconds}
+                  startTime={currentSession.startTime}
+                  onSubmit={handleSubmitExam}
+                  onSaveProgress={handleSaveProgress}
+                />
+              )}
 
-            {studentFlow === 'completed' && completedReceipt && (
-              <ExamCompleted
-                studentName={completedReceipt.studentName}
-                studentClass={completedReceipt.studentClass}
-                assignedCode={completedReceipt.assignedCode}
-                status={completedReceipt.status}
-                submissionId={completedReceipt.submissionId}
-                submitTime={completedReceipt.submitTime}
-                onExit={handleExitCompleted}
-              />
-            )}
-          </>
-        )}
+              {studentFlow === 'completed' && completedReceipt && (
+                <ExamCompleted
+                  studentName={completedReceipt.studentName}
+                  studentClass={completedReceipt.studentClass}
+                  assignedCode={completedReceipt.assignedCode}
+                  status={completedReceipt.status}
+                  submissionId={completedReceipt.submissionId}
+                  submitTime={completedReceipt.submitTime}
+                  onExit={handleExitCompleted}
+                />
+              )}
+            </>
+          )}
+        </Suspense>
       </div>
 
       {/* Footer (Hidden during exam) */}
@@ -945,10 +999,12 @@ export function App() {
 
       {/* Teacher Authentication Gatekeeper Modal */}
       {isTeacherLoginOpen && (
-        <TeacherLoginModal
-          onSuccess={handleTeacherLoginSuccess}
-          onCancel={() => setIsTeacherLoginOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <TeacherLoginModal
+            onSuccess={handleTeacherLoginSuccess}
+            onCancel={() => setIsTeacherLoginOpen(false)}
+          />
+        </Suspense>
       )}
     </div>
   );

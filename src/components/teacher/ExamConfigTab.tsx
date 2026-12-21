@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { ExamConfig, Question, ClassRoom } from '../../types/exam';
-import { generateAllExamVariants } from '../../utils/randomEngine';
 import {
   Sliders,
   Save,
@@ -150,14 +149,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
       ? pdfQuestionCount
       : Number(formData.distribution.single_choice || 0) + Number(formData.distribution.true_false || 0);
 
-  // Pre-generate all official exam variants based on current configuration
-  const allVariants = useMemo(() => {
-    if (examMode === 'pdf') return [];
-    return generateAllExamVariants(bank, {
-      ...formData,
-      total_questions_to_pick: totalCalculated
-    });
-  }, [bank, formData, totalCalculated, examMode]);
+  const variantsCount = Math.max(12, formData.variants_count || 12);
 
   // Handle PDF file upload
   const handlePdfUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -301,7 +293,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
             {examMode === 'pdf' ? (
               <span>Chế độ: <strong>Đề Thi PDF Gốc + Phiếu Trả Lời Trắc Nghiệm</strong> (Giữ 100% đồ thị & công thức Toán, Lí, Hóa).</span>
             ) : (
-              <span>Động cơ Fisher-Yates sinh sẵn <strong>{allVariants.length} mã đề chuẩn</strong> từ ngân hàng câu hỏi.</span>
+              <span>Động cơ Fisher-Yates sinh sẵn <strong>{variantsCount} mã đề chuẩn</strong> từ ngân hàng câu hỏi.</span>
             )}
           </p>
 

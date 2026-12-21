@@ -1,12 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Question, ExamConfig, SubmissionRecord, TeacherAccount, ClassRoom } from '../../types/exam';
-import { QuestionBankTab } from './QuestionBankTab';
-import { ExamConfigTab } from './ExamConfigTab';
-import { GradebookTab } from './GradebookTab';
-import { LiveProctoringTab } from './LiveProctoringTab';
-import { TeacherManagementTab } from './TeacherManagementTab';
-import { ClassManagementTab } from './ClassManagementTab';
-import { Database, Sliders, Award, Sparkles, Play, Radio, Users, LogOut, BookOpen, School } from 'lucide-react';
+import { Database, Sliders, Award, Sparkles, Play, Radio, Users, LogOut, BookOpen, School, Loader2 } from 'lucide-react';
+
+const QuestionBankTab = lazy(() =>
+  import('./QuestionBankTab').then((m) => ({ default: m.QuestionBankTab }))
+);
+const ExamConfigTab = lazy(() =>
+  import('./ExamConfigTab').then((m) => ({ default: m.ExamConfigTab }))
+);
+const GradebookTab = lazy(() =>
+  import('./GradebookTab').then((m) => ({ default: m.GradebookTab }))
+);
+const LiveProctoringTab = lazy(() =>
+  import('./LiveProctoringTab').then((m) => ({ default: m.LiveProctoringTab }))
+);
+const TeacherManagementTab = lazy(() =>
+  import('./TeacherManagementTab').then((m) => ({ default: m.TeacherManagementTab }))
+);
+const ClassManagementTab = lazy(() =>
+  import('./ClassManagementTab').then((m) => ({ default: m.ClassManagementTab }))
+);
+
+const TabLoadingFallback = () => (
+  <div className="p-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center gap-2 text-slate-600 text-xs font-semibold">
+    <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+    <span>Đang tải dữ liệu...</span>
+  </div>
+);
 
 interface TeacherConsoleProps {
   bank: Question[];
@@ -186,7 +206,7 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
       </div>
 
       {/* Tab Panels */}
-      <div>
+      <Suspense fallback={<TabLoadingFallback />}>
         {activeTab === 'classes' && (
           <ClassManagementTab
             classes={classes}
@@ -235,7 +255,7 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
             onSwitchTeacher={onSwitchTeacher}
           />
         )}
-      </div>
+      </Suspense>
     </div>
   );
 };

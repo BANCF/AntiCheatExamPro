@@ -1,13 +1,13 @@
-import * as XLSX from 'xlsx';
 import { Question, SubmissionRecord, SingleChoiceQuestion, TrueFalseQuestion } from '../types/exam';
 
 /**
  * Export Gradebook to Excel (.xlsx)
  */
-export function exportGradebookToExcel(
+export async function exportGradebookToExcel(
   submissions: SubmissionRecord[],
   examTitle: string = 'Bang_Diem_Kiem_Tra'
-): void {
+): Promise<void> {
+  const XLSX = await import('xlsx');
   const dataRows = submissions.map((sub, index) => {
     const violationSummary = sub.violations_log.length > 0
       ? sub.violations_log.map((v, i) => `${i + 1}. [${v.type}] ${v.note || ''}`).join('; ')
@@ -58,7 +58,8 @@ export function exportGradebookToExcel(
 /**
  * Generate and download a sample Excel (.xlsx) Question Bank template
  */
-export function downloadSampleExcelTemplate(): void {
+export async function downloadSampleExcelTemplate(): Promise<void> {
+  const XLSX = await import('xlsx');
   const sampleData = [
     {
       'loai_cau_hoi': 'single_choice',
@@ -179,6 +180,7 @@ export function downloadSampleJsonTemplate(): void {
  * Parse an Excel file into Question[]
  */
 export async function parseExcelQuestions(file: File): Promise<Question[]> {
+  const XLSX = await import('xlsx');
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {

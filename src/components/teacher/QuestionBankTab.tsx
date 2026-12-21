@@ -1,5 +1,6 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useDeferredValue } from 'react';
 import { Question, SingleChoiceQuestion, TrueFalseQuestion, QuestionType } from '../../types/exam';
+import type { QuestionCategoryInfo } from '../../utils/questionClassification';
 import {
   parseExcelQuestions,
   parseJsonQuestions,
@@ -38,12 +39,143 @@ interface QuestionBankTabProps {
   onUpdateQuestions: (questions: Question[]) => void;
 }
 
+interface QuestionBankCardProps {
+  q: Question;
+  info: QuestionCategoryInfo;
+  index: number;
+  onDelete: (id: string) => void;
+}
+
+const LETTERS_SC = ['A', 'B', 'C', 'D'];
+const LETTERS_TF = ['a', 'b', 'c', 'd'];
+
+const QuestionBankCard = React.memo<QuestionBankCardProps>(({ q, info, index, onDelete }) => (
+  <div className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 transition-all space-y-3 shadow-xs">
+    <div className="flex items-start justify-between gap-3">
+      <div className="space-y-1.5 flex-1">
+        {/* Category Classification Badges */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-mono text-xs font-bold text-slate-400 mr-1">#{index + 1}</span>
+
+          {/* Grade Badge */}
+          <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold flex items-center gap-1">
+            <GraduationCap className="w-3 h-3 text-purple-600" />
+            <span>{info.grade}</span>
+          </span>
+
+          {/* Subject Badge */}
+          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold flex items-center gap-1">
+            <BookOpen className="w-3 h-3 text-blue-600" />
+            <span>{info.subject}</span>
+          </span>
+
+          {/* Term Badge */}
+          <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold flex items-center gap-1">
+            <Calendar className="w-3 h-3 text-amber-600" />
+            <span>{info.term}</span>
+          </span>
+
+          {/* Type Badge */}
+          <span
+            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+              q.type === 'single_choice'
+                ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+            }`}
+          >
+            {q.type === 'single_choice' ? 'Trắc nghiệm 1 đáp án' : 'Đúng / Sai (Chùm)'}
+          </span>
+
+          {q.tags && q.tags.map((tag) => (
+            <span key={tag} className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+              #{tag}
+            </span>
+          ))}
+        </div>
+
+        <h3 className="text-sm font-semibold text-slate-900 pt-1 leading-relaxed">
+          <MathRenderer text={q.prompt} />
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onDelete(q.id)}
+        title="Xóa câu hỏi khỏi ngân hàng"
+        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+      >
+        <Trash2 className="w-4 h-4" />
+      </button>
+    </div>
+
+    {/* Options breakdown */}
+    {q.type === 'single_choice' ? (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        {(q as SingleChoiceQuestion).options.map((opt, optIdx) => (
+          <div
+            key={opt.id}
+            className={`p-2.5 rounded-xl text-xs flex items-center justify-between border ${
+              opt.is_correct
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-medium'
+                : 'bg-slate-50 border-slate-200 text-slate-700'
+            }`}
+          >
+            <div className="flex items-center gap-2 truncate">
+              <span className="w-5 h-5 rounded bg-white border border-slate-200 flex items-center justify-center font-bold text-[10px]">
+                {LETTERS_SC[optIdx] || optIdx + 1}
+              </span>
+              <span className="truncate">
+                <MathRenderer text={opt.text} />
+              </span>
+            </div>
+            {opt.is_correct && (
+              <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-0.5 shrink-0">
+                <CheckCircle className="w-3 h-3" />
+                <span>Đúng</span>
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div className="space-y-1.5 pt-1">
+        {(q as TrueFalseQuestion).items.map((item, itemIdx) => (
+          <div
+            key={item.id}
+            className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between"
+          >
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-slate-600">{LETTERS_TF[itemIdx]})</span>
+              <span className="text-slate-800">
+                <MathRenderer text={item.text} />
+              </span>
+            </div>
+            <span
+              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                item.is_correct
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-rose-100 text-rose-800'
+              }`}
+            >
+              {item.is_correct ? 'ĐÚNG' : 'SAI'}
+            </span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+));
+
+const PAGE_SIZE = 25;
+
 export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
   questions,
   onUpdateQuestions
 }) => {
   // Search & Type Filters
   const [searchTerm, setSearchTerm] = useState('');
+  const deferredSearchTerm = useDeferredValue(searchTerm);
+  const [currentPage, setCurrentPage] = useState(1);
   const [typeFilter, setTypeFilter] = useState<'all' | QuestionType>('all');
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
@@ -126,11 +258,12 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
 
   // Filter questions based on all criteria
   const filteredQuestions = useMemo(() => {
+    const normSearch = deferredSearchTerm.trim().toLowerCase();
     return classifiedQuestions.filter(({ raw, info }) => {
       const matchesSearch =
-        searchTerm.trim() === '' ||
-        raw.prompt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        raw.tags.some((t) => t.toLowerCase().includes(searchTerm.toLowerCase()));
+        normSearch === '' ||
+        raw.prompt.toLowerCase().includes(normSearch) ||
+        raw.tags.some((t) => t.toLowerCase().includes(normSearch));
 
       const matchesType = typeFilter === 'all' || raw.type === typeFilter;
       const matchesTag = selectedTag === 'all' || raw.tags.includes(selectedTag);
@@ -148,7 +281,15 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
         matchesTerm
       );
     });
-  }, [classifiedQuestions, searchTerm, typeFilter, selectedTag, selectedGrade, selectedSubject, selectedTerm]);
+  }, [classifiedQuestions, deferredSearchTerm, typeFilter, selectedTag, selectedGrade, selectedSubject, selectedTerm]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const paginatedQuestions = useMemo(
+    () => filteredQuestions.slice(pageStart, pageStart + PAGE_SIZE),
+    [filteredQuestions, pageStart]
+  );
 
   const singleChoiceCount = questions.filter((q) => q.type === 'single_choice').length;
   const trueFalseCount = questions.filter((q) => q.type === 'true_false').length;
@@ -626,10 +767,41 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
 
       {/* Questions List */}
       <div className="space-y-3">
-        <div className="text-xs text-slate-500 flex items-center justify-between">
+        <div className="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
           <span>
-            Hiển thị <strong className="text-slate-800">{filteredQuestions.length}</strong> / {questions.length} câu hỏi
+            {filteredQuestions.length > 0 ? (
+              <>
+                Hiển thị <strong className="text-slate-800">{pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, filteredQuestions.length)}</strong> trong <strong className="text-slate-800">{filteredQuestions.length}</strong> / {questions.length} câu hỏi
+              </>
+            ) : (
+              <>
+                Hiển thị <strong className="text-slate-800">0</strong> / {questions.length} câu hỏi
+              </>
+            )}
           </span>
+          {totalPages > 1 && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setCurrentPage((p) => Math.max(1, Math.min(p, totalPages) - 1))}
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-50"
+              >
+                ← Trước
+              </button>
+              <span className="px-2 font-semibold text-slate-700">
+                Trang {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, Math.min(p, totalPages) + 1))}
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-50"
+              >
+                Sau →
+              </button>
+            </div>
+          )}
         </div>
 
         {filteredQuestions.length === 0 ? (
@@ -650,131 +822,51 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
             </button>
           </div>
         ) : (
-          filteredQuestions.map(({ raw: q, info }, idx) => (
-            <div
-              key={q.id}
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 transition-all space-y-3 shadow-xs"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1.5 flex-1">
-                  {/* Category Classification Badges */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-xs font-bold text-slate-400 mr-1">#{idx + 1}</span>
-
-                    {/* Grade Badge */}
-                    <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold flex items-center gap-1">
-                      <GraduationCap className="w-3 h-3 text-purple-600" />
-                      <span>{info.grade}</span>
-                    </span>
-
-                    {/* Subject Badge */}
-                    <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold flex items-center gap-1">
-                      <BookOpen className="w-3 h-3 text-blue-600" />
-                      <span>{info.subject}</span>
-                    </span>
-
-                    {/* Term Badge */}
-                    <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-amber-600" />
-                      <span>{info.term}</span>
-                    </span>
-
-                    {/* Type Badge */}
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[11px] font-semibold ${
-                        q.type === 'single_choice'
-                          ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      }`}
-                    >
-                      {q.type === 'single_choice' ? 'Trắc nghiệm 1 đáp án' : 'Đúng / Sai (Chùm)'}
-                    </span>
-
-                    {q.tags && q.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <h3 className="text-sm font-semibold text-slate-900 pt-1 leading-relaxed">
-                    <MathRenderer text={q.prompt} />
-                  </h3>
-                </div>
-
+          <>
+            {paginatedQuestions.map(({ raw: q, info }, idx) => (
+              <QuestionBankCard
+                key={q.id}
+                q={q}
+                info={info}
+                index={pageStart + idx}
+                onDelete={handleDeleteQuestion}
+              />
+            ))}
+            {totalPages > 1 && (
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-1.5 text-xs">
                 <button
                   type="button"
-                  onClick={() => handleDeleteQuestion(q.id)}
-                  title="Xóa câu hỏi khỏi ngân hàng"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
+                  className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-50"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  ← Trang trước
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-8 h-8 rounded-xl font-bold cursor-pointer transition-colors border ${
+                      page === safePage
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
+                  className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-50"
+                >
+                  Trang sau →
                 </button>
               </div>
-
-              {/* Options breakdown */}
-              {q.type === 'single_choice' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  {(q as SingleChoiceQuestion).options.map((opt, optIdx) => {
-                    const letters = ['A', 'B', 'C', 'D'];
-                    return (
-                      <div
-                        key={opt.id}
-                        className={`p-2.5 rounded-xl text-xs flex items-center justify-between border ${
-                          opt.is_correct
-                            ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-medium'
-                            : 'bg-slate-50 border-slate-200 text-slate-700'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 truncate">
-                          <span className="w-5 h-5 rounded bg-white border border-slate-200 flex items-center justify-center font-bold text-[10px]">
-                            {letters[optIdx] || optIdx + 1}
-                          </span>
-                          <span className="truncate">
-                            <MathRenderer text={opt.text} />
-                          </span>
-                        </div>
-                        {opt.is_correct && (
-                          <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-0.5 shrink-0">
-                            <CheckCircle className="w-3 h-3" />
-                            <span>Đúng</span>
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="space-y-1.5 pt-1">
-                  {(q as TrueFalseQuestion).items.map((item, itemIdx) => {
-                    const letters = ['a', 'b', 'c', 'd'];
-                    return (
-                      <div
-                        key={item.id}
-                        className="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-600">{letters[itemIdx]})</span>
-                          <span className="text-slate-800">
-                            <MathRenderer text={item.text} />
-                          </span>
-                        </div>
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            item.is_correct
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-rose-100 text-rose-800'
-                          }`}
-                        >
-                          {item.is_correct ? 'ĐÚNG' : 'SAI'}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          ))
+            )}
+          </>
         )}
       </div>
 

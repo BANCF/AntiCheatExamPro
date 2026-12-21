@@ -84,14 +84,18 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
     setTimeout(() => setToastMsg(null), 3500);
   };
 
-  // Sync with prop updates
+  // Sync with prop updates (skip state update when fingerprint is unchanged)
   useEffect(() => {
     if (initialSubmissions) {
       setSubmissions((prev) => {
         const map = new Map<string, SubmissionRecord>();
         prev.forEach((s) => map.set(s.submission_id, s));
         initialSubmissions.forEach((s) => map.set(s.submission_id, s));
-        return Array.from(map.values());
+        const next = Array.from(map.values());
+        const prevSig = prev.map((s) => `${s.submission_id}:${s.submit_time}:${s.calculated_score}`).join('|');
+        const nextSig = next.map((s) => `${s.submission_id}:${s.submit_time}:${s.calculated_score}`).join('|');
+        if (prevSig === nextSig) return prev;
+        return next;
       });
     }
   }, [initialSubmissions]);

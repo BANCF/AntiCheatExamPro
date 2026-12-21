@@ -1,5 +1,4 @@
-import React, { useMemo } from 'react';
-import katex from 'katex';
+import React, { useMemo, useState, useEffect } from 'react';
 
 interface MathRendererProps {
   text?: string | null;
@@ -7,9 +6,121 @@ interface MathRendererProps {
   block?: boolean;
 }
 
+type KatexInstance = {
+  renderToString: (tex: string, options?: Record<string, unknown>) => string;
+};
+
+let katexModule: KatexInstance | null = null;
+let katexPromise: Promise<KatexInstance> | null = null;
+
+function loadKatex(): Promise<KatexInstance> {
+  if (katexModule) return Promise.resolve(katexModule);
+  if (!katexPromise) {
+    katexPromise = Promise.all([
+      import('katex'),
+      import('katex/dist/katex.min.css')
+    ]).then(([mod]) => {
+      katexModule = mod.default;
+      return katexModule;
+    });
+  }
+  return katexPromise;
+}
+
+const MathBlockRenderer: React.FC<{
+  segments: { type: 'text' | 'inline-math' | 'block-math'; value: string }[];
+  className: string;
+  block: boolean;
+}> = ({ segments, className, block }) => {
+  const [katexReady, setKatexReady] = useState<boolean>(() => katexModule !== null);
+
+  useEffect(() => {
+    if (katexModule) return;
+    let active = true;
+    loadKatex().then(() => {
+      if (active) setKatexReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const renderMathHtml = (mathCode: string, displayMode: boolean) => {
+    if (!katexModule) return mathCode;
+    try {
+      return katexModule.renderToString(mathCode.trim(), {
+        displayMode,
+        throwOnError: false,
+        output: 'htmlAndMathml'
+      });
+    } catch {
+      return mathCode;
+    }
+  };
+
+  return (
+    <span className={`${block ? 'block' : 'inline'} ${className}`}>
+      {segments.map((segment, idx) => {
+        if (segment.type === 'block-math') {
+          if (!katexReady) {
+            return (
+              <span key={idx} className="block my-2 text-center font-mono text-xs text-slate-700">
+                {segment.value}
+              </span>
+            );
+          }
+          return (
+            <span
+              key={idx}
+              className="block my-2 text-center overflow-x-auto py-1"
+              dangerouslySetInnerHTML={{
+                __html: renderMathHtml(segment.value, true)
+              }}
+            />
+          );
+        }
+
+        if (segment.type === 'inline-math') {
+          if (!katexReady) {
+            return (
+              <span key={idx} className="inline-block mx-0.5 font-mono text-[0.95em]">
+                {segment.value}
+              </span>
+            );
+          }
+          return (
+            <span
+              key={idx}
+              className="inline-block mx-0.5 align-middle"
+              dangerouslySetInnerHTML={{
+                __html: renderMathHtml(segment.value, false)
+              }}
+            />
+          );
+        }
+
+        return (
+          <span key={idx}>
+            {segment.value.includes('\n') ? (
+              segment.value.split('\n').map((line, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </React.Fragment>
+              ))
+            ) : (
+              segment.value
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
 /**
  * Parses a string containing LaTeX markers ($...$, $$...$$, \(...\), \[...\])
- * and renders both text and KaTeX math safely.
+ * and renders both text and KaTeX math safely (lazy-loading KaTeX only when math is present).
  */
 const MathRendererComponent: React.FC<MathRendererProps> = ({
   text = '',
@@ -79,7 +190,7 @@ const MathRendererComponent: React.FC<MathRendererProps> = ({
 
   if (!content) return null;
 
-  // If no math markers found, render plain text with newlines
+  // If no math markers found, render plain text with zero hooks/effects overhead
   if (parsedSegments.length === 1 && parsedSegments[0].type === 'text') {
     const textVal = parsedSegments[0].value;
     if (!textVal.includes('\n')) {
@@ -97,63 +208,13 @@ const MathRendererComponent: React.FC<MathRendererProps> = ({
     );
   }
 
-  const renderMathHtml = (mathCode: string, displayMode: boolean) => {
-    try {
-      return katex.renderToString(mathCode.trim(), {
-        displayMode,
-        throwOnError: false,
-        output: 'htmlAndMathml'
-      });
-    } catch {
-      return mathCode;
-    }
-  };
-
   return (
-    <span className={`${block ? 'block' : 'inline'} ${className}`}>
-      {parsedSegments.map((segment, idx) => {
-        if (segment.type === 'block-math') {
-          return (
-            <span
-              key={idx}
-              className="block my-2 text-center overflow-x-auto py-1"
-              dangerouslySetInnerHTML={{
-                __html: renderMathHtml(segment.value, true)
-              }}
-            />
-          );
-        }
-
-        if (segment.type === 'inline-math') {
-          return (
-            <span
-              key={idx}
-              className="inline-block mx-0.5 align-middle"
-              dangerouslySetInnerHTML={{
-                __html: renderMathHtml(segment.value, false)
-              }}
-            />
-          );
-        }
-
-        return (
-          <span key={idx}>
-            {segment.value.includes('\n') ? (
-              segment.value.split('\n').map((line, i) => (
-                <React.Fragment key={i}>
-                  {i > 0 && <br />}
-                  {line}
-                </React.Fragment>
-              ))
-            ) : (
-              segment.value
-            )}
-          </span>
-        );
-      })}
-    </span>
+    <MathBlockRenderer
+      segments={parsedSegments}
+      className={className}
+      block={block}
+    />
   );
 };
 
 export const MathRenderer = React.memo(MathRendererComponent);
-
