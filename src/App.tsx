@@ -564,16 +564,27 @@ export function App() {
     };
 
     // 1. Try starting via Backend Server (forceNew: true ensures fresh exam with class's configured questions)
-    const serverSession = await startStudentExamApi({
+    let serverSession = await startStudentExamApi({
       studentName,
       studentClass,
       pin,
-      forceNew: true
+      forceNew: true,
+      classOverride: matchedClass
     });
 
     if (serverSession && (serverSession as any).error) {
-      alert((serverSession as any).error);
-      return;
+      const errMsg = String((serverSession as any).error);
+      const isNonPersistentMissing =
+        Boolean(matchedClass) &&
+        (serverSession as any).persistent === false &&
+        errMsg.includes('không tồn tại');
+      if (isNonPersistentMissing) {
+        // Redis is down/non-persistent: fall back to local generation using the validated matchedClass
+        serverSession = null;
+      } else {
+        alert(errMsg);
+        return;
+      }
     }
 
     let attemptId = `attempt_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
@@ -758,6 +769,9 @@ export function App() {
 
     // Call Backend API to register submission on server if available
     try {
+      const matchedClassForSubmit = classes.find(
+        (c) => c.code.trim().toUpperCase() === currentSession.studentClass.trim().toUpperCase()
+      );
       const apiResult = await submitStudentExamApi({
         attemptId: currentSession.attemptId,
         studentName: currentSession.studentName,
@@ -766,7 +780,8 @@ export function App() {
         answers,
         status,
         violationsLog: finalLogs,
-        submissionRecord: record
+        submissionRecord: record,
+        classOverride: matchedClassForSubmit
       });
 
       if (apiResult && apiResult.submission_id) {

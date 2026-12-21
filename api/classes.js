@@ -177,26 +177,71 @@ var DEFAULT_CLASSES = [
 // api_src/_storage.ts
 var redisInstance = null;
 var redisInitialized = false;
+var redisEnvPresent = false;
+var redisCircuitOpenUntil = 0;
+var lastRedisError = null;
+var lastRedisCallSucceeded = false;
+var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
 var memoryClasses = [];
 var memoryClassesInitialized = false;
-function getRedis() {
-  if (redisInitialized) return redisInstance;
+function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
+  return { url, token };
+}
+function sanitizeRedisError(err) {
+  const raw = err?.cause?.code && err?.message ? `${err.message} (${err.cause.code})` : err?.message || String(err || "Unknown Redis error");
+  return raw.replace(/https?:\/\/[^\s"'<>]+/gi, "[redacted-url]").replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [redacted]").replace(/token=[^\s&"'<>]+/gi, "token=[redacted]").slice(0, 160);
+}
+function getRedis() {
+  if (redisInitialized) return redisInstance;
+  const { url, token } = getRedisEnv();
+  redisEnvPresent = Boolean(url && token);
   if (url && token) {
     try {
-      redisInstance = new Redis({ url, token });
-      console.log("\u2705 Connected to Upstash Redis Cloud Storage");
+      redisInstance = new Redis({
+        url,
+        token,
+        retry: {
+          retries: 1,
+          backoff: () => 150
+        }
+      });
     } catch (err) {
-      console.error("\u274C Failed to initialize Upstash Redis:", err);
+      lastRedisError = sanitizeRedisError(err);
+      lastRedisCallSucceeded = false;
+      console.error("\u274C Failed to initialize Upstash Redis:", lastRedisError);
       redisInstance = null;
     }
   } else {
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected (UPSTASH_REDIS_REST_URL / KV_REST_API_URL). Using in-memory fallback.");
+    lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
+    lastRedisCallSucceeded = false;
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
     redisInstance = null;
   }
   redisInitialized = true;
   return redisInstance;
+}
+async function withRedis(op) {
+  const redis = getRedis();
+  if (!redis) return { ok: false };
+  if (Date.now() < redisCircuitOpenUntil) return { ok: false };
+  try {
+    const value = await op(redis);
+    lastRedisCallSucceeded = true;
+    lastRedisError = null;
+    redisCircuitOpenUntil = 0;
+    return { ok: true, value };
+  } catch (err) {
+    lastRedisCallSucceeded = false;
+    lastRedisError = sanitizeRedisError(err);
+    redisCircuitOpenUntil = Date.now() + REDIS_CIRCUIT_COOLDOWN_MS;
+    console.error("Redis operation failed (circuit opened 30s):", lastRedisError);
+    return { ok: false };
+  }
+}
+function isStoragePersistent() {
+  return getRedis() !== null && lastRedisCallSucceeded;
 }
 function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -268,32 +313,26 @@ function sendJson(res, status, data) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
-function isRedisConfigured() {
-  return getRedis() !== null;
-}
 async function getClasses() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let classes = await redis.get("exam:classes");
-      if (typeof classes === "string") {
-        try {
-          classes = JSON.parse(classes);
-        } catch {
-          classes = null;
-        }
+  const res = await withRedis(async (redis) => {
+    let classes = await redis.get("exam:classes");
+    if (typeof classes === "string") {
+      try {
+        classes = JSON.parse(classes);
+      } catch {
+        classes = null;
       }
-      if (classes === null || classes === void 0) {
-        await redis.set("exam:classes", DEFAULT_CLASSES);
-        return [...DEFAULT_CLASSES];
-      }
-      if (Array.isArray(classes)) {
-        return classes;
-      }
-    } catch (err) {
-      console.error("Error reading classes from Redis:", err);
     }
-  }
+    if (classes === null || classes === void 0) {
+      await redis.set("exam:classes", DEFAULT_CLASSES);
+      return [...DEFAULT_CLASSES];
+    }
+    if (Array.isArray(classes)) {
+      return classes;
+    }
+    return [...DEFAULT_CLASSES];
+  });
+  if (res.ok) return res.value;
   if (!memoryClassesInitialized) {
     memoryClasses = [...DEFAULT_CLASSES];
     memoryClassesInitialized = true;
@@ -313,14 +352,9 @@ async function saveClass(classItem) {
   } else {
     updated = [...current, classItem];
   }
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.set("exam:classes", updated);
-    } catch (err) {
-      console.error("Error saving class to Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.set("exam:classes", updated);
+  });
   memoryClasses = updated;
   memoryClassesInitialized = true;
   return updated;
@@ -337,14 +371,9 @@ async function deleteClass(idOrCode, code) {
     if (codeUpper && cCodeUpper === codeUpper) return false;
     return true;
   });
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.set("exam:classes", updated);
-    } catch (err) {
-      console.error("Error deleting class in Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.set("exam:classes", updated);
+  });
   memoryClasses = updated;
   memoryClassesInitialized = true;
   return updated;
@@ -354,11 +383,11 @@ async function deleteClass(idOrCode, code) {
 async function handler(req, res) {
   try {
     if (handleCors(req, res)) return;
-    const persistent = isRedisConfigured();
-    res.setHeader("X-Storage-Persistent", String(persistent));
     const method = (req.method || "GET").toUpperCase();
     if (method === "GET") {
       const classes = await getClasses();
+      const persistent = isStoragePersistent();
+      res.setHeader("X-Storage-Persistent", String(persistent));
       return sendJson(res, 200, classes);
     }
     if (method === "POST") {
@@ -387,6 +416,8 @@ async function handler(req, res) {
         createdAt: existing ? existing.createdAt : createdAt || (/* @__PURE__ */ new Date()).toISOString()
       };
       const updatedClasses = await saveClass(classItem);
+      const persistent = isStoragePersistent();
+      res.setHeader("X-Storage-Persistent", String(persistent));
       return sendJson(res, 200, { success: true, classItem, classes: updatedClasses, persistent });
     }
     if (method === "DELETE") {
@@ -406,6 +437,8 @@ async function handler(req, res) {
         return sendJson(res, 400, { error: "Thi\u1EBFu ID l\u1EDBp c\u1EA7n x\xF3a" });
       }
       const updatedClasses = await deleteClass(targetId, targetCode || void 0);
+      const persistent = isStoragePersistent();
+      res.setHeader("X-Storage-Persistent", String(persistent));
       return sendJson(res, 200, { success: true, classes: updatedClasses, persistent });
     }
     return sendJson(res, 405, { error: "Method Not Allowed" });

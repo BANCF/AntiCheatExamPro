@@ -1,18 +1,17 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getClasses, saveClass, deleteClass, isRedisConfigured, parseJsonBody, sendJson, handleCors } from './_storage';
+import { getClasses, saveClass, deleteClass, isStoragePersistent, parseJsonBody, sendJson, handleCors } from './_storage';
 import type { ClassRoom } from '../src/types/exam';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     if (handleCors(req, res)) return;
 
-    const persistent = isRedisConfigured();
-    res.setHeader('X-Storage-Persistent', String(persistent));
-
     const method = (req.method || 'GET').toUpperCase();
 
     if (method === 'GET') {
       const classes = await getClasses();
+      const persistent = isStoragePersistent();
+      res.setHeader('X-Storage-Persistent', String(persistent));
       return sendJson(res, 200, classes);
     }
 
@@ -46,6 +45,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       };
 
       const updatedClasses = await saveClass(classItem);
+      const persistent = isStoragePersistent();
+      res.setHeader('X-Storage-Persistent', String(persistent));
       return sendJson(res, 200, { success: true, classItem, classes: updatedClasses, persistent });
     }
 
@@ -70,6 +71,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       }
 
       const updatedClasses = await deleteClass(targetId, targetCode || undefined);
+      const persistent = isStoragePersistent();
+      res.setHeader('X-Storage-Persistent', String(persistent));
       return sendJson(res, 200, { success: true, classes: updatedClasses, persistent });
     }
 

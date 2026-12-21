@@ -5,11 +5,12 @@ import {
   getQuestionBank,
   getExamConfig,
   deleteActiveStudentSession,
+  isStoragePersistent,
   parseJsonBody,
   sendJson,
   handleCors
 } from '../_storage';
-import type { SubmissionRecord, ExamConfig } from '../../src/types/exam';
+import type { ClassRoom, SubmissionRecord, ExamConfig } from '../../src/types/exam';
 import { calculateExamScore } from '../../src/utils/randomEngine';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -31,7 +32,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       violations_log,
       submission_record,
       submissionRecord,
-      record
+      record,
+      class_override
     } = body;
 
     const incomingRecord: SubmissionRecord | undefined = submission_record || submissionRecord || record;
@@ -45,13 +47,27 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const targetAssignedCode = assigned_code || incomingRecord?.assigned_code || '101';
     const targetAnswers = answers || incomingRecord?.student_answers || {};
 
-    const bank = await getQuestionBank();
-    const config = await getExamConfig();
-    const classes = await getClasses();
+    const [bank, config, classes] = await Promise.all([
+      getQuestionBank(),
+      getExamConfig(),
+      getClasses()
+    ]);
+    const persistent = isStoragePersistent();
+    res.setHeader('X-Storage-Persistent', String(persistent));
 
-    const matchedClass = classes.find(
+    let matchedClass = classes.find(
       (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
     );
+
+    if (
+      !matchedClass &&
+      !persistent &&
+      class_override &&
+      typeof class_override === 'object' &&
+      String(class_override.code || '').trim().toUpperCase() === targetStudentClass.toUpperCase()
+    ) {
+      matchedClass = class_override as ClassRoom;
+    }
 
     const effectiveConfig: ExamConfig = matchedClass?.examConfig
       ? {

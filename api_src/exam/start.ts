@@ -5,11 +5,12 @@ import {
   getExamConfig,
   getActiveStudentSession,
   saveActiveStudentSession,
+  isStoragePersistent,
   parseJsonBody,
   sendJson,
   handleCors
 } from '../_storage';
-import type { ExamConfig, Question, SanitizedQuestion } from '../../src/types/exam';
+import type { ClassRoom, ExamConfig, SanitizedQuestion } from '../../src/types/exam';
 import { generateAllExamVariants } from '../../src/utils/randomEngine';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -21,7 +22,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   try {
     const body = await parseJsonBody(req);
-    const { student_name, student_class, pin, forceNew } = body;
+    const { student_name, student_class, pin, forceNew, class_override } = body;
 
     if (!student_name?.trim() || !student_class?.trim()) {
       return sendJson(res, 400, { error: 'Vui lòng cung cấp Họ tên và Mã lớp học' });
@@ -29,33 +30,51 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const normClass = student_class.trim().toUpperCase();
     const normName = student_name.trim();
-    const classes = await getClasses();
-    const config = await getExamConfig();
-    const bank = await getQuestionBank();
+    const [classes, config, bank] = await Promise.all([
+      getClasses(),
+      getExamConfig(),
+      getQuestionBank()
+    ]);
+    const persistent = isStoragePersistent();
+    res.setHeader('X-Storage-Persistent', String(persistent));
 
-    const matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
+    let matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
 
-    if (classes.length > 0) {
+    // Fallback ONLY when Redis is unavailable/non-persistent: trust client's class_override for the same class code
+    if (
+      !matchedClass &&
+      !persistent &&
+      class_override &&
+      typeof class_override === 'object' &&
+      String(class_override.code || '').trim().toUpperCase() === normClass
+    ) {
+      matchedClass = class_override as ClassRoom;
+    }
+
+    if (classes.length > 0 || matchedClass) {
       if (!matchedClass) {
         return sendJson(res, 404, {
-          error: `Mã lớp "${student_class}" không tồn tại trên hệ thống! Vui lòng nhập đúng mã lớp đã được giáo viên tạo.`
+          error: `Mã lớp "${student_class}" không tồn tại trên hệ thống! Vui lòng nhập đúng mã lớp đã được giáo viên tạo.`,
+          persistent
         });
       }
 
       if (!matchedClass.isActive) {
         return sendJson(res, 403, {
-          error: `Phòng thi của lớp ${matchedClass.code} (${matchedClass.name}) hiện đang ĐÓNG. Vui lòng liên hệ giáo viên!`
+          error: `Phòng thi của lớp ${matchedClass.code} (${matchedClass.name}) hiện đang ĐÓNG. Vui lòng liên hệ giáo viên!`,
+          persistent
         });
       }
 
       const cleanPin = (pin || '').trim();
       if (matchedClass.pinCode && cleanPin !== matchedClass.pinCode.trim()) {
         return sendJson(res, 403, {
-          error: `Mã PIN bài thi cho lớp ${matchedClass.code} không chính xác!`
+          error: `Mã PIN bài thi cho lớp ${matchedClass.code} không chính xác!`,
+          persistent
         });
       }
     } else if (config.access_pin && pin?.trim() !== config.access_pin.trim()) {
-      return sendJson(res, 403, { error: 'Mã PIN phòng thi không hợp lệ!' });
+      return sendJson(res, 403, { error: 'Mã PIN phòng thi không hợp lệ!', persistent });
     }
 
     const classCfg = matchedClass?.examConfig || {};
@@ -161,6 +180,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       remainingSeconds: durationSeconds,
       startTime,
       isReconnected: false,
+      persistent,
       classInfo: matchedClass
         ? {
             code: matchedClass.code,

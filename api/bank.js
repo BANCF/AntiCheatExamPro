@@ -11010,25 +11010,67 @@ var DEFAULT_QUESTION_BANK = [
 // api_src/_storage.ts
 var redisInstance = null;
 var redisInitialized = false;
+var redisEnvPresent = false;
+var redisCircuitOpenUntil = 0;
+var lastRedisError = null;
+var lastRedisCallSucceeded = false;
+var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
 var memoryBank = DEFAULT_QUESTION_BANK;
-function getRedis() {
-  if (redisInitialized) return redisInstance;
+function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
+  return { url, token };
+}
+function sanitizeRedisError(err) {
+  const raw = err?.cause?.code && err?.message ? `${err.message} (${err.cause.code})` : err?.message || String(err || "Unknown Redis error");
+  return raw.replace(/https?:\/\/[^\s"'<>]+/gi, "[redacted-url]").replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [redacted]").replace(/token=[^\s&"'<>]+/gi, "token=[redacted]").slice(0, 160);
+}
+function getRedis() {
+  if (redisInitialized) return redisInstance;
+  const { url, token } = getRedisEnv();
+  redisEnvPresent = Boolean(url && token);
   if (url && token) {
     try {
-      redisInstance = new Redis({ url, token });
-      console.log("\u2705 Connected to Upstash Redis Cloud Storage");
+      redisInstance = new Redis({
+        url,
+        token,
+        retry: {
+          retries: 1,
+          backoff: () => 150
+        }
+      });
     } catch (err) {
-      console.error("\u274C Failed to initialize Upstash Redis:", err);
+      lastRedisError = sanitizeRedisError(err);
+      lastRedisCallSucceeded = false;
+      console.error("\u274C Failed to initialize Upstash Redis:", lastRedisError);
       redisInstance = null;
     }
   } else {
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected (UPSTASH_REDIS_REST_URL / KV_REST_API_URL). Using in-memory fallback.");
+    lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
+    lastRedisCallSucceeded = false;
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
     redisInstance = null;
   }
   redisInitialized = true;
   return redisInstance;
+}
+async function withRedis(op) {
+  const redis = getRedis();
+  if (!redis) return { ok: false };
+  if (Date.now() < redisCircuitOpenUntil) return { ok: false };
+  try {
+    const value = await op(redis);
+    lastRedisCallSucceeded = true;
+    lastRedisError = null;
+    redisCircuitOpenUntil = 0;
+    return { ok: true, value };
+  } catch (err) {
+    lastRedisCallSucceeded = false;
+    lastRedisError = sanitizeRedisError(err);
+    redisCircuitOpenUntil = Date.now() + REDIS_CIRCUIT_COOLDOWN_MS;
+    console.error("Redis operation failed (circuit opened 30s):", lastRedisError);
+    return { ok: false };
+  }
 }
 function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -11101,41 +11143,34 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 async function getQuestionBank() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let bank = await redis.get("exam:bank");
-      if (typeof bank === "string") {
-        try {
-          bank = JSON.parse(bank);
-        } catch {
-        }
+  const res = await withRedis(async (redis) => {
+    let bank = await redis.get("exam:bank");
+    if (typeof bank === "string") {
+      try {
+        bank = JSON.parse(bank);
+      } catch {
+        bank = null;
       }
-      if (Array.isArray(bank) && bank.length > 0) {
-        const existingIds = new Set(bank.map((q) => q.id));
-        const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
-        if (missing.length > 0) {
-          const merged = [...bank, ...missing];
-          await redis.set("exam:bank", merged);
-          return merged;
-        }
-        return bank;
-      }
-    } catch (err) {
-      console.error("Error reading bank from Redis:", err);
     }
-  }
+    if (Array.isArray(bank) && bank.length > 0) {
+      const existingIds = new Set(bank.map((q) => q.id));
+      const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
+      if (missing.length > 0) {
+        const merged = [...bank, ...missing];
+        await redis.set("exam:bank", merged);
+        return merged;
+      }
+      return bank;
+    }
+    return DEFAULT_QUESTION_BANK;
+  });
+  if (res.ok) return res.value;
   return memoryBank.length > 0 ? memoryBank : DEFAULT_QUESTION_BANK;
 }
 async function saveQuestionBank(bank) {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.set("exam:bank", bank);
-    } catch (err) {
-      console.error("Error saving bank to Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.set("exam:bank", bank);
+  });
   memoryBank = bank;
 }
 

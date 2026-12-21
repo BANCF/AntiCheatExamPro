@@ -1,6 +1,7 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Question, ExamConfig, SubmissionRecord, TeacherAccount, ClassRoom } from '../../types/exam';
-import { Database, Sliders, Award, Sparkles, Play, Radio, Users, LogOut, BookOpen, School, Loader2 } from 'lucide-react';
+import { fetchHealthApi } from '../../services/api';
+import { Database, Sliders, Award, Sparkles, Play, Radio, Users, LogOut, BookOpen, School, Loader2, AlertTriangle } from 'lucide-react';
 
 const QuestionBankTab = lazy(() =>
   import('./QuestionBankTab').then((m) => ({ default: m.QuestionBankTab }))
@@ -67,6 +68,18 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'live' | 'classes' | 'bank' | 'config' | 'gradebook' | 'teachers'>('classes');
   const [gradebookClassFilter, setGradebookClassFilter] = useState<string>('all');
+  const [cloudStatus, setCloudStatus] = useState<{ connected: boolean; error?: string | null } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchHealthApi().then((h) => {
+      if (!active || !h) return;
+      setCloudStatus({ connected: Boolean(h.redis_connected), error: h.redis_error });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const isAdmin = currentTeacher?.role === 'admin';
 
@@ -121,6 +134,22 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Cloud Redis Warning Banner (shown only when Redis is actually disconnected) */}
+      {cloudStatus && !cloudStatus.connected && (
+        <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-start gap-2.5 shadow-2xs">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <div className="font-bold">
+              Cảnh báo: Chưa kết nối được Cloud Redis trên máy chủ (đang chạy tạm trên trình duyệt này)
+            </div>
+            <div className="text-amber-900/90">
+              Thay đổi lớp học/điểm hiện chỉ lưu cục bộ trên máy này và có thể chưa đồng bộ sang máy học sinh khác.
+              {cloudStatus.error ? ` Chi tiết: ${cloudStatus.error}` : ''} — Vui lòng kiểm tra biến môi trường Upstash Redis trên Vercel.
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Tabs Navigation */}
       <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">

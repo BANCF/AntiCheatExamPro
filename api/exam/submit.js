@@ -11196,29 +11196,74 @@ var DEFAULT_CLASSES = [
 // api_src/_storage.ts
 var redisInstance = null;
 var redisInitialized = false;
+var redisEnvPresent = false;
+var redisCircuitOpenUntil = 0;
+var lastRedisError = null;
+var lastRedisCallSucceeded = false;
+var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
 var memorySubmissions = [];
 var memoryBank = DEFAULT_QUESTION_BANK;
 var memoryConfig = DEFAULT_EXAM_CONFIG;
 var memoryClasses = [];
 var memoryClassesInitialized = false;
-function getRedis() {
-  if (redisInitialized) return redisInstance;
+function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
+  return { url, token };
+}
+function sanitizeRedisError(err) {
+  const raw = err?.cause?.code && err?.message ? `${err.message} (${err.cause.code})` : err?.message || String(err || "Unknown Redis error");
+  return raw.replace(/https?:\/\/[^\s"'<>]+/gi, "[redacted-url]").replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [redacted]").replace(/token=[^\s&"'<>]+/gi, "token=[redacted]").slice(0, 160);
+}
+function getRedis() {
+  if (redisInitialized) return redisInstance;
+  const { url, token } = getRedisEnv();
+  redisEnvPresent = Boolean(url && token);
   if (url && token) {
     try {
-      redisInstance = new Redis({ url, token });
-      console.log("\u2705 Connected to Upstash Redis Cloud Storage");
+      redisInstance = new Redis({
+        url,
+        token,
+        retry: {
+          retries: 1,
+          backoff: () => 150
+        }
+      });
     } catch (err) {
-      console.error("\u274C Failed to initialize Upstash Redis:", err);
+      lastRedisError = sanitizeRedisError(err);
+      lastRedisCallSucceeded = false;
+      console.error("\u274C Failed to initialize Upstash Redis:", lastRedisError);
       redisInstance = null;
     }
   } else {
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected (UPSTASH_REDIS_REST_URL / KV_REST_API_URL). Using in-memory fallback.");
+    lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
+    lastRedisCallSucceeded = false;
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
     redisInstance = null;
   }
   redisInitialized = true;
   return redisInstance;
+}
+async function withRedis(op) {
+  const redis = getRedis();
+  if (!redis) return { ok: false };
+  if (Date.now() < redisCircuitOpenUntil) return { ok: false };
+  try {
+    const value = await op(redis);
+    lastRedisCallSucceeded = true;
+    lastRedisError = null;
+    redisCircuitOpenUntil = 0;
+    return { ok: true, value };
+  } catch (err) {
+    lastRedisCallSucceeded = false;
+    lastRedisError = sanitizeRedisError(err);
+    redisCircuitOpenUntil = Date.now() + REDIS_CIRCUIT_COOLDOWN_MS;
+    console.error("Redis operation failed (circuit opened 30s):", lastRedisError);
+    return { ok: false };
+  }
+}
+function isStoragePersistent() {
+  return getRedis() !== null && lastRedisCallSucceeded;
 }
 function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -11291,96 +11336,88 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 async function addSubmission(sub) {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let list = await redis.get("exam:submissions");
-      if (typeof list === "string") {
-        try {
-          list = JSON.parse(list);
-        } catch {
-          list = [];
-        }
+  const res = await withRedis(async (redis) => {
+    let list = await redis.get("exam:submissions");
+    if (typeof list === "string") {
+      try {
+        list = JSON.parse(list);
+      } catch {
+        list = [];
       }
-      const currentList = Array.isArray(list) ? list : [];
-      const filtered = currentList.filter((s) => s.submission_id !== sub.submission_id);
-      const updated = [sub, ...filtered].slice(0, 2e3);
-      await redis.set("exam:submissions", updated);
-      return;
-    } catch (err) {
-      console.error("Error saving submission to Redis:", err);
     }
+    const currentList = Array.isArray(list) ? list : [];
+    const filtered = currentList.filter((s) => s.submission_id !== sub.submission_id);
+    const updated = [sub, ...filtered].slice(0, 2e3);
+    await redis.set("exam:submissions", updated);
+    return updated;
+  });
+  if (res.ok) {
+    memorySubmissions = res.value;
+    return;
   }
   memorySubmissions = [sub, ...memorySubmissions.filter((s) => s.submission_id !== sub.submission_id)];
 }
 async function getQuestionBank() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let bank = await redis.get("exam:bank");
-      if (typeof bank === "string") {
-        try {
-          bank = JSON.parse(bank);
-        } catch {
-        }
+  const res = await withRedis(async (redis) => {
+    let bank = await redis.get("exam:bank");
+    if (typeof bank === "string") {
+      try {
+        bank = JSON.parse(bank);
+      } catch {
+        bank = null;
       }
-      if (Array.isArray(bank) && bank.length > 0) {
-        const existingIds = new Set(bank.map((q) => q.id));
-        const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
-        if (missing.length > 0) {
-          const merged = [...bank, ...missing];
-          await redis.set("exam:bank", merged);
-          return merged;
-        }
-        return bank;
-      }
-    } catch (err) {
-      console.error("Error reading bank from Redis:", err);
     }
-  }
+    if (Array.isArray(bank) && bank.length > 0) {
+      const existingIds = new Set(bank.map((q) => q.id));
+      const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
+      if (missing.length > 0) {
+        const merged = [...bank, ...missing];
+        await redis.set("exam:bank", merged);
+        return merged;
+      }
+      return bank;
+    }
+    return DEFAULT_QUESTION_BANK;
+  });
+  if (res.ok) return res.value;
   return memoryBank.length > 0 ? memoryBank : DEFAULT_QUESTION_BANK;
 }
 async function getExamConfig() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let config = await redis.get("exam:config");
-      if (typeof config === "string") {
-        try {
-          config = JSON.parse(config);
-        } catch {
-        }
+  const res = await withRedis(async (redis) => {
+    let config = await redis.get("exam:config");
+    if (typeof config === "string") {
+      try {
+        config = JSON.parse(config);
+      } catch {
+        config = null;
       }
-      if (config && config.title) return config;
-    } catch (err) {
-      console.error("Error reading config from Redis:", err);
     }
-  }
+    if (config && config.title) return config;
+    return DEFAULT_EXAM_CONFIG;
+  });
+  if (res.ok) return res.value;
   return memoryConfig;
 }
 async function getClasses() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let classes = await redis.get("exam:classes");
-      if (typeof classes === "string") {
-        try {
-          classes = JSON.parse(classes);
-        } catch {
-          classes = null;
-        }
+  const res = await withRedis(async (redis) => {
+    let classes = await redis.get("exam:classes");
+    if (typeof classes === "string") {
+      try {
+        classes = JSON.parse(classes);
+      } catch {
+        classes = null;
       }
-      if (classes === null || classes === void 0) {
-        await redis.set("exam:classes", DEFAULT_CLASSES);
-        return [...DEFAULT_CLASSES];
-      }
-      if (Array.isArray(classes)) {
-        return classes;
-      }
-    } catch (err) {
-      console.error("Error reading classes from Redis:", err);
     }
-  }
+    if (classes === null || classes === void 0) {
+      await redis.set("exam:classes", DEFAULT_CLASSES);
+      return [...DEFAULT_CLASSES];
+    }
+    if (Array.isArray(classes)) {
+      return classes;
+    }
+    return [...DEFAULT_CLASSES];
+  });
+  if (res.ok) return res.value;
   if (!memoryClassesInitialized) {
     memoryClasses = [...DEFAULT_CLASSES];
     memoryClassesInitialized = true;
@@ -11393,14 +11430,9 @@ function getSessionKey(studentClass, studentName) {
 }
 async function deleteActiveStudentSession(studentClass, studentName) {
   const key = getSessionKey(studentClass, studentName);
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.del(key);
-    } catch (err) {
-      console.error("Error deleting active session from Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.del(key);
+  });
   memorySessions.delete(key);
 }
 
@@ -11580,7 +11612,8 @@ async function handler(req, res) {
       violations_log,
       submission_record,
       submissionRecord,
-      record
+      record,
+      class_override
     } = body;
     const incomingRecord = submission_record || submissionRecord || record;
     if (!attempt_id && !incomingRecord?.attempt_id && !incomingRecord?.submission_id) {
@@ -11590,12 +11623,19 @@ async function handler(req, res) {
     const targetStudentName = (student_name || incomingRecord?.student_name || "H\u1ECDc sinh").trim();
     const targetAssignedCode = assigned_code || incomingRecord?.assigned_code || "101";
     const targetAnswers = answers || incomingRecord?.student_answers || {};
-    const bank = await getQuestionBank();
-    const config = await getExamConfig();
-    const classes = await getClasses();
-    const matchedClass = classes.find(
+    const [bank, config, classes] = await Promise.all([
+      getQuestionBank(),
+      getExamConfig(),
+      getClasses()
+    ]);
+    const persistent = isStoragePersistent();
+    res.setHeader("X-Storage-Persistent", String(persistent));
+    let matchedClass = classes.find(
       (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
     );
+    if (!matchedClass && !persistent && class_override && typeof class_override === "object" && String(class_override.code || "").trim().toUpperCase() === targetStudentClass.toUpperCase()) {
+      matchedClass = class_override;
+    }
     const effectiveConfig = matchedClass?.examConfig ? {
       ...config,
       ...matchedClass.examConfig,

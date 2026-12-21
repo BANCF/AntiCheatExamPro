@@ -62,25 +62,67 @@ var DEFAULT_TEACHERS = [
 // api_src/_storage.ts
 var redisInstance = null;
 var redisInitialized = false;
+var redisEnvPresent = false;
+var redisCircuitOpenUntil = 0;
+var lastRedisError = null;
+var lastRedisCallSucceeded = false;
+var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
 var memoryTeachers = DEFAULT_TEACHERS;
-function getRedis() {
-  if (redisInitialized) return redisInstance;
+function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
+  return { url, token };
+}
+function sanitizeRedisError(err) {
+  const raw = err?.cause?.code && err?.message ? `${err.message} (${err.cause.code})` : err?.message || String(err || "Unknown Redis error");
+  return raw.replace(/https?:\/\/[^\s"'<>]+/gi, "[redacted-url]").replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [redacted]").replace(/token=[^\s&"'<>]+/gi, "token=[redacted]").slice(0, 160);
+}
+function getRedis() {
+  if (redisInitialized) return redisInstance;
+  const { url, token } = getRedisEnv();
+  redisEnvPresent = Boolean(url && token);
   if (url && token) {
     try {
-      redisInstance = new Redis({ url, token });
-      console.log("\u2705 Connected to Upstash Redis Cloud Storage");
+      redisInstance = new Redis({
+        url,
+        token,
+        retry: {
+          retries: 1,
+          backoff: () => 150
+        }
+      });
     } catch (err) {
-      console.error("\u274C Failed to initialize Upstash Redis:", err);
+      lastRedisError = sanitizeRedisError(err);
+      lastRedisCallSucceeded = false;
+      console.error("\u274C Failed to initialize Upstash Redis:", lastRedisError);
       redisInstance = null;
     }
   } else {
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected (UPSTASH_REDIS_REST_URL / KV_REST_API_URL). Using in-memory fallback.");
+    lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
+    lastRedisCallSucceeded = false;
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
     redisInstance = null;
   }
   redisInitialized = true;
   return redisInstance;
+}
+async function withRedis(op) {
+  const redis = getRedis();
+  if (!redis) return { ok: false };
+  if (Date.now() < redisCircuitOpenUntil) return { ok: false };
+  try {
+    const value = await op(redis);
+    lastRedisCallSucceeded = true;
+    lastRedisError = null;
+    redisCircuitOpenUntil = 0;
+    return { ok: true, value };
+  } catch (err) {
+    lastRedisCallSucceeded = false;
+    lastRedisError = sanitizeRedisError(err);
+    redisCircuitOpenUntil = Date.now() + REDIS_CIRCUIT_COOLDOWN_MS;
+    console.error("Redis operation failed (circuit opened 30s):", lastRedisError);
+    return { ok: false };
+  }
 }
 function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -153,21 +195,19 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 async function getTeachers() {
-  const redis = getRedis();
-  if (redis) {
-    try {
-      let teachers = await redis.get("exam:teachers");
-      if (typeof teachers === "string") {
-        try {
-          teachers = JSON.parse(teachers);
-        } catch {
-        }
+  const res = await withRedis(async (redis) => {
+    let teachers = await redis.get("exam:teachers");
+    if (typeof teachers === "string") {
+      try {
+        teachers = JSON.parse(teachers);
+      } catch {
+        teachers = null;
       }
-      if (Array.isArray(teachers) && teachers.length > 0) return teachers;
-    } catch (err) {
-      console.error("Error reading teachers from Redis:", err);
     }
-  }
+    if (Array.isArray(teachers) && teachers.length > 0) return teachers;
+    return DEFAULT_TEACHERS;
+  });
+  if (res.ok) return res.value;
   return memoryTeachers;
 }
 async function saveTeacher(teacher) {
@@ -182,27 +222,17 @@ async function saveTeacher(teacher) {
   } else {
     updated = [...current, teacher];
   }
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.set("exam:teachers", updated);
-    } catch (err) {
-      console.error("Error saving teacher to Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.set("exam:teachers", updated);
+  });
   memoryTeachers = updated;
 }
 async function deleteTeacher(id) {
   const current = await getTeachers();
   const updated = current.filter((t) => t.id !== id);
-  const redis = getRedis();
-  if (redis) {
-    try {
-      await redis.set("exam:teachers", updated);
-    } catch (err) {
-      console.error("Error deleting teacher in Redis:", err);
-    }
-  }
+  await withRedis(async (redis) => {
+    await redis.set("exam:teachers", updated);
+  });
   memoryTeachers = updated;
 }
 

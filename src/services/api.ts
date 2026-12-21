@@ -94,11 +94,22 @@ export async function deduplicateSubmissionsApi(): Promise<number> {
   return 0;
 }
 
+export async function fetchHealthApi(): Promise<{
+  status: string;
+  redis_connected: boolean;
+  redis_env_present?: boolean;
+  redis_error?: string | null;
+  redis_latency_ms?: number;
+} | null> {
+  return safeJsonFetch(`${API_BASE}/health`);
+}
+
 export async function startStudentExamApi(params: {
   studentName: string;
   studentClass: string;
   pin?: string;
   forceNew?: boolean;
+  classOverride?: ClassRoom;
 }): Promise<{
   attemptId: string;
   assignedCode: string;
@@ -108,6 +119,7 @@ export async function startStudentExamApi(params: {
   remainingSeconds?: number;
   startTime: string;
   isReconnected?: boolean;
+  persistent?: boolean;
   classInfo?: { code: string; name: string; subject: string; examTitle?: string };
   error?: string;
 } | null> {
@@ -115,20 +127,29 @@ export async function startStudentExamApi(params: {
     const res = await fetch(`${API_BASE}/exam/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
       body: JSON.stringify({
         student_name: params.studentName,
         student_class: params.studentClass,
         pin: params.pin,
-        forceNew: params.forceNew
+        forceNew: params.forceNew,
+        class_override: params.classOverride
       })
     });
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;
     const data = await res.json();
+    const headerPersistent = res.headers.get('x-storage-persistent');
+    const persistent =
+      typeof data?.persistent === 'boolean'
+        ? data.persistent
+        : headerPersistent !== null
+          ? headerPersistent !== 'false'
+          : undefined;
     if (!res.ok) {
-      return { error: data?.error || 'Không thể bắt đầu bài thi' } as any;
+      return { error: data?.error || 'Không thể bắt đầu bài thi', persistent } as any;
     }
-    return data;
+    return { ...data, persistent };
   } catch (err) {
     console.warn('API startStudentExamApi failed, will fallback to local:', err);
   }
@@ -144,6 +165,7 @@ export async function submitStudentExamApi(params: {
   status: SubmissionStatus;
   violationsLog: ViolationLog[];
   submissionRecord?: SubmissionRecord;
+  classOverride?: ClassRoom;
 }): Promise<{
   success: boolean;
   submission_id: string;
@@ -157,6 +179,7 @@ export async function submitStudentExamApi(params: {
     const res = await fetch(`${API_BASE}/exam/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
       body: JSON.stringify({
         attempt_id: params.attemptId,
         student_name: params.studentName,
@@ -166,7 +189,8 @@ export async function submitStudentExamApi(params: {
         status: params.status,
         violations_log: params.violationsLog,
         submission_id: params.submissionRecord?.submission_id,
-        submission_record: params.submissionRecord
+        submission_record: params.submissionRecord,
+        class_override: params.classOverride
       })
     });
     const contentType = res.headers.get('content-type') || '';
