@@ -25,7 +25,6 @@ import {
   getStoredClasses,
   saveStoredClasses
 } from './utils/storage';
-import { DEFAULT_CLASSES } from './data/defaultClasses';
 import { generateAllExamVariants, generateStudentExam, buildSubmissionRecord } from './utils/randomEngine';
 import { ExamLobby } from './components/student/ExamLobby';
 import { Shield, GraduationCap, Lock, LogOut, Loader2 } from 'lucide-react';
@@ -66,7 +65,7 @@ import {
   deduplicateSubmissionsApi,
   startStudentExamApi,
   submitStudentExamApi,
-  fetchClassesApi,
+  fetchClassesWithMetaApi,
   saveClassApi,
   deleteClassApi
 } from './services/api';
@@ -153,24 +152,16 @@ export function App() {
       }
     });
 
-    fetchClassesApi().then((serverClasses) => {
-      if (serverClasses && Array.isArray(serverClasses)) {
+    fetchClassesWithMetaApi().then((res) => {
+      if (res && res.persistent && Array.isArray(res.classes)) {
+        // Authoritative persistent backend (Redis or Express): replace cleanly so deletions stick
         setClasses((prev) => {
-          const map = new Map<string, ClassRoom>();
-          prev.forEach((c: ClassRoom) => map.set(c.code.toUpperCase(), c));
-          serverClasses.forEach((c: ClassRoom) => map.set(c.code.toUpperCase(), c));
-          DEFAULT_CLASSES.forEach((c: ClassRoom) => {
-            const code = c.code.toUpperCase();
-            if (!map.has(code) || (code === '7C' && map.get(code)?.examConfig?.total_questions_to_pick !== 34)) {
-              map.set(code, c);
-            }
-          });
-          const merged = Array.from(map.values());
-          if (JSON.stringify(prev) === JSON.stringify(merged)) return prev;
-          saveStoredClasses(merged);
-          return merged;
+          if (JSON.stringify(prev) === JSON.stringify(res.classes)) return prev;
+          saveStoredClasses(res.classes);
+          return res.classes;
         });
       }
+      // If backend is non-persistent (ephemeral in-memory fallback), keep localStorage as source of truth
     });
   }, []);
 
@@ -436,16 +427,34 @@ export function App() {
       saveStoredClasses(updated);
       return updated;
     });
-    saveClassApi(classItem);
+    saveClassApi(classItem).then((res) => {
+      if (res.ok && res.persistent && Array.isArray(res.classes)) {
+        setClasses(res.classes);
+        saveStoredClasses(res.classes);
+      }
+    });
   };
 
-  const handleDeleteClass = (classId: string) => {
+  const handleDeleteClass = (classId: string, classCode?: string) => {
+    const codeUpper = (classCode || '').trim().toUpperCase();
+    const idUpper = classId.trim().toUpperCase();
     setClasses((prev) => {
-      const updated = prev.filter((c) => c.id !== classId && c.code !== classId);
+      const updated = prev.filter((c) => {
+        const cId = (c.id || '').trim();
+        const cCodeUpper = (c.code || '').trim().toUpperCase();
+        if (cId === classId || cCodeUpper === idUpper) return false;
+        if (codeUpper && cCodeUpper === codeUpper) return false;
+        return true;
+      });
       saveStoredClasses(updated);
       return updated;
     });
-    deleteClassApi(classId);
+    deleteClassApi(classId, classCode).then((res) => {
+      if (res.ok && res.persistent && Array.isArray(res.classes)) {
+        setClasses(res.classes);
+        saveStoredClasses(res.classes);
+      }
+    });
   };
 
   const handleTeacherLoginSuccess = (teacher: TeacherAccount) => {

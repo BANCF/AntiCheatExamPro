@@ -29,6 +29,8 @@ function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   if ((req.method || "").toUpperCase() === "OPTIONS") {
     res.statusCode = 200;
     res.end();
@@ -37,6 +39,13 @@ function handleCors(req, res) {
   return false;
 }
 async function parseJsonBody(req) {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString("utf-8"));
+    } catch {
+      return {};
+    }
+  }
   if (req.body && typeof req.body === "object") {
     return req.body;
   }
@@ -82,6 +91,8 @@ function sendJson(res, status, data) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
 async function getSubmissions() {
@@ -175,8 +186,11 @@ async function handler(req, res) {
       const id = url.searchParams.get("id");
       const pathSegments = url.pathname.split("/").filter(Boolean);
       const lastSegment = pathSegments[pathSegments.length - 1];
-      const pathId = lastSegment && lastSegment !== "submissions" ? lastSegment : null;
-      const body = await parseJsonBody(req);
+      const pathId = lastSegment && lastSegment !== "submissions" ? decodeURIComponent(lastSegment) : null;
+      let body = {};
+      if (!id && !pathId) {
+        body = await parseJsonBody(req);
+      }
       const targetId = id || pathId || body?.id;
       if (targetId) {
         await deleteSubmission(targetId);

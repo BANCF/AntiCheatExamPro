@@ -8,7 +8,7 @@ const API_BASE =
 
 async function safeJsonFetch<T>(url: string, options?: RequestInit): Promise<T | null> {
   try {
-    const res = await fetch(url, options);
+    const res = await fetch(url, { cache: 'no-store', ...options });
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) {
@@ -268,30 +268,86 @@ export async function deleteTeacherApi(id: string): Promise<boolean> {
 }
 
 // ---------------- Class Rooms APIs ----------------
-export async function fetchClassesApi(): Promise<ClassRoom[] | null> {
-  return safeJsonFetch<ClassRoom[]>(`${API_BASE}/classes`);
+export async function fetchClassesWithMetaApi(): Promise<{ classes: ClassRoom[]; persistent: boolean } | null> {
+  try {
+    const res = await fetch(`${API_BASE}/classes`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return null;
+    const data = await res.json();
+    if (!Array.isArray(data)) return null;
+    const persistent = res.headers.get('x-storage-persistent') !== 'false';
+    return { classes: data, persistent };
+  } catch {
+    return null;
+  }
 }
 
-export async function saveClassApi(classItem: Partial<ClassRoom>): Promise<boolean> {
+export async function fetchClassesApi(): Promise<ClassRoom[] | null> {
+  const result = await fetchClassesWithMetaApi();
+  return result ? result.classes : null;
+}
+
+export async function saveClassApi(
+  classItem: Partial<ClassRoom>
+): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean }> {
   try {
     const res = await fetch(`${API_BASE}/classes`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
       body: JSON.stringify(classItem)
     });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return { ok: false };
+    }
+    const data = await res.json();
+    const headerPersistent = res.headers.get('x-storage-persistent');
+    const persistent =
+      typeof data?.persistent === 'boolean'
+        ? data.persistent
+        : headerPersistent !== 'false';
+    return {
+      ok: Boolean(data?.success ?? true),
+      classes: Array.isArray(data?.classes) ? data.classes : undefined,
+      persistent
+    };
   } catch (err) {
     console.warn('API saveClassApi failed:', err);
-    return false;
+    return { ok: false };
   }
 }
 
-export async function deleteClassApi(id: string): Promise<boolean> {
+export async function deleteClassApi(
+  id: string,
+  code?: string
+): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean }> {
   try {
-    const res = await fetch(`${API_BASE}/classes/${id}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-    return res.ok;
+    const params = new URLSearchParams();
+    if (id) params.set('id', id);
+    if (code) params.set('code', code);
+    const res = await fetch(`${API_BASE}/classes?${params.toString()}`, {
+      method: 'DELETE',
+      cache: 'no-store'
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return { ok: false };
+    }
+    const data = await res.json();
+    const headerPersistent = res.headers.get('x-storage-persistent');
+    const persistent =
+      typeof data?.persistent === 'boolean'
+        ? data.persistent
+        : headerPersistent !== 'false';
+    return {
+      ok: Boolean(data?.success ?? true),
+      classes: Array.isArray(data?.classes) ? data.classes : undefined,
+      persistent
+    };
   } catch (err) {
     console.warn('API deleteClassApi failed:', err);
-    return false;
+    return { ok: false };
   }
 }

@@ -11199,7 +11199,8 @@ var redisInitialized = false;
 var memorySubmissions = [];
 var memoryBank = DEFAULT_QUESTION_BANK;
 var memoryConfig = DEFAULT_EXAM_CONFIG;
-var memoryClasses = DEFAULT_CLASSES;
+var memoryClasses = [];
+var memoryClassesInitialized = false;
 function getRedis() {
   if (redisInitialized) return redisInstance;
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
@@ -11223,6 +11224,8 @@ function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   if ((req.method || "").toUpperCase() === "OPTIONS") {
     res.statusCode = 200;
     res.end();
@@ -11231,6 +11234,13 @@ function handleCors(req, res) {
   return false;
 }
 async function parseJsonBody(req) {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString("utf-8"));
+    } catch {
+      return {};
+    }
+  }
   if (req.body && typeof req.body === "object") {
     return req.body;
   }
@@ -11276,6 +11286,8 @@ function sendJson(res, status, data) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
 async function addSubmission(sub) {
@@ -11355,36 +11367,25 @@ async function getClasses() {
         try {
           classes = JSON.parse(classes);
         } catch {
+          classes = null;
         }
       }
-      if (Array.isArray(classes) && classes.length > 0) {
-        const map = /* @__PURE__ */ new Map();
-        classes.forEach((c) => map.set(c.code.trim().toUpperCase(), c));
-        let changed = false;
-        for (const def of DEFAULT_CLASSES) {
-          const code = def.code.trim().toUpperCase();
-          if (!map.has(code)) {
-            map.set(code, def);
-            changed = true;
-          } else if (def.code === "7C") {
-            const cur = map.get(code);
-            if (cur.examConfig?.total_questions_to_pick !== 34 || cur.examTitle !== def.examTitle) {
-              map.set(code, { ...cur, ...def });
-              changed = true;
-            }
-          }
-        }
-        const merged = Array.from(map.values());
-        if (changed) {
-          await redis.set("exam:classes", merged);
-        }
-        return merged;
+      if (classes === null || classes === void 0) {
+        await redis.set("exam:classes", DEFAULT_CLASSES);
+        return [...DEFAULT_CLASSES];
+      }
+      if (Array.isArray(classes)) {
+        return classes;
       }
     } catch (err) {
       console.error("Error reading classes from Redis:", err);
     }
   }
-  return memoryClasses.length > 0 ? memoryClasses : DEFAULT_CLASSES;
+  if (!memoryClassesInitialized) {
+    memoryClasses = [...DEFAULT_CLASSES];
+    memoryClassesInitialized = true;
+  }
+  return memoryClasses;
 }
 var memorySessions = /* @__PURE__ */ new Map();
 function getSessionKey(studentClass, studentName) {

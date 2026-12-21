@@ -10,7 +10,8 @@ let redisInitialized = false;
 let memorySubmissions: SubmissionRecord[] = [];
 let memoryBank: Question[] = DEFAULT_QUESTION_BANK;
 let memoryConfig: ExamConfig = DEFAULT_EXAM_CONFIG;
-let memoryClasses: ClassRoom[] = DEFAULT_CLASSES;
+let memoryClasses: ClassRoom[] = [];
+let memoryClassesInitialized = false;
 let memoryTeachers: TeacherAccount[] = DEFAULT_TEACHERS;
 
 export function getRedis(): Redis | null {
@@ -46,6 +47,8 @@ export function handleCors(req: any, res: any): boolean {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS, PUT');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Storage-Persistent');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   if ((req.method || '').toUpperCase() === 'OPTIONS') {
     res.statusCode = 200;
     res.end();
@@ -55,6 +58,13 @@ export function handleCors(req: any, res: any): boolean {
 }
 
 export async function parseJsonBody(req: any): Promise<any> {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString('utf-8'));
+    } catch {
+      return {};
+    }
+  }
   if (req.body && typeof req.body === 'object') {
     return req.body;
   }
@@ -102,6 +112,8 @@ export function sendJson(res: any, status: number, data: any) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS, PUT');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Storage-Persistent');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.end(JSON.stringify(data));
 }
 
@@ -269,42 +281,31 @@ export async function getClasses(): Promise<ClassRoom[]> {
       if (typeof classes === 'string') {
         try {
           classes = JSON.parse(classes);
-        } catch {}
+        } catch {
+          classes = null;
+        }
       }
-      if (Array.isArray(classes) && classes.length > 0) {
-        const map = new Map<string, ClassRoom>();
-        classes.forEach((c: ClassRoom) => map.set(c.code.trim().toUpperCase(), c));
-        let changed = false;
-
-        for (const def of DEFAULT_CLASSES) {
-          const code = def.code.trim().toUpperCase();
-          if (!map.has(code)) {
-            map.set(code, def);
-            changed = true;
-          } else if (def.code === '7C') {
-            const cur = map.get(code)!;
-            // Ensure 7C is updated with the official 45-min, 34-question exam if it was an old stub
-            if (cur.examConfig?.total_questions_to_pick !== 34 || cur.examTitle !== def.examTitle) {
-              map.set(code, { ...cur, ...def });
-              changed = true;
-            }
-          }
-        }
-
-        const merged = Array.from(map.values());
-        if (changed) {
-          await redis.set('exam:classes', merged);
-        }
-        return merged;
+      if (classes === null || classes === undefined) {
+        // First-time initialization only: seed default classes once
+        await redis.set('exam:classes', DEFAULT_CLASSES);
+        return [...DEFAULT_CLASSES];
+      }
+      if (Array.isArray(classes)) {
+        // Authoritative list: NEVER resurrect deleted default classes
+        return classes;
       }
     } catch (err) {
       console.error('Error reading classes from Redis:', err);
     }
   }
-  return memoryClasses.length > 0 ? memoryClasses : DEFAULT_CLASSES;
+  if (!memoryClassesInitialized) {
+    memoryClasses = [...DEFAULT_CLASSES];
+    memoryClassesInitialized = true;
+  }
+  return memoryClasses;
 }
 
-export async function saveClass(classItem: ClassRoom): Promise<void> {
+export async function saveClass(classItem: ClassRoom): Promise<ClassRoom[]> {
   const current = await getClasses();
   const normalizedCode = classItem.code.trim().toUpperCase();
   const existingIdx = current.findIndex(
@@ -327,12 +328,24 @@ export async function saveClass(classItem: ClassRoom): Promise<void> {
     }
   }
   memoryClasses = updated;
+  memoryClassesInitialized = true;
+  return updated;
 }
 
-export async function deleteClass(idOrCode: string): Promise<void> {
+export async function deleteClass(idOrCode: string, code?: string): Promise<ClassRoom[]> {
   const current = await getClasses();
-  const target = idOrCode.trim().toUpperCase();
-  const updated = current.filter((c) => c.id !== idOrCode && c.code.trim().toUpperCase() !== target);
+  const targetId = idOrCode.trim();
+  const targetUpper = targetId.toUpperCase();
+  const codeUpper = (code || '').trim().toUpperCase();
+
+  const updated = current.filter((c) => {
+    const cId = (c.id || '').trim();
+    const cCodeUpper = (c.code || '').trim().toUpperCase();
+    if (targetId && (cId === targetId || cCodeUpper === targetUpper)) return false;
+    if (codeUpper && cCodeUpper === codeUpper) return false;
+    return true;
+  });
+
   const redis = getRedis();
   if (redis) {
     try {
@@ -342,6 +355,8 @@ export async function deleteClass(idOrCode: string): Promise<void> {
     }
   }
   memoryClasses = updated;
+  memoryClassesInitialized = true;
+  return updated;
 }
 
 // ---------------- TEACHERS ----------------

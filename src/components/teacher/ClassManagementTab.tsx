@@ -32,7 +32,7 @@ interface ClassManagementTabProps {
   bank: Question[];
   currentTeacher?: TeacherAccount | null;
   onSaveClass: (classItem: ClassRoom) => void;
-  onDeleteClass: (classId: string) => void;
+  onDeleteClass: (classId: string, classCode?: string) => void;
   onLaunchClassExam: (classItem: ClassRoom) => void;
   onViewClassSubmissions?: (classCode: string) => void;
 }
@@ -361,7 +361,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
 
   const handleDelete = (c: ClassRoom) => {
     if (window.confirm(`Bạn có chắc muốn xóa lớp học "${c.code} - ${c.name}"?`)) {
-      onDeleteClass(c.id);
+      onDeleteClass(c.id, c.code);
       showToast('success', `Đã xóa lớp: ${c.code}`);
     }
   };

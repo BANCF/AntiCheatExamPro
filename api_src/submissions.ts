@@ -17,8 +17,11 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       const id = url.searchParams.get('id');
       const pathSegments = url.pathname.split('/').filter(Boolean);
       const lastSegment = pathSegments[pathSegments.length - 1];
-      const pathId = lastSegment && lastSegment !== 'submissions' ? lastSegment : null;
-      const body = await parseJsonBody(req);
+      const pathId = lastSegment && lastSegment !== 'submissions' ? decodeURIComponent(lastSegment) : null;
+      let body: any = {};
+      if (!id && !pathId) {
+        body = await parseJsonBody(req);
+      }
       const targetId = id || pathId || body?.id;
 
       if (targetId) {

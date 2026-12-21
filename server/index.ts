@@ -158,10 +158,14 @@ app.delete('/api/teachers/:id', (req, res) => {
 
 // ---------------- Class Rooms Management APIs ----------------
 app.get('/api/classes', (_req, res) => {
+  res.setHeader('X-Storage-Persistent', 'true');
+  res.setHeader('Cache-Control', 'no-store');
   res.json(serverStore.classes);
 });
 
 app.post('/api/classes', (req, res) => {
+  res.setHeader('X-Storage-Persistent', 'true');
+  res.setHeader('Cache-Control', 'no-store');
   const { id, code, name, grade, subject, teacherName, pinCode, examTitle, examConfig, isActive, description } = req.body;
   if (!code || !name) {
     return res.status(400).json({ error: 'Mã lớp và Tên lớp là bắt buộc!' });
@@ -194,14 +198,44 @@ app.post('/api/classes', (req, res) => {
   }
 
   serverStore.persist();
-  res.json({ success: true, classItem });
+  res.json({ success: true, classItem, classes: serverStore.classes, persistent: true });
+});
+
+app.delete('/api/classes', (req, res) => {
+  res.setHeader('X-Storage-Persistent', 'true');
+  res.setHeader('Cache-Control', 'no-store');
+  const targetId = String(req.query.id || '').trim();
+  const targetCode = String(req.query.code || '').trim().toUpperCase();
+  const targetUpper = targetId.toUpperCase();
+  if (!targetId && !targetCode) {
+    return res.status(400).json({ error: 'Thiếu ID lớp cần xóa' });
+  }
+  serverStore.classes = serverStore.classes.filter((c) => {
+    const cId = (c.id || '').trim();
+    const cCodeUpper = (c.code || '').trim().toUpperCase();
+    if (targetId && (cId === targetId || cCodeUpper === targetUpper)) return false;
+    if (targetCode && cCodeUpper === targetCode) return false;
+    return true;
+  });
+  serverStore.persist();
+  res.json({ success: true, classes: serverStore.classes, persistent: true });
 });
 
 app.delete('/api/classes/:id', (req, res) => {
-  const { id } = req.params;
-  serverStore.classes = serverStore.classes.filter((c) => c.id !== id && c.code !== id);
+  res.setHeader('X-Storage-Persistent', 'true');
+  res.setHeader('Cache-Control', 'no-store');
+  const id = String(req.params.id || '').trim();
+  const code = String(req.query.code || '').trim().toUpperCase();
+  const idUpper = id.toUpperCase();
+  serverStore.classes = serverStore.classes.filter((c) => {
+    const cId = (c.id || '').trim();
+    const cCodeUpper = (c.code || '').trim().toUpperCase();
+    if (id && (cId === id || cCodeUpper === idUpper)) return false;
+    if (code && cCodeUpper === code) return false;
+    return true;
+  });
   serverStore.persist();
-  res.json({ success: true });
+  res.json({ success: true, classes: serverStore.classes, persistent: true });
 });
 
 // Start Student Exam

@@ -37,7 +37,7 @@ interface TeacherConsoleProps {
   onUpdateBank: (bank: Question[]) => void;
   onUpdateConfig: (config: ExamConfig) => void;
   onSaveClass: (classItem: ClassRoom) => void;
-  onDeleteClass: (classId: string) => void;
+  onDeleteClass: (classId: string, classCode?: string) => void;
   onClearSubmissions: () => void;
   onDeleteSubmission?: (id: string) => void;
   onDeduplicateSubmissions?: () => void;

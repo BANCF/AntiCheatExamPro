@@ -121,32 +121,11 @@ export function clearActiveSession(): void {
 export function getStoredClasses(): ClassRoom[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.CLASSES);
-    if (!raw) return DEFAULT_CLASSES;
-    const parsed: ClassRoom[] = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      const map = new Map<string, ClassRoom>();
-      parsed.forEach((c) => map.set(c.code.trim().toUpperCase(), c));
-      let changed = false;
-
-      for (const def of DEFAULT_CLASSES) {
-        const code = def.code.trim().toUpperCase();
-        if (!map.has(code)) {
-          map.set(code, def);
-          changed = true;
-        } else if (def.code === '7C') {
-          const cur = map.get(code)!;
-          if (cur.examConfig?.total_questions_to_pick !== 34 || cur.examTitle !== def.examTitle) {
-            map.set(code, { ...cur, ...def });
-            changed = true;
-          }
-        }
-      }
-
-      const merged = Array.from(map.values());
-      if (changed) {
-        saveStoredClasses(merged);
-      }
-      return merged;
+    if (raw === null) return DEFAULT_CLASSES;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      // Respect user deletions and additions — NEVER resurrect deleted default classes
+      return parsed;
     }
     return DEFAULT_CLASSES;
   } catch {
@@ -158,7 +137,19 @@ export function saveStoredClasses(classes: ClassRoom[]): void {
   try {
     localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
   } catch (err) {
-    console.error('Failed to save classes to localStorage:', err);
+    console.error('Failed to save classes to localStorage, retrying without large inline PDFs:', err);
+    try {
+      const stripped = classes.map((c) => {
+        if (c.examConfig?.pdf_url && c.examConfig.pdf_url.length > 50000) {
+          const { pdf_url: _drop, ...restCfg } = c.examConfig;
+          return { ...c, examConfig: restCfg };
+        }
+        return c;
+      });
+      localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(stripped));
+    } catch (retryErr) {
+      console.error('Retry save classes to localStorage also failed:', retryErr);
+    }
   }
 }
 

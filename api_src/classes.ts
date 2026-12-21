@@ -1,10 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getClasses, saveClass, deleteClass, parseJsonBody, sendJson, handleCors } from './_storage';
+import { getClasses, saveClass, deleteClass, isRedisConfigured, parseJsonBody, sendJson, handleCors } from './_storage';
 import type { ClassRoom } from '../src/types/exam';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     if (handleCors(req, res)) return;
+
+    const persistent = isRedisConfigured();
+    res.setHeader('X-Storage-Persistent', String(persistent));
 
     const method = (req.method || 'GET').toUpperCase();
 
@@ -42,26 +45,32 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         createdAt: existing ? existing.createdAt : (createdAt || new Date().toISOString())
       };
 
-      await saveClass(classItem);
-      return sendJson(res, 200, { success: true, classItem });
+      const updatedClasses = await saveClass(classItem);
+      return sendJson(res, 200, { success: true, classItem, classes: updatedClasses, persistent });
     }
 
     if (method === 'DELETE') {
-      // Delete id passed in query, path, or body
+      // Delete id/code passed in query, path, or (only if absent) body
       const url = new URL(req.url || '', `http://${req.headers.host || 'localhost'}`);
       const id = url.searchParams.get('id');
+      const code = url.searchParams.get('code');
       const pathSegments = url.pathname.split('/').filter(Boolean);
       const lastSegment = pathSegments[pathSegments.length - 1];
-      const pathId = lastSegment && lastSegment !== 'classes' ? lastSegment : null;
-      const body = await parseJsonBody(req);
-      const targetId = id || pathId || body?.id;
+      const pathId = lastSegment && lastSegment !== 'classes' ? decodeURIComponent(lastSegment) : null;
 
-      if (!targetId) {
+      let body: any = {};
+      if (!id && !code && !pathId) {
+        body = await parseJsonBody(req);
+      }
+      const targetId = id || pathId || body?.id || code || body?.code || '';
+      const targetCode = code || body?.code || '';
+
+      if (!targetId && !targetCode) {
         return sendJson(res, 400, { error: 'Thiếu ID lớp cần xóa' });
       }
 
-      await deleteClass(targetId);
-      return sendJson(res, 200, { success: true });
+      const updatedClasses = await deleteClass(targetId, targetCode || undefined);
+      return sendJson(res, 200, { success: true, classes: updatedClasses, persistent });
     }
 
     return sendJson(res, 405, { error: 'Method Not Allowed' });

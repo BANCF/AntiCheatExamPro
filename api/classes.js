@@ -177,7 +177,8 @@ var DEFAULT_CLASSES = [
 // api_src/_storage.ts
 var redisInstance = null;
 var redisInitialized = false;
-var memoryClasses = DEFAULT_CLASSES;
+var memoryClasses = [];
+var memoryClassesInitialized = false;
 function getRedis() {
   if (redisInitialized) return redisInstance;
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
@@ -201,6 +202,8 @@ function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   if ((req.method || "").toUpperCase() === "OPTIONS") {
     res.statusCode = 200;
     res.end();
@@ -209,6 +212,13 @@ function handleCors(req, res) {
   return false;
 }
 async function parseJsonBody(req) {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString("utf-8"));
+    } catch {
+      return {};
+    }
+  }
   if (req.body && typeof req.body === "object") {
     return req.body;
   }
@@ -254,7 +264,12 @@ function sendJson(res, status, data) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS, PUT");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.setHeader("Access-Control-Expose-Headers", "X-Storage-Persistent");
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
+}
+function isRedisConfigured() {
+  return getRedis() !== null;
 }
 async function getClasses() {
   const redis = getRedis();
@@ -265,36 +280,25 @@ async function getClasses() {
         try {
           classes = JSON.parse(classes);
         } catch {
+          classes = null;
         }
       }
-      if (Array.isArray(classes) && classes.length > 0) {
-        const map = /* @__PURE__ */ new Map();
-        classes.forEach((c) => map.set(c.code.trim().toUpperCase(), c));
-        let changed = false;
-        for (const def of DEFAULT_CLASSES) {
-          const code = def.code.trim().toUpperCase();
-          if (!map.has(code)) {
-            map.set(code, def);
-            changed = true;
-          } else if (def.code === "7C") {
-            const cur = map.get(code);
-            if (cur.examConfig?.total_questions_to_pick !== 34 || cur.examTitle !== def.examTitle) {
-              map.set(code, { ...cur, ...def });
-              changed = true;
-            }
-          }
-        }
-        const merged = Array.from(map.values());
-        if (changed) {
-          await redis.set("exam:classes", merged);
-        }
-        return merged;
+      if (classes === null || classes === void 0) {
+        await redis.set("exam:classes", DEFAULT_CLASSES);
+        return [...DEFAULT_CLASSES];
+      }
+      if (Array.isArray(classes)) {
+        return classes;
       }
     } catch (err) {
       console.error("Error reading classes from Redis:", err);
     }
   }
-  return memoryClasses.length > 0 ? memoryClasses : DEFAULT_CLASSES;
+  if (!memoryClassesInitialized) {
+    memoryClasses = [...DEFAULT_CLASSES];
+    memoryClassesInitialized = true;
+  }
+  return memoryClasses;
 }
 async function saveClass(classItem) {
   const current = await getClasses();
@@ -318,11 +322,21 @@ async function saveClass(classItem) {
     }
   }
   memoryClasses = updated;
+  memoryClassesInitialized = true;
+  return updated;
 }
-async function deleteClass(idOrCode) {
+async function deleteClass(idOrCode, code) {
   const current = await getClasses();
-  const target = idOrCode.trim().toUpperCase();
-  const updated = current.filter((c) => c.id !== idOrCode && c.code.trim().toUpperCase() !== target);
+  const targetId = idOrCode.trim();
+  const targetUpper = targetId.toUpperCase();
+  const codeUpper = (code || "").trim().toUpperCase();
+  const updated = current.filter((c) => {
+    const cId = (c.id || "").trim();
+    const cCodeUpper = (c.code || "").trim().toUpperCase();
+    if (targetId && (cId === targetId || cCodeUpper === targetUpper)) return false;
+    if (codeUpper && cCodeUpper === codeUpper) return false;
+    return true;
+  });
   const redis = getRedis();
   if (redis) {
     try {
@@ -332,12 +346,16 @@ async function deleteClass(idOrCode) {
     }
   }
   memoryClasses = updated;
+  memoryClassesInitialized = true;
+  return updated;
 }
 
 // api_src/classes.ts
 async function handler(req, res) {
   try {
     if (handleCors(req, res)) return;
+    const persistent = isRedisConfigured();
+    res.setHeader("X-Storage-Persistent", String(persistent));
     const method = (req.method || "GET").toUpperCase();
     if (method === "GET") {
       const classes = await getClasses();
@@ -368,22 +386,27 @@ async function handler(req, res) {
         description: description !== void 0 ? description : existing?.description || "",
         createdAt: existing ? existing.createdAt : createdAt || (/* @__PURE__ */ new Date()).toISOString()
       };
-      await saveClass(classItem);
-      return sendJson(res, 200, { success: true, classItem });
+      const updatedClasses = await saveClass(classItem);
+      return sendJson(res, 200, { success: true, classItem, classes: updatedClasses, persistent });
     }
     if (method === "DELETE") {
       const url = new URL(req.url || "", `http://${req.headers.host || "localhost"}`);
       const id = url.searchParams.get("id");
+      const code = url.searchParams.get("code");
       const pathSegments = url.pathname.split("/").filter(Boolean);
       const lastSegment = pathSegments[pathSegments.length - 1];
-      const pathId = lastSegment && lastSegment !== "classes" ? lastSegment : null;
-      const body = await parseJsonBody(req);
-      const targetId = id || pathId || body?.id;
-      if (!targetId) {
+      const pathId = lastSegment && lastSegment !== "classes" ? decodeURIComponent(lastSegment) : null;
+      let body = {};
+      if (!id && !code && !pathId) {
+        body = await parseJsonBody(req);
+      }
+      const targetId = id || pathId || body?.id || code || body?.code || "";
+      const targetCode = code || body?.code || "";
+      if (!targetId && !targetCode) {
         return sendJson(res, 400, { error: "Thi\u1EBFu ID l\u1EDBp c\u1EA7n x\xF3a" });
       }
-      await deleteClass(targetId);
-      return sendJson(res, 200, { success: true });
+      const updatedClasses = await deleteClass(targetId, targetCode || void 0);
+      return sendJson(res, 200, { success: true, classes: updatedClasses, persistent });
     }
     return sendJson(res, 405, { error: "Method Not Allowed" });
   } catch (err) {
