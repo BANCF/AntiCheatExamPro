@@ -4872,6 +4872,6138 @@ var DEFAULT_QUESTION_BANK = [
     "grade": "L\u1EDBp 7",
     "subject": "Tin h\u1ECDc",
     "term": "Gi\u1EEFa k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_1",
+    "type": "single_choice",
+    "prompt": "Th\xF4ng tin \u0111\u01B0\u1EE3c ghi l\xEAn v\u1EADt mang tin tr\u1EDF th\xE0nh g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_1_a",
+        "text": "Ki\u1EBFn th\u1EE9c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_1_b",
+        "text": "D\u1EEF li\u1EC7u.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_1_c",
+        "text": "B\u1ED9 x\u1EED l\xED.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_1_d",
+        "text": "Ph\u1EA7n m\u1EC1m.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_2",
+    "type": "single_choice",
+    "prompt": "Qu\xE1 tr\xECnh x\u1EED l\xED th\xF4ng tin c\u1EE7a con ng\u01B0\u1EDDi g\u1ED3m nh\u1EEFng ho\u1EA1t \u0111\u1ED9ng c\u01A1 b\u1EA3n n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_2_a",
+        "text": "Thu nh\u1EADn, l\u01B0u tr\u1EEF, x\u1EED l\xED v\xE0 truy\u1EC1n th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_2_b",
+        "text": "Nh\u1EADp li\u1EC7u, t\xEDnh to\xE1n, in \u1EA5n v\xE0 x\xF3a th\xF4ng tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_2_c",
+        "text": "Quan s\xE1t, ghi nh\u1EDB, suy ngh\u0129 v\xE0 sao l\u01B0u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_2_d",
+        "text": "Nghe, nh\xECn, \u0111\u1ECDc v\xE0 vi\u1EBFt th\xF4ng tin.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_3",
+    "type": "single_choice",
+    "prompt": "\u0110\u01A1n v\u1ECB nh\u1ECF nh\u1EA5t \u0111\u1EC3 l\u01B0u tr\u1EEF th\xF4ng tin trong m\xE1y t\xEDnh l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_3_a",
+        "text": "Byte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_3_b",
+        "text": "Kilobyte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_3_c",
+        "text": "Bit.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_3_d",
+        "text": "Megabyte.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_4",
+    "type": "single_choice",
+    "prompt": "Gi\xE1 tr\u1ECB c\u1EE7a 1 Gigabyte (GB) b\u1EB1ng bao nhi\xEAu Megabyte (MB)?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_4_a",
+        "text": "100 MB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_4_b",
+        "text": "1000 MB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_4_c",
+        "text": "1024 MB.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_4_d",
+        "text": "8 MB.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_5",
+    "type": "single_choice",
+    "prompt": "Khi em \u0111\u1ECDc b\u1EA3ng th\xF4ng b\xE1o l\u01B0\u1EE3ng m\u01B0a \u1EDF H\xE0 N\u1ED9i v\xE0 r\xFAt ra nh\u1EADn x\xE9t \u201CTh\xE1ng 7 m\u01B0a nhi\u1EC1u nh\u1EA5t trong n\u0103m\u201D, nh\u1EADn x\xE9t \u0111\xF3 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_5_a",
+        "text": "V\u1EADt mang tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_5_b",
+        "text": "D\u1EEF li\u1EC7u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_5_c",
+        "text": "Th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_5_d",
+        "text": "Thi\u1EBFt b\u1ECB l\u01B0u tr\u1EEF.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_6",
+    "type": "single_choice",
+    "prompt": "Trong m\xE1y t\xEDnh, b\u1ED9 ph\u1EADn n\xE0o th\u1EF1c hi\u1EC7n ho\u1EA1t \u0111\u1ED9ng x\u1EED l\xED th\xF4ng tin t\u01B0\u01A1ng t\u1EF1 nh\u01B0 b\u1ED9 n\xE3o c\u1EE7a con ng\u01B0\u1EDDi?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_6_a",
+        "text": "Thi\u1EBFt b\u1ECB v\xE0o (b\xE0n ph\xEDm, chu\u1ED9t).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_6_b",
+        "text": "B\u1ED9 x\u1EED l\xED (CPU).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_6_c",
+        "text": "Thi\u1EBFt b\u1ECB ra (m\xE0n h\xECnh, loa).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_6_d",
+        "text": "B\u1ED9 nh\u1EDB ngo\xE0i (th\u1EBB nh\u1EDB, \u0111\u0129a quang).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_7",
+    "type": "single_choice",
+    "prompt": "T\u1EA1i sao m\u1ECDi th\xF4ng tin d\u1EA1ng s\u1ED1, v\u0103n b\u1EA3n, h\xECnh \u1EA3nh, \xE2m thanh \u0111\u1EC1u ph\u1EA3i chuy\u1EC3n th\xE0nh d\xE3y bit khi \u0111\u01B0a v\xE0o m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_7_a",
+        "text": "\u0110\u1EC3 con ng\u01B0\u1EDDi d\u1EC5 \u0111\u1ECDc h\u01A1n tr\xEAn m\xE0n h\xECnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_7_b",
+        "text": "V\xEC m\xE1y t\xEDnh th\xF4ng d\u1EE5ng hi\u1EC7n nay ch\u1EC9 l\xE0m vi\u1EC7c v\u1EDBi hai k\xED hi\u1EC7u 0 v\xE0 1.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_7_c",
+        "text": "\u0110\u1EC3 gi\u1EA3m ho\xE0n to\xE0n k\xEDch th\u01B0\u1EDBc t\u1EC7p v\u1EC1 0 byte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_7_d",
+        "text": "V\xEC b\u1ED9 nh\u1EDB m\xE1y t\xEDnh kh\xF4ng th\u1EC3 l\u01B0u tr\u1EEF ch\u1EEF c\xE1i.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_8",
+    "type": "single_choice",
+    "prompt": "M\u1ED9t b\u1EE9c \u1EA3nh ch\u1EE5p c\xF3 dung l\u01B0\u1EE3ng kho\u1EA3ng 4 MB. M\u1ED9t chi\u1EBFc USB c\xF2n tr\u1ED1ng \u0111\xFAng 2 GB c\xF3 th\u1EC3 l\u01B0u tr\u1EEF t\u1ED1i \u0111a bao nhi\xEAu b\u1EE9c \u1EA3nh nh\u01B0 v\u1EADy? (Bi\u1EBFt 1 GB = 1024 MB)",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_8_a",
+        "text": "256 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_8_b",
+        "text": "500 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_8_c",
+        "text": "512 b\u1EE9c \u1EA3nh.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_8_d",
+        "text": "1024 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_9",
+    "type": "single_choice",
+    "prompt": "Em \u0111ang ch\xE9p n\u1ED9i dung t\xF3m t\u1EAFt b\xE0i h\u1ECDc t\u1EEB b\u1EA3ng v\xE0o v\u1EDF \u0111\u1EC3 v\u1EC1 nh\xE0 \xF4n t\u1EADp. Vi\u1EC7c l\xE0m n\xE0y ch\u1EE7 y\u1EBFu thu\u1ED9c ho\u1EA1t \u0111\u1ED9ng n\xE0o trong qu\xE1 tr\xECnh x\u1EED l\xED th\xF4ng tin?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_9_a",
+        "text": "Thu nh\u1EADn th\xF4ng tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_9_b",
+        "text": "L\u01B0u tr\u1EEF th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_9_c",
+        "text": "X\u1EED l\xED th\xF4ng tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_9_d",
+        "text": "Truy\u1EC1n th\xF4ng tin.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_10",
+    "type": "single_choice",
+    "prompt": "M\u1ED9t h\xECnh \u1EA3nh \u0111en tr\u1EAFng k\u0129 thu\u1EADt s\u1ED1 \u0111\u01B0\u1EE3c v\u1EBD tr\xEAn l\u01B0\u1EDBi \xF4 vu\xF4ng k\xEDch th\u01B0\u1EDBc 8 \xD7 8 \u0111i\u1EC3m \u1EA3nh (pixel), m\u1ED7i \u0111i\u1EC3m \u1EA3nh \u0111en tr\u1EAFng d\xF9ng 1 bit \u0111\u1EC3 bi\u1EC3u di\u1EC5n. T\u1ED5ng dung l\u01B0\u1EE3ng c\u1EE7a h\xECnh \u1EA3nh n\xE0y l\xE0 bao nhi\xEAu byte?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_10_a",
+        "text": "8 byte.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_10_b",
+        "text": "16 byte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_10_c",
+        "text": "64 byte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_10_d",
+        "text": "512 byte.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_11",
+    "type": "single_choice",
+    "prompt": "M\u1EA1ng m\xE1y t\xEDnh \u0111\u01B0\u1EE3c h\xECnh th\xE0nh khi n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_11_a",
+        "text": "C\xF3 m\u1ED9t m\xE1y t\xEDnh k\u1EBFt n\u1ED1i v\u1EDBi b\xE0n ph\xEDm v\xE0 chu\u1ED9t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_11_b",
+        "text": "Hai hay nhi\u1EC1u m\xE1y t\xEDnh v\xE0 c\xE1c thi\u1EBFt b\u1ECB \u0111\u01B0\u1EE3c k\u1EBFt n\u1ED1i \u0111\u1EC3 truy\u1EC1n th\xF4ng tin cho nhau.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_11_c",
+        "text": "C\xF3 nhi\u1EC1u m\xE1y t\xEDnh \u0111\u1EB7t chung trong m\u1ED9t c\u0103n ph\xF2ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_11_d",
+        "text": "M\xE1y t\xEDnh \u0111\u01B0\u1EE3c c\xE0i \u0111\u1EB7t nhi\u1EC1u ph\u1EA7n m\u1EC1m h\u1ECDc t\u1EADp.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_12",
+    "type": "single_choice",
+    "prompt": "Ba th\xE0nh ph\u1EA7n ch\xEDnh c\u1EE7a m\u1ED9t m\u1EA1ng m\xE1y t\xEDnh bao g\u1ED3m:",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_12_a",
+        "text": "M\xE0n h\xECnh, b\xE0n ph\xEDm v\xE0 d\xE2y \u0111i\u1EC7n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_12_b",
+        "text": "C\xE1c thi\u1EBFt b\u1ECB \u0111\u1EA7u cu\u1ED1i, c\xE1c thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i v\xE0 ph\u1EA7n m\u1EC1m m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_12_c",
+        "text": "Ng\u01B0\u1EDDi d\xF9ng, m\xE1y ch\u1EE7 v\xE0 tr\xECnh duy\u1EC7t web.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_12_d",
+        "text": "\u1ED4 c\u1EE9ng, th\u1EBB nh\u1EDB v\xE0 b\u1ED9 x\u1EED l\xED trung t\xE2m.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_13",
+    "type": "single_choice",
+    "prompt": "Internet l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_13_a",
+        "text": "M\u1EA1ng k\u1EBFt n\u1ED1i c\xE1c m\xE1y t\xEDnh trong ph\u1EA1m vi m\u1ED9t tr\u01B0\u1EDDng h\u1ECDc.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_13_b",
+        "text": "M\u1ED9t ph\u1EA7n m\u1EC1m d\xF9ng \u0111\u1EC3 so\u1EA1n th\u1EA3o v\u0103n b\u1EA3n tr\u1EF1c tuy\u1EBFn.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_13_c",
+        "text": "M\u1EA1ng li\xEAn k\u1EBFt c\xE1c m\u1EA1ng m\xE1y t\xEDnh tr\xEAn kh\u1EAFp th\u1EBF gi\u1EDBi.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_13_d",
+        "text": "H\u1EC7 th\u1ED1ng c\xE1c \u0111\xE0i ph\xE1t thanh v\xE0 truy\u1EC1n h\xECnh qu\u1ED1c gia.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_14",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 m\xE1y t\xEDnh c\xF3 th\u1EC3 k\u1EBFt n\u1ED1i v\u1EDBi Internet, ng\u01B0\u1EDDi d\xF9ng c\u1EA7n \u0111\u0103ng k\xED d\u1ECBch v\u1EE5 th\xF4ng qua \u0111\xE2u?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_14_a",
+        "text": "M\u1ED9t c\u1EEDa h\xE0ng b\xE1n m\xE1y in.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_14_b",
+        "text": "Nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 Internet (ISP).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_14_c",
+        "text": "Ng\u01B0\u1EDDi qu\u1EA3n tr\u1ECB m\u1ED9t trang web b\u1EA5t k\xEC.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_14_d",
+        "text": "Ph\u1EA7n m\u1EC1m di\u1EC7t virus tr\xEAn m\xE1y t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_15",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o sau \u0111\xE2y KH\xD4NG ph\u1EA3i l\xE0 \u0111\u1EB7c \u0111i\u1EC3m c\u1EE7a Internet?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_15_a",
+        "text": "T\xEDnh to\xE0n c\u1EA7u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_15_b",
+        "text": "T\xEDnh t\u01B0\u01A1ng t\xE1c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_15_c",
+        "text": "T\xEDnh kh\xF4ng ch\u1EE7 s\u1EDF h\u1EEFu.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_15_d",
+        "text": "T\xEDnh ch\xEDnh x\xE1c tuy\u1EC7t \u0111\u1ED1i c\u1EE7a m\u1ECDi th\xF4ng tin.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_16",
+    "type": "single_choice",
+    "prompt": "Thi\u1EBFt b\u1ECB n\xE0o sau \u0111\xE2y l\xE0 thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i (thi\u1EBFt b\u1ECB trung gian) trong m\u1EA1ng m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_16_a",
+        "text": "M\xE1y in v\xE0 m\xE1y qu\xE9t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_16_b",
+        "text": "\u0110i\u1EC7n tho\u1EA1i th\xF4ng minh v\xE0 m\xE1y t\xEDnh b\u1EA3ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_16_c",
+        "text": "B\u1ED9 chuy\u1EC3n m\u1EA1ch (Switch), b\u1ED9 \u0111\u1ECBnh tuy\u1EBFn (Router), \u0111i\u1EC3m truy c\u1EADp kh\xF4ng d\xE2y.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_16_d",
+        "text": "M\xE1y \u1EA3nh k\u0129 thu\u1EADt s\u1ED1 v\xE0 m\xE1y t\xEDnh x\xE1ch tay.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_17",
+    "type": "single_choice",
+    "prompt": "V\xEC sao k\u1EBFt n\u1ED1i m\u1EA1ng kh\xF4ng d\xE2y (nh\u01B0 Wi-Fi) th\u01B0\u1EDDng thu\u1EADn ti\u1EC7n h\u01A1n k\u1EBFt n\u1ED1i c\xF3 d\xE2y \u0111\u1ED1i v\u1EDBi \u0111i\u1EC7n tho\u1EA1i v\xE0 m\xE1y t\xEDnh x\xE1ch tay?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_17_a",
+        "text": "V\xEC thi\u1EBFt b\u1ECB c\xF3 th\u1EC3 linh ho\u1EA1t thay \u0111\u1ED5i v\u1ECB tr\xED m\xE0 v\u1EABn duy tr\xEC k\u1EBFt n\u1ED1i, kh\xF4ng v\u01B0\u1EDBng d\xE2y d\u1EABn.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_17_b",
+        "text": "V\xEC m\u1EA1ng kh\xF4ng d\xE2y kh\xF4ng c\u1EA7n b\u1EA5t k\xEC thi\u1EBFt b\u1ECB ph\xE1t s\xF3ng n\xE0o.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_17_c",
+        "text": "V\xEC m\u1EA1ng kh\xF4ng d\xE2y lu\xF4n c\xF3 t\u1ED1c \u0111\u1ED9 nhanh h\u01A1n m\u1EA1ng c\xE1p quang.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_17_d",
+        "text": "V\xEC m\u1EA1ng kh\xF4ng d\xE2y gi\xFAp ti\u1EBFt ki\u1EC7m ho\xE0n to\xE0n pin cho thi\u1EBFt b\u1ECB.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_18",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EB7c \u0111i\u1EC3m \u201CT\xEDnh kh\xF4ng ch\u1EE7 s\u1EDF h\u1EEFu\u201D c\u1EE7a Internet c\xF3 ngh\u0129a l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_18_a",
+        "text": "Kh\xF4ng ai \u0111\u01B0\u1EE3c ph\xE9p s\u1EED d\u1EE5ng Internet n\u1EBFu ch\u01B0a xin ph\xE9p.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_18_b",
+        "text": "Internet kh\xF4ng thu\u1ED9c quy\u1EC1n s\u1EDF h\u1EEFu hay do ri\xEAng m\u1ED9t c\xE1 nh\xE2n, t\u1ED5 ch\u1EE9c n\xE0o \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_18_c",
+        "text": "M\u1ECDi d\u1ECBch v\u1EE5 tr\xEAn Internet \u0111\u1EC1u ho\xE0n to\xE0n mi\u1EC5n ph\xED.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_18_d",
+        "text": "Kh\xF4ng ai c\xF3 quy\u1EC1n \u0111\u0103ng t\u1EA3i th\xF4ng tin l\xEAn Internet.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_19",
+    "type": "single_choice",
+    "prompt": "L\u1EE3i \xEDch n\xE0o sau \u0111\xE2y c\u1EE7a Internet h\u1ED7 tr\u1EE3 tr\u1EF1c ti\u1EBFp cho vi\u1EC7c h\u1ECDc t\u1EADp c\u1EE7a h\u1ECDc sinh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_19_a",
+        "text": "Tham gia c\xE1c kh\xF3a h\u1ECDc tr\u1EF1c tuy\u1EBFn v\xE0 tra c\u1EE9u ngu\u1ED3n t\xE0i li\u1EC7u h\u1ECDc t\u1EADp phong ph\xFA.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_19_b",
+        "text": "Ch\u01A1i tr\xF2 ch\u01A1i \u0111i\u1EC7n t\u1EED tr\u1EF1c tuy\u1EBFn li\xEAn t\u1EE5c nhi\u1EC1u gi\u1EDD li\u1EC1n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_19_c",
+        "text": "Chia s\u1EBB m\u1EADt kh\u1EA9u t\xE0i kho\u1EA3n h\u1ECDc t\u1EADp cho ng\u01B0\u1EDDi l\u1EA1.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_19_d",
+        "text": "Sao ch\xE9p b\xE0i l\xE0m c\u1EE7a ng\u01B0\u1EDDi kh\xE1c m\xE0 kh\xF4ng c\u1EA7n t\xECm hi\u1EC3u.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_20",
+    "type": "single_choice",
+    "prompt": "Trong m\u1ED9t v\u0103n ph\xF2ng c\xF3 6 m\xE1y t\xEDnh \u0111\u1EC3 b\xE0n nh\u01B0ng ch\u1EC9 c\xF3 1 chi\u1EBFc m\xE1y in. Nh\u1EDD k\u1EBFt n\u1ED1i m\u1EA1ng m\xE1y t\xEDnh, c\u1EA3 6 m\xE1y \u0111\u1EC1u c\xF3 th\u1EC3 in t\xE0i li\u1EC7u ra chi\u1EBFc m\xE1y in \u0111\xF3. \u0110i\u1EC1u n\xE0y th\u1EC3 hi\u1EC7n l\u1EE3i \xEDch n\xE0o c\u1EE7a m\u1EA1ng m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_20_a",
+        "text": "Li\xEAn l\u1EA1c b\u1EB1ng gi\u1ECDng n\xF3i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_20_b",
+        "text": "D\xF9ng chung c\xE1c thi\u1EBFt b\u1ECB tr\xEAn m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_20_c",
+        "text": "T\u0103ng t\u1ED1c \u0111\u1ED9 x\u1EED l\xED c\u1EE7a CPU.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_20_d",
+        "text": "T\u1EF1 \u0111\u1ED9ng s\u1EEDa l\u1ED7i v\u0103n b\u1EA3n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_21",
+    "type": "single_choice",
+    "prompt": "Khi \u0111ang ng\u1ED3i tr\xEAn xe kh\xE1ch di chuy\u1EC3n t\u1EEB H\xE0 N\u1ED9i \u0111i H\u1EA3i Ph\xF2ng, h\xE0nh kh\xE1ch v\u1EABn c\xF3 th\u1EC3 \u0111\u1ECDc b\xE1o v\xE0 nh\u1EAFn tin cho ng\u01B0\u1EDDi th\xE2n qua \u0111i\u1EC7n tho\u1EA1i. T\xECnh hu\u1ED1ng n\xE0y minh h\u1ECDa cho \u0111\u1EB7c \u0111i\u1EC3m n\xE0o c\u1EE7a Internet v\xE0 lo\u1EA1i k\u1EBFt n\u1ED1i n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_21_a",
+        "text": "T\xEDnh d\u1EC5 ti\u1EBFp c\u1EADn \u2013 k\u1EBFt n\u1ED1i kh\xF4ng d\xE2y.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_21_b",
+        "text": "T\xEDnh \u1EA9n danh \u2013 k\u1EBFt n\u1ED1i c\xF3 d\xE2y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_21_c",
+        "text": "T\xEDnh l\u01B0u tr\u1EEF \u2013 k\u1EBFt n\u1ED1i c\xE1p \u0111\u1ED3ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_21_d",
+        "text": "T\xEDnh b\u1EA3o m\u1EADt \u2013 k\u1EBFt n\u1ED1i c\xE1p quang.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_22",
+    "type": "single_choice",
+    "prompt": "Gia \u0111\xECnh b\u1EA1n Minh c\xF3 1 b\u1ED9 \u0111\u1ECBnh tuy\u1EBFn kh\xF4ng d\xE2y (Wireless Router) n\u1ED1i Internet, 2 \u0111i\u1EC7n tho\u1EA1i di \u0111\u1ED9ng, 1 m\xE1y t\xEDnh x\xE1ch tay k\u1EBFt n\u1ED1i Wi-Fi v\xE0 1 m\xE1y t\xEDnh \u0111\u1EC3 b\xE0n n\u1ED1i d\xE2y c\xE1p v\xE0o b\u1ED9 \u0111\u1ECBnh tuy\u1EBFn \u0111\xF3. Nh\u1EADn x\xE9t n\xE0o sau \u0111\xE2y \u0110\xDANG v\u1EC1 h\u1EC7 th\u1ED1ng m\u1EA1ng nh\xE0 b\u1EA1n Minh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_22_a",
+        "text": "Kh\xF4ng t\u1EA1o th\xE0nh m\u1EA1ng m\xE1y t\xEDnh v\xEC d\xF9ng c\u1EA3 d\xE2y d\u1EABn v\xE0 s\xF3ng kh\xF4ng d\xE2y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_22_b",
+        "text": "T\u1EA1o th\xE0nh m\u1EA1ng m\xE1y t\xEDnh g\u1ED3m 4 thi\u1EBFt b\u1ECB \u0111\u1EA7u cu\u1ED1i v\xE0 1 thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i trung gian l\xE0 b\u1ED9 \u0111\u1ECBnh tuy\u1EBFn kh\xF4ng d\xE2y.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_22_c",
+        "text": "Ch\u1EC9 2 \u0111i\u1EC7n tho\u1EA1i v\xE0 m\xE1y t\xEDnh x\xE1ch tay m\u1EDBi n\u1EB1m trong m\u1EA1ng, m\xE1y t\xEDnh \u0111\u1EC3 b\xE0n n\u1EB1m ngo\xE0i m\u1EA1ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_22_d",
+        "text": "B\u1ED9 \u0111\u1ECBnh tuy\u1EBFn kh\xF4ng d\xE2y \u0111\xF3ng vai tr\xF2 l\xE0 thi\u1EBFt b\u1ECB \u0111\u1EA7u cu\u1ED1i.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_23",
+    "type": "single_choice",
+    "prompt": "C\u1EE5m t\u1EEB WWW l\xE0 vi\u1EBFt t\u1EAFt c\u1EE7a c\u1EE5m t\u1EEB ti\u1EBFng Anh n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_23_a",
+        "text": "World Web Wide.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_23_b",
+        "text": "Wide World Web.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_23_c",
+        "text": "World Wide Web.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_23_d",
+        "text": "Web World Wide.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_24",
+    "type": "single_choice",
+    "prompt": "Website l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_24_a",
+        "text": "M\u1ED9t ph\u1EA7n m\u1EC1m d\xF9ng \u0111\u1EC3 so\u1EA1n th\u1EA3o v\u0103n b\u1EA3n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_24_b",
+        "text": "M\u1ED9t t\u1EADp h\u1EE3p c\xE1c trang web li\xEAn quan \u0111\u01B0\u1EE3c truy c\u1EADp th\xF4ng qua m\u1ED9t \u0111\u1ECBa ch\u1EC9.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_24_c",
+        "text": "T\xEAn g\u1ECDi kh\xE1c c\u1EE7a d\xE2y c\xE1p m\u1EA1ng Internet.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_24_d",
+        "text": "Thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng d\xF9ng \u0111\u1EC3 k\u1EBFt n\u1ED1i Wi-Fi.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_25",
+    "type": "single_choice",
+    "prompt": "Trang web \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c m\u1EDF ra khi em truy c\u1EADp v\xE0o m\u1ED9t website \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_25_a",
+        "text": "Trang tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_25_b",
+        "text": "Trang ch\u1EE7 (Home page).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_25_c",
+        "text": "Trang li\xEAn k\u1EBFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_25_d",
+        "text": "Trang t\xECm ki\u1EBFm.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_26",
+    "type": "single_choice",
+    "prompt": "Ph\u1EA7n m\u1EC1m gi\xFAp ng\u01B0\u1EDDi s\u1EED d\u1EE5ng truy c\u1EADp v\xE0 xem c\xE1c trang web tr\xEAn Internet g\u1ECDi l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_26_a",
+        "text": "H\u1EC7 \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_26_b",
+        "text": "Tr\xECnh duy\u1EC7t web.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_26_c",
+        "text": "Ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_26_d",
+        "text": "Ph\u1EA7n m\u1EC1m n\xE9n t\u1EC7p.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_27",
+    "type": "single_choice",
+    "prompt": "\u0110\xE2u l\xE0 t\xEAn m\u1ED9t tr\xECnh duy\u1EC7t web ph\u1ED5 bi\u1EBFn hi\u1EC7n nay?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_27_a",
+        "text": "Microsoft Word.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_27_b",
+        "text": "Google Chrome.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_27_c",
+        "text": "Unikey.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_27_d",
+        "text": "Microsoft PowerPoint.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_28",
+    "type": "single_choice",
+    "prompt": "M\xE1y t\xECm ki\u1EBFm (Search Engine) l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_28_a",
+        "text": "M\u1ED9t thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng g\u1EAFn b\xEAn trong m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_28_b",
+        "text": "M\u1ED9t website \u0111\u1EB7c bi\u1EC7t gi\xFAp ng\u01B0\u1EDDi s\u1EED d\u1EE5ng t\xECm ki\u1EBFm th\xF4ng tin tr\xEAn Internet nhanh ch\xF3ng d\u1EF1a v\xE0o t\u1EEB kh\xF3a.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_28_c",
+        "text": "M\u1ED9t \u1EE9ng d\u1EE5ng ch\u1EC9 d\xF9ng \u0111\u1EC3 nh\u1EAFn tin gi\u1EEFa hai ng\u01B0\u1EDDi.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_28_d",
+        "text": "M\u1ED9t ch\u01B0\u01A1ng tr\xECnh v\u1EBD h\xECnh \u1EA3nh k\u0129 thu\u1EADt s\u1ED1.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_29",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 t\xECm ki\u1EBFm th\xF4ng tin b\u1EB1ng m\xE1y t\xECm ki\u1EBFm, em c\u1EA7n nh\u1EADp g\xEC v\xE0o \xF4 t\xECm ki\u1EBFm?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_29_a",
+        "text": "M\u1EADt kh\u1EA9u m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_29_b",
+        "text": "T\u1EEB kh\xF3a t\xECm ki\u1EBFm.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_29_c",
+        "text": "S\u1ED1 th\u1EE9 t\u1EF1 trong l\u1EDBp.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_29_d",
+        "text": "T\xEAn h\u1EC7 \u0111i\u1EC1u h\xE0nh \u0111ang d\xF9ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_30",
+    "type": "single_choice",
+    "prompt": "C\u1EA5u tr\xFAc chu\u1EA9n c\u1EE7a m\u1ED9t \u0111\u1ECBa ch\u1EC9 th\u01B0 \u0111i\u1EC7n t\u1EED (Email) c\xF3 d\u1EA1ng n\xE0o sau \u0111\xE2y?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_30_a",
+        "text": "<t\xEAn mi\u1EC1n>@<t\xEAn \u0111\u0103ng nh\u1EADp>",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_30_b",
+        "text": "<t\xEAn \u0111\u0103ng nh\u1EADp>#<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5>",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_30_c",
+        "text": "<t\xEAn \u0111\u0103ng nh\u1EADp>@<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5>",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_30_d",
+        "text": "www.<t\xEAn \u0111\u0103ng nh\u1EADp>.com",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_31",
+    "type": "single_choice",
+    "prompt": "\u0110\xE2u l\xE0 m\u1ED9t \u0111\u1ECBa ch\u1EC9 th\u01B0 \u0111i\u1EC7n t\u1EED h\u1EE3p l\u1EC7?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_31_a",
+        "text": "www.moet.gov.vn",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_31_b",
+        "text": "minhanh6a@gmail.com",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_31_c",
+        "text": "minhanh6a.gmail.com",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_31_d",
+        "text": "minh anh@gmail.com",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_32",
+    "type": "single_choice",
+    "prompt": "Si\xEAu v\u0103n b\u1EA3n (Hypertext) kh\xE1c v\u1EDBi v\u0103n b\u1EA3n th\xF4ng th\u01B0\u1EDDng \u1EDF \u0111i\u1EC3m n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_32_a",
+        "text": "Ch\u1EC9 ch\u1EE9a c\xE1c con s\u1ED1 m\xE0 kh\xF4ng c\xF3 ch\u1EEF c\xE1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_32_b",
+        "text": "T\xEDch h\u1EE3p nhi\u1EC1u d\u1EA1ng d\u1EEF li\u1EC7u (v\u0103n b\u1EA3n, h\xECnh \u1EA3nh, \xE2m thanh, video) v\xE0 ch\u1EE9a c\xE1c si\xEAu li\xEAn k\u1EBFt t\u1EDBi c\xE1c trang web kh\xE1c.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_32_c",
+        "text": "Ch\u1EC9 c\xF3 th\u1EC3 \u0111\u1ECDc khi in ra gi\u1EA5y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_32_d",
+        "text": "Kh\xF4ng th\u1EC3 hi\u1EC3n th\u1ECB \u0111\u01B0\u1EE3c tr\xEAn m\xE0n h\xECnh m\xE1y t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_33",
+    "type": "single_choice",
+    "prompt": "Khi di chuy\u1EC3n con tr\u1ECF chu\u1ED9t v\xE0o m\u1ED9t si\xEAu li\xEAn k\u1EBFt (hyperlink) tr\xEAn trang web, con tr\u1ECF chu\u1ED9t th\u01B0\u1EDDng bi\u1EBFn \u0111\u1ED5i th\xE0nh h\xECnh g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_33_a",
+        "text": "H\xECnh \u0111\u1ED3ng h\u1ED3 c\xE1t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_33_b",
+        "text": "H\xECnh b\xE0n tay c\xF3 ng\xF3n tr\u1ECF ch\u1EC9 v\xE0o.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_33_c",
+        "text": "H\xECnh m\u0169i t\xEAn hai chi\u1EC1u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_33_d",
+        "text": "H\xECnh ch\u1EEF I in hoa.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_34",
+    "type": "single_choice",
+    "prompt": "K\u1EBFt qu\u1EA3 m\xE0 m\xE1y t\xECm ki\u1EBFm (nh\u01B0 Google) tr\u1EA3 v\u1EC1 sau khi em g\xF5 t\u1EEB kh\xF3a v\xE0 nh\u1EA5n Enter l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_34_a",
+        "text": "Duy nh\u1EA5t m\u1ED9t t\u1EC7p v\u0103n b\u1EA3n Word \u0111\xE3 so\u1EA1n s\u1EB5n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_34_b",
+        "text": "Danh s\xE1ch c\xE1c li\xEAn k\u1EBFt tr\u1ECF \u0111\u1EBFn nh\u1EEFng trang web c\xF3 ch\u1EE9a t\u1EEB kh\xF3a li\xEAn quan.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_34_c",
+        "text": "M\u1ED9t h\u1ED9p th\u01B0 \u0111i\u1EC7n t\u1EED ch\u1EE9a c\xE1c b\u1EE9c th\u01B0 m\u1EDBi.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_34_d",
+        "text": "M\u1ED9t b\u1EA3ng t\xEDnh th\u1ED1ng k\xEA dung l\u01B0\u1EE3ng m\xE1y t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_35",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o sau \u0111\xE2y ph\xE2n bi\u1EC7t \u0110\xDANG gi\u1EEFa m\xE1y t\xECm ki\u1EBFm (v\xED d\u1EE5 Google) v\xE0 tr\xECnh duy\u1EC7t web (v\xED d\u1EE5 Google Chrome)?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_35_a",
+        "text": "Tr\xECnh duy\u1EC7t web l\xE0 ph\u1EA7n m\u1EC1m \u0111\u1EC3 m\u1EDF v\xE0 xem c\xE1c trang web, c\xF2n m\xE1y t\xECm ki\u1EBFm l\xE0 m\u1ED9t website gi\xFAp t\xECm th\xF4ng tin tr\xEAn Internet.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_35_b",
+        "text": "Tr\xECnh duy\u1EC7t web v\xE0 m\xE1y t\xECm ki\u1EBFm l\xE0 hai t\xEAn g\u1ECDi ho\xE0n to\xE0n gi\u1ED1ng nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_35_c",
+        "text": "M\xE1y t\xECm ki\u1EBFm ph\u1EA3i c\xE0i \u0111\u1EB7t v\xE0o \u1ED5 c\u1EE9ng, c\xF2n tr\xECnh duy\u1EC7t web kh\xF4ng c\u1EA7n c\xE0i \u0111\u1EB7t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_35_d",
+        "text": "Ch\u1EC9 tr\xECnh duy\u1EC7t Google Chrome m\u1EDBi m\u1EDF \u0111\u01B0\u1EE3c m\xE1y t\xECm ki\u1EBFm Google.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_36",
+    "type": "single_choice",
+    "prompt": "So v\u1EDBi th\u01B0 truy\u1EC1n th\u1ED1ng g\u1EEDi qua b\u01B0u \u0111i\u1EC7n, \u01B0u \u0111i\u1EC3m n\u1ED5i b\u1EADt c\u1EE7a th\u01B0 \u0111i\u1EC7n t\u1EED (Email) l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_36_a",
+        "text": "Kh\xF4ng c\u1EA7n m\xE1y t\xEDnh hay k\u1EBFt n\u1ED1i Internet v\u1EABn g\u1EEDi \u0111\u01B0\u1EE3c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_36_b",
+        "text": "Chi ph\xED th\u1EA5p, t\u1ED1c \u0111\u1ED9 truy\u1EC1n g\u1EA7n nh\u01B0 t\u1EE9c th\u1EDDi, c\xF3 th\u1EC3 g\u1EEDi \u0111\u1ED3ng th\u1EDDi cho nhi\u1EC1u ng\u01B0\u1EDDi v\xE0 \u0111\xEDnh k\xE8m t\u1EC7p.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_36_c",
+        "text": "Tuy\u1EC7t \u0111\u1ED1i kh\xF4ng bao gi\u1EDD nh\u1EADn ph\u1EA3i th\u01B0 r\xE1c hay m\xE3 \u0111\u1ED9c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_36_d",
+        "text": "C\xF3 th\u1EC3 g\u1EEDi tr\u1EF1c ti\u1EBFp c\xE1c b\u01B0u ph\u1EA9m v\u1EADt l\xED nh\u01B0 qu\u1EA7n \xE1o, s\xE1ch gi\u1EA5y.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_37",
+    "type": "single_choice",
+    "prompt": "Trong \u0111\u1ECBa ch\u1EC9 th\u01B0 \u0111i\u1EC7n t\u1EED \u201Choangnam2014@gmail.com\u201D, ph\u1EA7n \u201Cgmail.com\u201D cho bi\u1EBFt \u0111i\u1EC1u g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_37_a",
+        "text": "T\xEAn \u0111\u0103ng nh\u1EADp c\u1EE7a ng\u01B0\u1EDDi d\xF9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_37_b",
+        "text": "M\u1EADt kh\u1EA9u h\u1ED9p th\u01B0.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_37_c",
+        "text": "T\xEAn mi\u1EC1n c\u1EE7a nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 th\u01B0 \u0111i\u1EC7n t\u1EED.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_37_d",
+        "text": "\u0110\u1ECBa ch\u1EC9 nh\xE0 ri\xEAng c\u1EE7a b\u1EA1n Ho\xE0ng Nam.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_38",
+    "type": "single_choice",
+    "prompt": "Trong c\u1EEDa s\u1ED5 so\u1EA1n th\u01B0 \u0111i\u1EC7n t\u1EED, khi em mu\u1ED1n g\u1EEDi k\xE8m m\u1ED9t b\xE0i thuy\u1EBFt tr\xECnh PowerPoint ho\u1EB7c b\u1EE9c \u1EA3nh cho b\u1EA1n, em c\u1EA7n s\u1EED d\u1EE5ng ch\u1EE9c n\u0103ng n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_38_a",
+        "text": "Chuy\u1EC3n ti\u1EBFp (Forward).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_38_b",
+        "text": "\u0110\xEDnh k\xE8m t\u1EC7p (bi\u1EC3u t\u01B0\u1EE3ng chi\u1EBFc k\u1EB9p gi\u1EA5y).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_38_c",
+        "text": "Th\u01B0 r\xE1c (Spam).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_38_d",
+        "text": "\u0110\u0103ng xu\u1EA5t (Sign out).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_39",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 t\xECm ki\u1EBFm th\xF4ng tin ch\xEDnh x\xE1c v\u1EC1 \u201Cdi t\xEDch Ho\xE0ng th\xE0nh Th\u0103ng Long\u201D cho b\xE0i thuy\u1EBFt tr\xECnh L\u1ECBch s\u1EED, t\u1EEB kh\xF3a n\xE0o sau \u0111\xE2y gi\xFAp thu h\u1EB9p k\u1EBFt qu\u1EA3 t\xECm ki\u1EBFm hi\u1EC7u qu\u1EA3 nh\u1EA5t?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_39_a",
+        "text": "l\u1ECBch s\u1EED Vi\u1EC7t Nam",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_39_b",
+        "text": "du l\u1ECBch H\xE0 N\u1ED9i",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_39_c",
+        "text": '"Ho\xE0ng th\xE0nh Th\u0103ng Long"',
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_39_d",
+        "text": "di t\xEDch c\u1ED5",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_40",
+    "type": "single_choice",
+    "prompt": "Em mu\u1ED1n xem l\u1EA1i trang web v\u1EEBa truy c\u1EADp ngay tr\u01B0\u1EDBc \u0111\xF3 tr\xEAn c\xF9ng m\u1ED9t th\u1EBB (tab) c\u1EE7a tr\xECnh duy\u1EC7t. Em c\u1EA7n nh\xE1y chu\u1ED9t v\xE0o n\xFAt l\u1EC7nh n\xE0o tr\xEAn thanh c\xF4ng c\u1EE5 tr\xECnh duy\u1EC7t?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_40_a",
+        "text": "N\xFAt m\u0169i t\xEAn quay l\u1EA1i (Back).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_40_b",
+        "text": "N\xFAt m\u0169i t\xEAn \u0111i t\u1EDBi (Forward).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_40_c",
+        "text": "N\xFAt t\u1EA3i l\u1EA1i trang (Reload/Refresh).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_40_d",
+        "text": "N\xFAt d\u1EA5u nh\xE2n (Close).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_41",
+    "type": "single_choice",
+    "prompt": "C\xF4 gi\xE1o g\u1EEDi email giao b\xE0i t\u1EADp nh\xF3m cho c\u1EA3 l\u1EDBp. Em mu\u1ED1n tr\u1EA3 l\u1EDDi l\u1EA1i email \u0111\xF3 cho ri\xEAng c\xF4 gi\xE1o \u0111\u1EC3 n\u1ED9p b\xE0i th\xEC n\xEAn ch\u1ECDn ch\u1EE9c n\u0103ng n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_41_a",
+        "text": "X\xF3a th\u01B0 (Delete).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_41_b",
+        "text": "Tr\u1EA3 l\u1EDDi (Reply).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_41_c",
+        "text": "B\xE1o c\xE1o th\u01B0 r\xE1c (Report spam).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_41_d",
+        "text": "L\u01B0u nh\xE1p (Drafts).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_42",
+    "type": "single_choice",
+    "prompt": "Khi \u0111\u0103ng k\xED t\xE0i kho\u1EA3n Gmail, h\u1EC7 th\u1ED1ng b\xE1o l\u1ED7i \u201CT\xEAn ng\u01B0\u1EDDi d\xF9ng \u0111\xE3 \u0111\u01B0\u1EE3c s\u1EED d\u1EE5ng. H\xE3y th\u1EED t\xEAn kh\xE1c\u201D. Nguy\xEAn nh\xE2n c\u1EE7a th\xF4ng b\xE1o n\xE0y l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_42_a",
+        "text": "M\xE1y t\xEDnh c\u1EE7a em b\u1ECB m\u1EA5t k\u1EBFt n\u1ED1i Internet.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_42_b",
+        "text": "T\xEAn \u0111\u0103ng nh\u1EADp \u0111\xF3 \u0111\xE3 c\xF3 ng\u01B0\u1EDDi kh\xE1c \u0111\u0103ng k\xED tr\xEAn c\xF9ng nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 gmail.com v\xEC m\u1ED7i \u0111\u1ECBa ch\u1EC9 email ph\u1EA3i l\xE0 duy nh\u1EA5t.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_42_c",
+        "text": "M\u1EADt kh\u1EA9u em nh\u1EADp qu\xE1 d\xE0i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_42_d",
+        "text": "Nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 kh\xF4ng cho ph\xE9p h\u1ECDc sinh l\u1EDBp 6 d\xF9ng email.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_43",
+    "type": "single_choice",
+    "prompt": "B\u1EA1n Lan nh\u1EADn \u0111\u01B0\u1EE3c m\u1ED9t email t\u1EEB ng\u01B0\u1EDDi l\u1EA1 c\xF3 ti\xEAu \u0111\u1EC1 \u201CCH\xDAC M\u1EEANG B\u1EA0N TR\xDANG TH\u01AF\u1EDENG \u0110I\u1EC6N THO\u1EA0I 20 TRI\u1EC6U\u201D k\xE8m theo m\u1ED9t t\u1EC7p \u0111\xEDnh k\xE8m l\u1EA1 v\xE0 \u0111\u01B0\u1EDDng link y\xEAu c\u1EA7u nh\u1EADp m\u1EADt kh\u1EA9u email \u0111\u1EC3 nh\u1EADn qu\xE0. C\xE1ch x\u1EED l\xED AN TO\xC0N v\xE0 \u0110\xDANG \u0110\u1EAEN nh\u1EA5t c\u1EE7a Lan l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_43_a",
+        "text": "Nh\xE1y ngay v\xE0o \u0111\u01B0\u1EDDng link v\xE0 nh\u1EADp m\u1EADt kh\u1EA9u \u0111\u1EC3 ki\u1EC3m tra xem c\xF3 th\u1EADt kh\xF4ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_43_b",
+        "text": "T\u1EA3i t\u1EC7p \u0111\xEDnh k\xE8m v\u1EC1 m\u1EDF ra xem r\u1ED3i chuy\u1EC3n ti\u1EBFp cho c\u1EA3 l\u1EDBp c\xF9ng nh\u1EADn th\u01B0\u1EDFng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_43_c",
+        "text": "Kh\xF4ng m\u1EDF t\u1EC7p \u0111\xEDnh k\xE8m, kh\xF4ng nh\xE1y v\xE0o li\xEAn k\u1EBFt l\u1EA1, \u0111\xE1nh d\u1EA5u l\xE0 th\u01B0 r\xE1c/l\u1EEBa \u0111\u1EA3o v\xE0 x\xF3a b\u1ECF, \u0111\u1ED3ng th\u1EDDi b\xE1o cho ng\u01B0\u1EDDi l\u1EDBn bi\u1EBFt.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_43_d",
+        "text": "Tr\u1EA3 l\u1EDDi l\u1EA1i email \u0111\u1EC3 h\u1ECFi \u0111\u1ECBa ch\u1EC9 nh\xE0 ng\u01B0\u1EDDi g\u1EEDi.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_44",
+    "type": "single_choice",
+    "prompt": "Nh\xF3m b\u1EA1n An c\u1EA7n t\xECm ki\u1EBFm h\xECnh \u1EA3nh v\xE0 b\xE0i vi\u1EBFt v\u1EC1 \u201CKh\u1EDFi ngh\u0129a Hai B\xE0 Tr\u01B0ng\u201D \u0111\u1EC3 l\xE0m b\xE1o t\u01B0\u1EDDng \u0111i\u1EC7n t\u1EED. N\u1EBFu g\xF5 t\u1EEB kh\xF3a \u201CHai B\xE0 Tr\u01B0ng\u201D tr\xEAn Google, k\u1EBFt qu\u1EA3 xu\u1EA5t hi\u1EC7n l\u1EABn c\u1EA3 t\xEAn \u0111\u01B0\u1EDDng, qu\u1EADn Hai B\xE0 Tr\u01B0ng \u1EDF H\xE0 N\u1ED9i v\xE0 tr\u01B0\u1EDDng h\u1ECDc. B\u1EA1n An n\xEAn \u0111i\u1EC1u ch\u1EC9nh c\xE1ch t\xECm ki\u1EBFm nh\u01B0 th\u1EBF n\xE0o \u0111\u1EC3 l\u1ECDc \u0111\xFAng t\u01B0 li\u1EC7u l\u1ECBch s\u1EED c\u1EA7n thi\u1EBFt?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_dc_44_a",
+        "text": "\u0110\u1ED5i sang tr\xECnh duy\u1EC7t web kh\xE1c v\xE0 v\u1EABn g\xF5 t\u1EEB kh\xF3a \u201CHai B\xE0 Tr\u01B0ng\u201D.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_44_b",
+        "text": 'C\u1EE5 th\u1EC3 h\xF3a t\u1EEB kh\xF3a th\xE0nh \u201Ckh\u1EDFi ngh\u0129a Hai B\xE0 Tr\u01B0ng n\u0103m 40\u201D ho\u1EB7c \u0111\u1EB7t trong d\u1EA5u ngo\u1EB7c k\xE9p "kh\u1EDFi ngh\u0129a Hai B\xE0 Tr\u01B0ng" k\u1EBFt h\u1EE3p chuy\u1EC3n sang th\u1EBB H\xECnh \u1EA3nh khi c\u1EA7n t\xECm \u1EA3nh.',
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_dc_44_c",
+        "text": "G\xF5 ch\u1EEF in hoa to\xE0n b\u1ED9 t\u1EEB kh\xF3a \u201CHAI B\xC0 TR\u01AFNG\u201D.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_dc_44_d",
+        "text": "T\u1EAFt m\xE1y t\xEDnh kh\u1EDFi \u0111\u1ED9ng l\u1EA1i \u0111\u1EC3 Google hi\u1EC3n th\u1ECB k\u1EBFt qu\u1EA3 kh\xE1c.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_45",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CTh\xF4ng tin, d\u1EEF li\u1EC7u v\xE0 bi\u1EC3u di\u1EC5n th\xF4ng tin trong m\xE1y t\xEDnh\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_45_a",
+        "text": "Th\xF4ng tin l\xE0 nh\u1EEFng g\xEC \u0111em l\u1EA1i hi\u1EC3u bi\u1EBFt cho con ng\u01B0\u1EDDi, c\xF2n d\u1EEF li\u1EC7u l\xE0 th\xF4ng tin \u0111\u01B0\u1EE3c ghi l\xEAn v\u1EADt mang tin.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_45_b",
+        "text": "Trong m\xE1y t\xEDnh, 1 byte b\u1EB1ng 10 bit v\xE0 bit l\xE0 \u0111\u01A1n v\u1ECB nh\u1ECF nh\u1EA5t trong l\u01B0u tr\u1EEF th\xF4ng tin.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_45_c",
+        "text": "M\u1ED9t t\u1EC7p video c\xF3 dung l\u01B0\u1EE3ng 2048 MB th\xEC c\xF3 dung l\u01B0\u1EE3ng t\u01B0\u01A1ng \u0111\u01B0\u01A1ng \u0111\xFAng 2 GB.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_45_d",
+        "text": "Khi m\u1ED9t b\u1EE9c \u1EA3nh \u0111en tr\u1EAFng 4 \xD7 4 \u0111i\u1EC3m \u1EA3nh \u0111\u01B0\u1EE3c s\u1ED1 h\xF3a (quy \u01B0\u1EDBc \xF4 \u0111en l\xE0 1, \xF4 tr\u1EAFng l\xE0 0), to\xE0n b\u1ED9 b\u1EE9c \u1EA3nh \u0111\xF3 c\u1EA7n 16 bit \u0111\u1EC3 bi\u1EC3u di\u1EC5n.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_46",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CM\u1EA1ng m\xE1y t\xEDnh v\xE0 c\xE1c th\xE0nh ph\u1EA7n m\u1EA1ng\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_46_a",
+        "text": "Ch\u1EC9 c\u1EA7n hai m\xE1y t\xEDnh \u0111\u01B0\u1EE3c k\u1EBFt n\u1ED1i v\u1EDBi nhau \u0111\u1EC3 truy\u1EC1n th\xF4ng tin l\xE0 \u0111\xE3 t\u1EA1o th\xE0nh m\u1ED9t m\u1EA1ng m\xE1y t\xEDnh.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_46_b",
+        "text": "M\xE1y t\xEDnh \u0111\u1EC3 b\xE0n, \u0111i\u1EC7n tho\u1EA1i th\xF4ng minh v\xE0 m\xE1y in k\u1EBFt n\u1ED1i v\xE0o m\u1EA1ng \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 c\xE1c thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_46_c",
+        "text": "S\xF3ng Wi-Fi v\xE0 Bluetooth thu\u1ED9c lo\u1EA1i \u0111\u01B0\u1EDDng truy\u1EC1n d\u1EEF li\u1EC7u kh\xF4ng nh\xECn th\u1EA5y (kh\xF4ng d\xE2y).",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_46_d",
+        "text": "Khi k\u1EBFt n\u1ED1i m\u1EA1ng, ng\u01B0\u1EDDi s\u1EED d\u1EE5ng c\xF3 th\u1EC3 chia s\u1EBB d\u1EEF li\u1EC7u v\xE0 d\xF9ng chung c\xE1c thi\u1EBFt b\u1ECB nh\u01B0 m\xE1y in.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_47",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CInternet \u2013 \u0110\u1EB7c \u0111i\u1EC3m v\xE0 l\u1EE3i \xEDch\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_47_a",
+        "text": "Internet thu\u1ED9c quy\u1EC1n s\u1EDF h\u1EEFu v\xE0 qu\u1EA3n l\xED duy nh\u1EA5t c\u1EE7a m\u1ED9t t\u1ED5 ch\u1EE9c to\xE0n c\u1EA7u n\xEAn m\u1ECDi th\xF4ng tin tr\xEAn \u0111\xF3 \u0111\u1EC1u \u0111\xE3 \u0111\u01B0\u1EE3c ki\u1EC3m duy\u1EC7t tuy\u1EC7t \u0111\u1ED1i.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_47_b",
+        "text": "Nh\u1EDD Internet, h\u1ECDc sinh c\xF3 th\u1EC3 tham gia l\u1EDBp h\u1ECDc tr\u1EF1c tuy\u1EBFn, trao \u0111\u1ED5i b\xE0i t\u1EADp v\xE0 tra c\u1EE9u t\u1EEB \u0111i\u1EC3n m\u1ECDi l\xFAc m\u1ECDi n\u01A1i.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_47_c",
+        "text": "T\xEDnh t\u01B0\u01A1ng t\xE1c c\u1EE7a Internet cho ph\xE9p ng\u01B0\u1EDDi d\xF9ng kh\xF4ng ch\u1EC9 \u0111\u1ECDc th\xF4ng tin m\xE0 c\xF2n c\xF3 th\u1EC3 b\xECnh lu\u1EADn, g\u1EEDi c\xE2u h\u1ECFi v\xE0 chia s\u1EBB b\xE0i vi\u1EBFt.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_47_d",
+        "text": "M\xE1y t\xEDnh kh\xF4ng c\u1EA7n \u0111\u0103ng k\xED d\u1ECBch v\u1EE5 v\u1EDBi nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 Internet (ISP) v\u1EABn c\xF3 th\u1EC3 t\u1EF1 \u0111\u1ED9ng truy c\u1EADp Internet \u1EDF b\u1EA5t k\xEC \u0111\xE2u.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_48",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CM\u1EA1ng th\xF4ng tin to\xE0n c\u1EA7u (World Wide Web)\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_48_a",
+        "text": "World Wide Web (WWW) l\xE0 m\u1ED9t t\xEAn g\u1ECDi kh\xE1c c\u1EE7a m\u1EA1ng Internet.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_48_b",
+        "text": "M\u1ED7i website \u0111\u1EC1u c\xF3 m\u1ED9t \u0111\u1ECBa ch\u1EC9 truy c\u1EADp ri\xEAng v\xE0 th\u01B0\u1EDDng m\u1EDF \u0111\u1EA7u b\u1EB1ng trang ch\u1EE7.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_48_c",
+        "text": "Tr\xECnh duy\u1EC7t web (nh\u01B0 Google Chrome, Microsoft Edge, Firefox) l\xE0 ph\u1EA7n m\u1EC1m gi\xFAp ng\u01B0\u1EDDi d\xF9ng truy c\u1EADp v\xE0 xem n\u1ED9i dung c\xE1c trang web.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_48_d",
+        "text": "Si\xEAu li\xEAn k\u1EBFt tr\xEAn m\u1ED9t trang web ch\u1EC9 c\xF3 th\u1EC3 d\u1EABn \u0111\u1EBFn v\u1ECB tr\xED kh\xE1c tr\xEAn c\xF9ng trang web \u0111\xF3, kh\xF4ng th\u1EC3 m\u1EDF sang website kh\xE1c.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_49",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CT\xECm ki\u1EBFm th\xF4ng tin tr\xEAn Internet\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_49_a",
+        "text": "Google, Bing v\xE0 C\u1ED1c C\u1ED1c l\xE0 nh\u1EEFng v\xED d\u1EE5 ph\u1ED5 bi\u1EBFn v\u1EC1 m\xE1y t\xECm ki\u1EBFm.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_49_b",
+        "text": "M\xE1y t\xECm ki\u1EBFm lu\xF4n t\xECm \u0111\u01B0\u1EE3c m\u1ECDi th\xF4ng tin m\u1EADt trong m\xE1y t\xEDnh c\xE1 nh\xE2n c\u1EE7a ng\u01B0\u1EDDi kh\xE1c.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_49_c",
+        "text": "Khi k\u1EBFt qu\u1EA3 t\xECm ki\u1EBFm qu\xE1 nhi\u1EC1u v\xE0 lan man, ng\u01B0\u1EDDi d\xF9ng n\xEAn thu h\u1EB9p t\u1EEB kh\xF3a cho c\u1EE5 th\u1EC3 h\u01A1n ho\u1EB7c \u0111\u1EB7t c\u1EE5m t\u1EEB kh\xF3a ch\xEDnh x\xE1c trong d\u1EA5u ngo\u1EB7c k\xE9p.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_49_d",
+        "text": "M\xE1y t\xECm ki\u1EBFm ch\u1EC9 h\u1ED7 tr\u1EE3 t\xECm ki\u1EBFm th\xF4ng tin d\u1EA1ng v\u0103n b\u1EA3n, kh\xF4ng h\u1ED7 tr\u1EE3 t\xECm ki\u1EBFm h\xECnh \u1EA3nh hay video.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_dc_tf_50",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc t\xECnh hu\u1ED1ng sau v\u1EC1 \u201CTh\u01B0 \u0111i\u1EC7n t\u1EED (Email)\u201D: B\u1EA1n H\xF9ng c\xF3 \u0111\u1ECBa ch\u1EC9 email l\xE0 hung6b@gmail.com mu\u1ED1n g\u1EEDi th\u01B0 \u0111\xEDnh k\xE8m t\u1EC7p \u1EA3nh cho hai b\u1EA1n l\xE0 Mai (mai6b@yahoo.com) v\xE0 Nam (nam6b@gmail.com) \u0111\u1EC3 chu\u1EA9n b\u1ECB b\xE0i thuy\u1EBFt tr\xECnh nh\xF3m.",
+    "items": [
+      {
+        "id": "sub_t6_ck1_dc_50_a",
+        "text": "B\u1EA1n H\xF9ng kh\xF4ng th\u1EC3 g\u1EEDi th\u01B0 t\u1EEB t\xE0i kho\u1EA3n @gmail.com sang t\xE0i kho\u1EA3n @yahoo.com c\u1EE7a b\u1EA1n Mai v\xEC kh\xE1c nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_dc_50_b",
+        "text": "B\u1EA1n H\xF9ng c\xF3 th\u1EC3 g\u1EEDi c\xF9ng m\u1ED9t b\u1EE9c th\u01B0 \u0111i\u1EC7n t\u1EED \u0111\u1ED3ng th\u1EDDi cho c\u1EA3 b\u1EA1n Mai v\xE0 b\u1EA1n Nam trong m\u1ED9t l\u1EA7n g\u1EEDi.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_50_c",
+        "text": "\u0110\u1EC3 \u0111\u1EA3m b\u1EA3o an to\xE0n t\xE0i kho\u1EA3n, sau khi s\u1EED d\u1EE5ng email tr\xEAn m\xE1y t\xEDnh ph\xF2ng th\u1EF1c h\xE0nh \u1EDF tr\u01B0\u1EDDng, b\u1EA1n H\xF9ng c\u1EA7n nh\u1EA5n \u0110\u0103ng xu\u1EA5t (Sign out) tr\u01B0\u1EDBc khi r\u1EDDi \u0111i.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_dc_50_d",
+        "text": "N\u1EBFu h\u1ED9p th\u01B0 c\u1EE7a b\u1EA1n H\xF9ng nh\u1EADn \u0111\u01B0\u1EE3c email t\u1EEB ng\u01B0\u1EDDi l\u1EA1 k\xE8m t\u1EC7p tin t\xEAn \u201CQuaTang.exe\u201D, b\u1EA1n H\xF9ng n\xEAn m\u1EDF ngay \u0111\u1EC3 ki\u1EC3m tra v\xEC email lu\xF4n an to\xE0n, kh\xF4ng c\xF3 virus.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_1",
+    "type": "single_choice",
+    "prompt": "Th\xF4ng tin \u0111\u01B0\u1EE3c ghi l\xEAn v\u1EADt mang tin tr\u1EDF th\xE0nh g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_1_a",
+        "text": "D\u1EEF li\u1EC7u.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_1_b",
+        "text": "Ph\u1EA7n m\u1EC1m.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_1_c",
+        "text": "Ki\u1EBFn th\u1EE9c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_1_d",
+        "text": "B\u1ED9 x\u1EED l\xED.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_2",
+    "type": "single_choice",
+    "prompt": "Qu\xE1 tr\xECnh x\u1EED l\xED th\xF4ng tin c\u1EE7a con ng\u01B0\u1EDDi g\u1ED3m nh\u1EEFng ho\u1EA1t \u0111\u1ED9ng c\u01A1 b\u1EA3n n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_2_a",
+        "text": "Thu nh\u1EADn, l\u01B0u tr\u1EEF, x\u1EED l\xED v\xE0 truy\u1EC1n th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_2_b",
+        "text": "T\xECm ki\u1EBFm, thu th\u1EADp, sao ch\xE9p v\xE0 chia s\u1EBB v\u0103n b\u1EA3n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_2_c",
+        "text": "Quan s\xE1t, ghi nh\u1EDB, suy lu\u1EADn v\xE0 so s\xE1nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_2_d",
+        "text": "Nh\u1EADp li\u1EC7u, t\xEDnh to\xE1n v\xE0 in \u1EA5n d\u1EEF li\u1EC7u.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_3",
+    "type": "single_choice",
+    "prompt": "\u0110\u01A1n v\u1ECB nh\u1ECF nh\u1EA5t d\xF9ng \u0111\u1EC3 l\u01B0u tr\u1EEF th\xF4ng tin trong m\xE1y t\xEDnh l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_3_a",
+        "text": "Megabyte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_3_b",
+        "text": "Bit.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_3_c",
+        "text": "Kilobyte.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_3_d",
+        "text": "Byte.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_4",
+    "type": "single_choice",
+    "prompt": "Trong c\xE1c \u0111\u01A1n v\u1ECB \u0111o dung l\u01B0\u1EE3ng th\xF4ng tin, 1 Gigabyte (GB) b\u1EB1ng bao nhi\xEAu Megabyte (MB)?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_4_a",
+        "text": "2048 MB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_4_b",
+        "text": "512 MB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_4_c",
+        "text": "1000 MB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_4_d",
+        "text": "1024 MB.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_5",
+    "type": "single_choice",
+    "prompt": "M\u1EA1ng m\xE1y t\xEDnh \u0111\u01B0\u1EE3c h\xECnh th\xE0nh khi n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_5_a",
+        "text": "M\u1ED9t m\xE1y t\xEDnh x\xE1ch tay \u0111\u01B0\u1EE3c c\xE0i \u0111\u1EB7t s\u1EB5n nhi\u1EC1u ph\u1EA7n m\u1EC1m h\u1ECDc t\u1EADp v\xE0 v\u1EBD h\xECnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_5_b",
+        "text": "Nhi\u1EC1u m\xE1y t\xEDnh c\xE1 nh\xE2n \u0111\u01B0\u1EE3c \u0111\u1EB7t g\u1EA7n nhau trong c\xF9ng m\u1ED9t ph\xF2ng tin h\u1ECDc.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_5_c",
+        "text": "M\u1ED9t m\xE1y t\xEDnh \u0111\u1EC3 b\xE0n \u0111\u01B0\u1EE3c c\u1EAFm \u0111\u1EA7y \u0111\u1EE7 m\xE0n h\xECnh, b\xE0n ph\xEDm v\xE0 chu\u1ED9t quang.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_5_d",
+        "text": "Hai hay nhi\u1EC1u m\xE1y t\xEDnh v\xE0 thi\u1EBFt b\u1ECB \u0111\u01B0\u1EE3c k\u1EBFt n\u1ED1i \u0111\u1EC3 truy\u1EC1n th\xF4ng tin cho nhau.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_6",
+    "type": "single_choice",
+    "prompt": "Ba th\xE0nh ph\u1EA7n ch\xEDnh c\u1EE7a m\u1ED9t m\u1EA1ng m\xE1y t\xEDnh bao g\u1ED3m nh\u1EEFng g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_6_a",
+        "text": "Ng\u01B0\u1EDDi s\u1EED d\u1EE5ng m\u1EA1ng, nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 v\xE0 b\u1ED9 nh\u1EDB ngo\xE0i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_6_b",
+        "text": "Thi\u1EBFt b\u1ECB \u0111\u1EA7u cu\u1ED1i, thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i v\xE0 ph\u1EA7n m\u1EC1m m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_6_c",
+        "text": "M\xE0n h\xECnh, b\xE0n ph\xEDm c\xF3 d\xE2y v\xE0 chu\u1ED9t quang.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_6_d",
+        "text": "\u1ED4 \u0111\u0129a c\u1EE9ng g\u1EAFn trong, th\u1EBB nh\u1EDB di \u0111\u1ED9ng v\xE0 h\u1EC7 \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_7",
+    "type": "single_choice",
+    "prompt": "Internet \u0111\u01B0\u1EE3c \u0111\u1ECBnh ngh\u0129a \u0111\xFAng nh\u1EA5t l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_7_a",
+        "text": "H\u1EC7 th\u1ED1ng \u0111\xE0i ph\xE1t thanh v\xE0 truy\u1EC1n h\xECnh ph\u1EE7 s\xF3ng to\xE0n qu\u1ED1c gia.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_7_b",
+        "text": "Ph\u1EA7n m\u1EC1m \u1EE9ng d\u1EE5ng h\u1ED7 tr\u1EE3 so\u1EA1n th\u1EA3o v\u0103n b\u1EA3n v\xE0 t\u1EA1o b\u1EA3ng t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_7_c",
+        "text": "M\u1EA1ng n\u1ED9i b\u1ED9 ch\u1EC9 n\u1ED1i c\xE1c m\xE1y t\xEDnh trong tr\u01B0\u1EDDng h\u1ECDc.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_7_d",
+        "text": "M\u1EA1ng li\xEAn k\u1EBFt c\xE1c m\u1EA1ng m\xE1y t\xEDnh tr\xEAn kh\u1EAFp th\u1EBF gi\u1EDBi.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_8",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 k\u1EBFt n\u1ED1i m\xE1y t\xEDnh v\u1EDBi Internet, ng\u01B0\u1EDDi d\xF9ng c\u1EA7n \u0111\u0103ng k\xED d\u1ECBch v\u1EE5 th\xF4ng qua \u0111\u01A1n v\u1ECB n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_8_a",
+        "text": "C\u1EEDa h\xE0ng b\xE1n thi\u1EBFt b\u1ECB m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_8_b",
+        "text": "Ng\u01B0\u1EDDi qu\u1EA3n tr\u1ECB m\u1ED9t trang web.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_8_c",
+        "text": "Nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 Internet.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_8_d",
+        "text": "Nh\xE0 s\u1EA3n xu\u1EA5t ph\u1EA7n m\u1EC1m di\u1EC7t virus.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_9",
+    "type": "single_choice",
+    "prompt": "C\u1EE5m t\u1EEB vi\u1EBFt t\u1EAFt WWW \u0111\u1EA1i di\u1EC7n cho c\u1EE5m t\u1EEB ti\u1EBFng Anh n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_9_a",
+        "text": "World Web Wide.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_9_b",
+        "text": "Wide World Web.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_9_c",
+        "text": "Web World Wide.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_9_d",
+        "text": "World Wide Web.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_10",
+    "type": "single_choice",
+    "prompt": "Website l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_10_a",
+        "text": "\u0110\u01B0\u1EDDng d\xE2y c\xE1p quang chuy\xEAn d\u1EE5ng n\u1ED1i tr\u1EF1c ti\u1EBFp gi\u1EEFa hai m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_10_b",
+        "text": "T\u1EADp h\u1EE3p c\xE1c trang web li\xEAn quan c\xF3 chung m\u1ED9t \u0111\u1ECBa ch\u1EC9 truy c\u1EADp.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_10_c",
+        "text": "Thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng trung gian d\xF9ng \u0111\u1EC3 ph\xE1t s\xF3ng m\u1EA1ng kh\xF4ng d\xE2y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_10_d",
+        "text": "Ph\u1EA7n m\u1EC1m c\xE0i \u0111\u1EB7t tr\xEAn m\xE1y t\xEDnh d\xF9ng \u0111\u1EC3 so\u1EA1n v\u0103n b\u1EA3n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_11",
+    "type": "single_choice",
+    "prompt": "Trang web \u0111\u1EA7u ti\xEAn m\u1EDF ra khi em truy c\u1EADp v\xE0o m\u1ED9t website \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_11_a",
+        "text": "Trang t\xECm ki\u1EBFm.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_11_b",
+        "text": "Trang ch\u1EE7.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_11_c",
+        "text": "Trang li\xEAn k\u1EBFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_11_d",
+        "text": "Trang tin.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_12",
+    "type": "single_choice",
+    "prompt": "Ph\u1EA7n m\u1EC1m gi\xFAp ng\u01B0\u1EDDi s\u1EED d\u1EE5ng truy c\u1EADp v\xE0 xem c\xE1c trang web tr\xEAn Internet g\u1ECDi l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_12_a",
+        "text": "H\u1EC7 \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_12_b",
+        "text": "Ph\u1EA7n m\u1EC1m n\xE9n t\u1EC7p.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_12_c",
+        "text": "Tr\xECnh duy\u1EC7t web.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_12_d",
+        "text": "Ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_13",
+    "type": "single_choice",
+    "prompt": "Ph\u1EA7n m\u1EC1m n\xE0o sau \u0111\xE2y l\xE0 m\u1ED9t tr\xECnh duy\u1EC7t web ph\u1ED5 bi\u1EBFn?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_13_a",
+        "text": "Google Chrome.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_13_b",
+        "text": "Microsoft Excel.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_13_c",
+        "text": "Microsoft Word.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_13_d",
+        "text": "Unikey.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_14",
+    "type": "single_choice",
+    "prompt": "M\xE1y t\xECm ki\u1EBFm (Search Engine) l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_14_a",
+        "text": "Thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng gi\xFAp t\u0103ng t\u1ED1c \u0111\u1ED9 x\u1EED l\xED m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_14_b",
+        "text": "\u1EE8ng d\u1EE5ng nh\u1EAFn tin n\u1ED9i b\u1ED9 gi\u1EEFa hai m\xE1y t\xEDnh \u0111\u1EB7t trong c\xF9ng m\u1ED9t ph\xF2ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_14_c",
+        "text": "B\u1ED9 \u0111\u1ECBnh tuy\u1EBFn kh\xF4ng d\xE2y ph\xE1t t\xEDn hi\u1EC7u Wi-Fi cho c\xE1c thi\u1EBFt b\u1ECB di \u0111\u1ED9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_14_d",
+        "text": "Website gi\xFAp t\xECm ki\u1EBFm th\xF4ng tin tr\xEAn Internet nhanh theo t\u1EEB kh\xF3a.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_15",
+    "type": "single_choice",
+    "prompt": "C\u1EA5u tr\xFAc chu\u1EA9n c\u1EE7a m\u1ED9t \u0111\u1ECBa ch\u1EC9 th\u01B0 \u0111i\u1EC7n t\u1EED (Email) c\xF3 d\u1EA1ng n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_15_a",
+        "text": "<t\xEAn \u0111\u0103ng nh\u1EADp>@<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5>",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_15_b",
+        "text": "<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p>@<t\xEAn \u0111\u0103ng nh\u1EADp>",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_15_c",
+        "text": "www.<t\xEAn \u0111\u0103ng nh\u1EADp>.<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5>",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_15_d",
+        "text": "<t\xEAn \u0111\u0103ng nh\u1EADp>#<t\xEAn mi\u1EC1n nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5>",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_16",
+    "type": "single_choice",
+    "prompt": "D\u1ECBch v\u1EE5 n\xE0o tr\xEAn Internet cho ph\xE9p g\u1EEDi v\xE0 nh\u1EADn th\u01B0 k\xE8m t\u1EC7p tin g\u1EA7n nh\u01B0 t\u1EE9c th\u1EDDi qua m\u1EA1ng m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_16_a",
+        "text": "Tr\xECnh duy\u1EC7t web.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_16_b",
+        "text": "Th\u01B0 \u0111i\u1EC7n t\u1EED (Email).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_16_c",
+        "text": "B\u01B0u \u0111i\u1EC7n truy\u1EC1n th\u1ED1ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_16_d",
+        "text": "M\xE1y t\xECm ki\u1EBFm.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_17",
+    "type": "single_choice",
+    "prompt": "Khi \u0111\u1ECDc b\u1EA3ng l\u01B0\u1EE3ng m\u01B0a H\xE0 N\u1ED9i v\xE0 r\xFAt ra nh\u1EADn x\xE9t \u201CTh\xE1ng 7 m\u01B0a nhi\u1EC1u nh\u1EA5t\u201D, nh\u1EADn x\xE9t \u0111\xF3 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_17_a",
+        "text": "Thi\u1EBFt b\u1ECB nh\u1EDB.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_17_b",
+        "text": "Th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_17_c",
+        "text": "V\u1EADt mang tin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_17_d",
+        "text": "D\u1EEF li\u1EC7u.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_18",
+    "type": "single_choice",
+    "prompt": "V\xEC sao v\u0103n b\u1EA3n, h\xECnh \u1EA3nh v\xE0 \xE2m thanh \u0111\u1EC1u ph\u1EA3i chuy\u1EC3n th\xE0nh d\xE3y bit khi \u0111\u01B0a v\xE0o m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_18_a",
+        "text": "V\xEC con ng\u01B0\u1EDDi \u0111\u1ECDc m\xE3 nh\u1ECB ph\xE2n nhanh h\u01A1n ch\u1EEF vi\u1EBFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_18_b",
+        "text": "V\xEC b\u1ED9 nh\u1EDB ngo\xE0i nh\u01B0 th\u1EBB nh\u1EDB kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c h\xECnh \u1EA3nh hay \xE2m thanh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_18_c",
+        "text": "V\xEC m\xE1y t\xEDnh hi\u1EC7n nay ch\u1EC9 l\xE0m vi\u1EC7c v\u1EDBi hai k\xED hi\u1EC7u 0 v\xE0 1.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_18_d",
+        "text": "V\xEC qu\xE1 tr\xECnh n\xE0y gi\xFAp gi\u1EA3m dung l\u01B0\u1EE3ng m\u1ECDi t\u1EC7p v\u1EC1 \u0111\xFAng b\u1EB1ng 0 byte.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_19",
+    "type": "single_choice",
+    "prompt": "Nh\xF3m thi\u1EBFt b\u1ECB n\xE0o sau \u0111\xE2y \u0111\u1EC1u l\xE0 thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i (trung gian) trong m\u1EA1ng m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_19_a",
+        "text": "B\u1ED9 chuy\u1EC3n m\u1EA1ch, b\u1ED9 \u0111\u1ECBnh tuy\u1EBFn v\xE0 \u0111i\u1EC3m truy c\u1EADp kh\xF4ng d\xE2y.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_19_b",
+        "text": "M\xE1y in d\xF9ng chung, m\xE1y qu\xE9t t\xE0i li\u1EC7u v\xE0 m\xE1y \u1EA3nh k\u0129 thu\u1EADt s\u1ED1.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_19_c",
+        "text": "M\xE1y t\xEDnh \u0111\u1EC3 b\xE0n, m\xE1y t\xEDnh x\xE1ch tay v\xE0 \u0111i\u1EC7n tho\u1EA1i th\xF4ng minh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_19_d",
+        "text": "Tr\xECnh duy\u1EC7t web, \u1EE9ng d\u1EE5ng nh\u1EAFn tin v\xE0 h\u1EC7 \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_20",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o sau \u0111\xE2y KH\xD4NG ph\u1EA3i l\xE0 \u0111\u1EB7c \u0111i\u1EC3m c\u1EE7a Internet?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_20_a",
+        "text": "C\xF3 t\xEDnh t\u01B0\u01A1ng t\xE1c, cho ph\xE9p ng\u01B0\u1EDDi d\xF9ng trao \u0111\u1ED5i th\xF4ng tin hai chi\u1EC1u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_20_b",
+        "text": "C\xF3 t\xEDnh kh\xF4ng ch\u1EE7 s\u1EDF h\u1EEFu, kh\xF4ng thu\u1ED9c ri\xEAng c\xE1 nh\xE2n n\xE0o.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_20_c",
+        "text": "C\xF3 t\xEDnh to\xE0n c\u1EA7u, k\u1EBFt n\u1ED1i ng\u01B0\u1EDDi d\xF9ng \u1EDF kh\u1EAFp m\u1ECDi n\u01A1i tr\xEAn th\u1EBF gi\u1EDBi.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_20_d",
+        "text": "M\u1ECDi th\xF4ng tin \u0111\u0103ng t\u1EA3i tr\xEAn Internet \u0111\u1EC1u ch\xEDnh x\xE1c tuy\u1EC7t \u0111\u1ED1i.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_21",
+    "type": "single_choice",
+    "prompt": "V\xEC sao k\u1EBFt n\u1ED1i m\u1EA1ng kh\xF4ng d\xE2y (Wi-Fi) th\u01B0\u1EDDng ti\u1EC7n d\u1EE5ng h\u01A1n m\u1EA1ng c\xF3 d\xE2y cho \u0111i\u1EC7n tho\u1EA1i?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_21_a",
+        "text": "M\u1EA1ng kh\xF4ng d\xE2y gi\xFAp \u0111i\u1EC7n tho\u1EA1i kh\xF4ng b\u1ECB ti\xEAu hao dung l\u01B0\u1EE3ng pin.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_21_b",
+        "text": "Thi\u1EBFt b\u1ECB c\xF3 th\u1EC3 di chuy\u1EC3n linh ho\u1EA1t m\xE0 v\u1EABn duy tr\xEC \u0111\u01B0\u1EE3c k\u1EBFt n\u1ED1i.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_21_c",
+        "text": "M\u1EA1ng kh\xF4ng d\xE2y lu\xF4n c\xF3 t\u1ED1c \u0111\u1ED9 truy\u1EC1n nhanh h\u01A1n m\u1EA1ng c\xE1p quang.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_21_d",
+        "text": "M\u1EA1ng kh\xF4ng d\xE2y kh\xF4ng c\u1EA7n thi\u1EBFt b\u1ECB ph\xE1t s\xF3ng trung gian.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_22",
+    "type": "single_choice",
+    "prompt": "Si\xEAu v\u0103n b\u1EA3n (Hypertext) kh\xE1c v\u1EDBi v\u0103n b\u1EA3n th\xF4ng th\u01B0\u1EDDng \u1EDF \u0111i\u1EC3m n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_22_a",
+        "text": "Ch\u1EC9 m\u1EDF \u0111\u01B0\u1EE3c b\u1EB1ng ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh m\xE0 kh\xF4ng m\u1EDF tr\xEAn tr\xECnh duy\u1EC7t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_22_b",
+        "text": "T\xEDch h\u1EE3p nhi\u1EC1u d\u1EA1ng d\u1EEF li\u1EC7u v\xE0 ch\u1EE9a c\xE1c si\xEAu li\xEAn k\u1EBFt.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_22_c",
+        "text": "Ch\u1EC9 ch\u1EE9a c\xE1c ch\u1EEF s\u1ED1 0 v\xE0 1, kh\xF4ng hi\u1EC7n ch\u1EEF c\xE1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_22_d",
+        "text": "Ch\u1EC9 \u0111\u1ECDc \u0111\u01B0\u1EE3c n\u1ED9i dung sau khi in tr\u1EF1c ti\u1EBFp ra gi\u1EA5y tr\u1EAFng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_23",
+    "type": "single_choice",
+    "prompt": "Khi di chuy\u1EC3n con tr\u1ECF chu\u1ED9t v\xE0o m\u1ED9t si\xEAu li\xEAn k\u1EBFt tr\xEAn trang web, con tr\u1ECF th\u01B0\u1EDDng \u0111\u1ED5i th\xE0nh h\xECnh g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_23_a",
+        "text": "H\xECnh d\u1EA5u nh\xE2n m\xE0u \u0111\u1ECF \u0111\u1EC3 \u0111\xF3ng c\u1EEDa s\u1ED5.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_23_b",
+        "text": "H\xECnh chi\u1EBFc \u0111\u1ED3ng h\u1ED3 c\xE1t xoay tr\xF2n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_23_c",
+        "text": "H\xECnh b\xE0n tay c\xF3 ng\xF3n tr\u1ECF ch\u1EC9 v\xE0o.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_23_d",
+        "text": "H\xECnh m\u0169i t\xEAn hai chi\u1EC1u \u0111\u1EC3 k\xE9o gi\xE3n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_24",
+    "type": "single_choice",
+    "prompt": "K\u1EBFt qu\u1EA3 m\xE0 m\xE1y t\xECm ki\u1EBFm tr\u1EA3 v\u1EC1 sau khi g\xF5 t\u1EEB kh\xF3a v\xE0 nh\u1EA5n Enter l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_24_a",
+        "text": "M\u1ED9t h\u1ED9p th\u01B0 \u0111i\u1EC7n t\u1EED m\u1EDBi ch\u1EE9a th\u01B0 c\u1EE7a nh\u1EEFng ng\u01B0\u1EDDi tr\xF9ng t\u1EEB kh\xF3a.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_24_b",
+        "text": "B\u1EA3ng th\u1ED1ng k\xEA dung l\u01B0\u1EE3ng tr\u1ED1ng c\u1EE7a \u1ED5 \u0111\u0129a c\u1EE9ng tr\xEAn m\xE1y t\xEDnh em.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_24_c",
+        "text": "Danh s\xE1ch li\xEAn k\u1EBFt tr\u1ECF t\u1EDBi trang web ch\u1EE9a t\u1EEB kh\xF3a li\xEAn quan.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_24_d",
+        "text": "M\u1ED9t t\u1EC7p v\u0103n b\u1EA3n ho\xE0n ch\u1EC9nh \u0111\xE3 \u0111\u01B0\u1EE3c m\xE1y t\xEDnh so\u1EA1n s\u1EB5n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_25",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o ph\xE2n bi\u1EC7t \u0110\xDANG gi\u1EEFa tr\xECnh duy\u1EC7t web v\xE0 m\xE1y t\xECm ki\u1EBFm?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_25_a",
+        "text": "Tr\xECnh duy\u1EC7t web v\xE0 m\xE1y t\xECm ki\u1EBFm l\xE0 hai t\xEAn g\u1ECDi kh\xE1c nhau c\u1EE7a m\u1ED9t ph\u1EA7n m\u1EC1m.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_25_b",
+        "text": "M\xE1y t\xECm ki\u1EBFm ph\u1EA3i c\xE0i v\xE0o \u1ED5 c\u1EE9ng, c\xF2n tr\xECnh duy\u1EC7t ch\u1EC9 m\u1EDF qua link.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_25_c",
+        "text": "M\u1ED7i tr\xECnh duy\u1EC7t web ch\u1EC9 truy c\u1EADp \u0111\u01B0\u1EE3c m\u1ED9t m\xE1y t\xECm ki\u1EBFm c\u1ED1 \u0111\u1ECBnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_25_d",
+        "text": "Tr\xECnh duy\u1EC7t l\xE0 ph\u1EA7n m\u1EC1m xem web, c\xF2n m\xE1y t\xECm ki\u1EBFm l\xE0 website t\xECm tin.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_26",
+    "type": "single_choice",
+    "prompt": "Trong \u0111\u1ECBa ch\u1EC9 email \u201Choangnam2014@gmail.com\u201D, ph\u1EA7n \u201Cgmail.com\u201D cho bi\u1EBFt \u0111i\u1EC1u g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_26_a",
+        "text": "T\xEAn \u0111\u0103ng nh\u1EADp ri\xEAng c\u1EE7a ng\u01B0\u1EDDi s\u1EDF h\u1EEFu h\u1ED9p th\u01B0.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_26_b",
+        "text": "\u0110\u1ECBa ch\u1EC9 nh\xE0 ri\xEAng v\xE0 s\u1ED1 \u0111i\u1EC7n tho\u1EA1i c\u1EE7a ng\u01B0\u1EDDi d\xF9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_26_c",
+        "text": "M\u1EADt kh\u1EA9u b\u1EA3o v\u1EC7 t\xE0i kho\u1EA3n email tr\xEAn m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_26_d",
+        "text": "T\xEAn mi\u1EC1n c\u1EE7a nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 th\u01B0 \u0111i\u1EC7n t\u1EED.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_27",
+    "type": "single_choice",
+    "prompt": "Trong c\u1EEDa s\u1ED5 so\u1EA1n th\u01B0 \u0111i\u1EC7n t\u1EED, bi\u1EC3u t\u01B0\u1EE3ng chi\u1EBFc k\u1EB9p gi\u1EA5y c\xF3 c\xF4ng d\u1EE5ng g\xEC?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_27_a",
+        "text": "\u0110\xEDnh k\xE8m t\u1EC7p g\u1EEDi \u0111i c\xF9ng b\u1EE9c th\u01B0.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_27_b",
+        "text": "Thay \u0111\u1ED5i m\u1EADt kh\u1EA9u \u0111\u0103ng nh\u1EADp c\u1EE7a t\xE0i kho\u1EA3n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_27_c",
+        "text": "\u0110\u0103ng xu\u1EA5t kh\u1ECFi h\u1ED9p th\u01B0 \u0111ang m\u1EDF hi\u1EC7n t\u1EA1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_27_d",
+        "text": "Chuy\u1EC3n b\u1EE9c th\u01B0 v\xE0o m\u1EE5c th\u01B0 r\xE1c.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_28",
+    "type": "single_choice",
+    "prompt": "Khi m\u1EDF nhi\u1EC1u trang web c\xF9ng l\xFAc tr\xEAn m\u1ED9t c\u1EEDa s\u1ED5 tr\xECnh duy\u1EC7t, th\xE0nh ph\u1EA7n n\xE0o gi\xFAp chuy\u1EC3n qua l\u1EA1i gi\u1EEFa c\xE1c trang \u0111\xF3?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_28_a",
+        "text": "C\xE1c th\u1EBB (Tab) tr\xEAn thanh tr\xEAn c\xF9ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_28_b",
+        "text": "N\xFAt t\u1EAFt ngu\u1ED3n trong b\u1EA3ng ch\u1ECDn Start.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_28_c",
+        "text": "C\u1ED5ng c\u1EAFm d\xE2y c\xE1p m\u1EA1ng ph\xEDa sau th\xE2n m\xE1y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_28_d",
+        "text": "Th\u01B0 m\u1EE5c th\u01B0 r\xE1c trong h\u1ED9p th\u01B0 \u0111i\u1EC7n t\u1EED.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_29",
+    "type": "single_choice",
+    "prompt": "M\u1ED9t b\u1EE9c \u1EA3nh ch\u1EE5p c\xF3 dung l\u01B0\u1EE3ng 4 MB. Chi\u1EBFc USB c\xF2n tr\u1ED1ng \u0111\xFAng 2 GB l\u01B0u \u0111\u01B0\u1EE3c t\u1ED1i \u0111a bao nhi\xEAu b\u1EE9c \u1EA3nh nh\u01B0 v\u1EADy? (1 GB = 1024 MB)",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_29_a",
+        "text": "256 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_29_b",
+        "text": "1024 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_29_c",
+        "text": "512 b\u1EE9c \u1EA3nh.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_29_d",
+        "text": "500 b\u1EE9c \u1EA3nh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_30",
+    "type": "single_choice",
+    "prompt": "Th\u01B0 vi\u1EC7n tr\u01B0\u1EDDng c\xF3 5 m\xE1y t\xEDnh n\u1ED1i m\u1EA1ng d\xF9ng chung 1 chi\u1EBFc m\xE1y in. Vi\u1EC7c n\xE0y th\u1EC3 hi\u1EC7n l\u1EE3i \xEDch n\xE0o c\u1EE7a m\u1EA1ng m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_30_a",
+        "text": "Gi\xFAp m\xE1y t\xEDnh ho\u1EA1t \u0111\u1ED9ng khi m\u1EA5t \u0111i\u1EC7n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_30_b",
+        "text": "T\u1EF1 \u0111\u1ED9ng sao l\u01B0u t\u1EC7p l\xEAn \u0111\xE1m m\xE2y qu\u1ED1c t\u1EBF.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_30_c",
+        "text": "D\xF9ng chung c\xE1c thi\u1EBFt b\u1ECB tr\xEAn m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_30_d",
+        "text": "T\u0103ng t\u1ED1c \u0111\u1ED9 x\u1EED l\xED c\u1EE7a CPU.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_31",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 t\xECm ki\u1EBFm ch\xEDnh x\xE1c t\xE0i li\u1EC7u v\u1EC1 c\u1EE5m t\u1EEB \u201CHo\xE0ng th\xE0nh Th\u0103ng Long\u201D tr\xEAn Google, c\xE1ch nh\u1EADp t\u1EEB kh\xF3a n\xE0o hi\u1EC7u qu\u1EA3 nh\u1EA5t?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_31_a",
+        "text": '"Ho\xE0ng th\xE0nh Th\u0103ng Long"',
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_31_b",
+        "text": "l\u1ECBch s\u1EED Vi\u1EC7t Nam",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_31_c",
+        "text": "di t\xEDch l\u1ECBch s\u1EED c\u1ED5 t\u1EA1i H\xE0 N\u1ED9i",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_31_d",
+        "text": "\u0111\u1ECBa \u0111i\u1EC3m du l\u1ECBch n\u1ED5i ti\u1EBFng mi\u1EC1n B\u1EAFc",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_32",
+    "type": "single_choice",
+    "prompt": "\u0110\u1EC3 xem l\u1EA1i trang web v\u1EEBa r\u1EDDi kh\u1ECFi ngay tr\u01B0\u1EDBc \u0111\xF3 tr\xEAn c\xF9ng m\u1ED9t th\u1EBB tr\xECnh duy\u1EC7t, em nh\xE1y chu\u1ED9t v\xE0o n\xFAt l\u1EC7nh n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t6_ck1_kt_32_a",
+        "text": "N\xFAt t\u1EA3i l\u1EA1i trang (Reload).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_32_b",
+        "text": "N\xFAt \u0111i t\u1EDBi (Forward).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t6_ck1_kt_32_c",
+        "text": "N\xFAt quay l\u1EA1i (Back).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t6_ck1_kt_32_d",
+        "text": "N\xFAt \u0111\xF3ng th\u1EBB (Close).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_tf_1",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CM\u1EA1ng m\xE1y t\xEDnh v\xE0 Internet\u201D:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_kt_1_a",
+        "text": "S\xF3ng Wi-Fi v\xE0 Bluetooth thu\u1ED9c lo\u1EA1i \u0111\u01B0\u1EDDng truy\u1EC1n d\u1EEF li\u1EC7u kh\xF4ng nh\xECn th\u1EA5y (kh\xF4ng d\xE2y).",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_kt_1_b",
+        "text": "M\xE1y t\xEDnh \u0111\u1EC3 b\xE0n, \u0111i\u1EC7n tho\u1EA1i th\xF4ng minh v\xE0 m\xE1y in n\u1ED1i m\u1EA1ng \u0111\u1EC1u \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 thi\u1EBFt b\u1ECB k\u1EBFt n\u1ED1i.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_kt_1_c",
+        "text": "Internet kh\xF4ng thu\u1ED9c quy\u1EC1n s\u1EDF h\u1EEFu c\u1EE7a ri\xEAng c\xE1 nh\xE2n hay t\u1ED5 ch\u1EE9c n\xE0o n\xEAn m\u1ECDi th\xF4ng tin tr\xEAn \u0111\xF3 kh\xF4ng ph\u1EA3i l\xFAc n\xE0o c\u0169ng \u0111\xE3 \u0111\u01B0\u1EE3c ki\u1EC3m ch\u1EE9ng.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_kt_1_d",
+        "text": "M\xE1y t\xEDnh kh\xF4ng c\u1EA7n \u0111\u0103ng k\xED d\u1ECBch v\u1EE5 v\u1EDBi nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 Internet (ISP) v\u1EABn t\u1EF1 \u0111\u1ED9ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c v\xE0o Internet \u1EDF b\u1EA5t k\xEC \u0111\xE2u.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "dung_sai_chum",
+      "cd2_mang_may_tinh_va_internet"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin6_ck1_kt_tf_2",
+    "type": "true_false",
+    "prompt": "T\xECnh hu\u1ED1ng: B\u1EA1n H\xF9ng (hung6b@gmail.com) \u0111ang d\xF9ng m\xE1y t\xEDnh t\u1EA1i ph\xF2ng th\u1EF1c h\xE0nh Tin h\u1ECDc \u0111\u1EC3 g\u1EEDi email \u0111\xEDnh k\xE8m b\xE0i thuy\u1EBFt tr\xECnh cho hai b\u1EA1n l\xE0 Mai (mai6b@yahoo.com) v\xE0 Nam (nam6b@gmail.com). Trong h\u1ED9p th\u01B0 \u0111\u1EBFn c\u1EE7a H\xF9ng b\u1EA5t ng\u1EDD c\xF3 th\u01B0 t\u1EEB ng\u01B0\u1EDDi l\u1EA1 b\xE1o \u201CTr\xFAng th\u01B0\u1EDFng 20 tri\u1EC7u\u201D k\xE8m t\u1EC7p \u201CQuaTang.exe\u201D v\xE0 \u0111\u01B0\u1EDDng link y\xEAu c\u1EA7u nh\u1EADp m\u1EADt kh\u1EA9u email. \u0110\xE1nh gi\xE1 c\xE1c nh\u1EADn \u0111\u1ECBnh sau:",
+    "items": [
+      {
+        "id": "sub_t6_ck1_kt_2_a",
+        "text": "H\xF9ng kh\xF4ng th\u1EC3 g\u1EEDi th\u01B0 cho Mai v\xEC \u0111\u1ECBa ch\u1EC9 email c\u1EE7a Mai d\xF9ng nh\xE0 cung c\u1EA5p d\u1ECBch v\u1EE5 @yahoo.com kh\xE1c v\u1EDBi @gmail.com.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t6_ck1_kt_2_b",
+        "text": "H\xF9ng c\xF3 th\u1EC3 g\u1EEDi c\xF9ng m\u1ED9t b\u1EE9c th\u01B0 k\xE8m t\u1EC7p b\xE0i thuy\u1EBFt tr\xECnh \u0111\u1ED3ng th\u1EDDi cho c\u1EA3 Mai v\xE0 Nam trong m\u1ED9t l\u1EA7n g\u1EEDi.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_kt_2_c",
+        "text": "H\xF9ng kh\xF4ng n\xEAn m\u1EDF t\u1EC7p \u201CQuaTang.exe\u201D v\xE0 kh\xF4ng nh\u1EADp m\u1EADt kh\u1EA9u v\xE0o \u0111\u01B0\u1EDDng link l\u1EA1 v\xEC \u0111\xF3 c\xF3 d\u1EA5u hi\u1EC7u th\u01B0 l\u1EEBa \u0111\u1EA3o, ch\u1EE9a m\xE3 \u0111\u1ED9c.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t6_ck1_kt_2_d",
+        "text": "Sau khi g\u1EEDi b\xE0i xong tr\xEAn m\xE1y t\xEDnh d\xF9ng chung \u1EDF tr\u01B0\u1EDDng, H\xF9ng ch\u1EC9 c\u1EA7n \u0111\xF3ng c\u1EEDa s\u1ED5 tr\xECnh duy\u1EC7t m\xE0 kh\xF4ng c\u1EA7n nh\u1EA5n \u0110\u0103ng xu\u1EA5t (Sign out).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_6",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_101",
+      "dung_sai_chum",
+      "cd3_luu_tru_tim_kiem_trao_doi"
+    ],
+    "grade": "L\u1EDBp 6",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_1",
+    "type": "single_choice",
+    "prompt": "Thi\u1EBFt b\u1ECB n\xE0o sau \u0111\xE2y v\u1EEBa l\xE0 thi\u1EBFt b\u1ECB v\xE0o v\u1EEBa l\xE0 thi\u1EBFt b\u1ECB ra?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_1_a",
+        "text": "B\xE0n ph\xEDm m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_1_b",
+        "text": "M\xE0n h\xECnh c\u1EA3m \u1EE9ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_1_c",
+        "text": "M\xE1y chi\u1EBFu.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_1_d",
+        "text": "Loa m\xE1y t\xEDnh th\xF4ng th\u01B0\u1EDDng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_2",
+    "type": "single_choice",
+    "prompt": "Ph\u1EA7n m\u1EC1m n\xE0o sau \u0111\xE2y l\xE0 h\u1EC7 \u0111i\u1EC1u h\xE0nh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_2_a",
+        "text": "Microsoft Excel.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_2_b",
+        "text": "Google Chrome.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_2_c",
+        "text": "Windows 10.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_2_d",
+        "text": "Microsoft PowerPoint.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_3",
+    "type": "single_choice",
+    "prompt": "Trong h\u1EC7 \u0111i\u1EC1u h\xE0nh Windows, t\u1EC7p ch\u01B0\u01A1ng tr\xECnh m\xE1y t\xEDnh th\u01B0\u1EDDng c\xF3 ph\u1EA7n m\u1EDF r\u1ED9ng n\xE0o sau \u0111\xE2y?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_3_a",
+        "text": ".docx, .txt",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_3_b",
+        "text": ".jpg, .png",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_3_c",
+        "text": ".exe, .com, .bat, .msi",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_3_d",
+        "text": ".mp3, .mp4",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_4",
+    "type": "single_choice",
+    "prompt": "Ch\u1EE9c n\u0103ng n\xE0o sau \u0111\xE2y KH\xD4NG ph\u1EA3i l\xE0 ch\u1EE9c n\u0103ng c\u1EE7a h\u1EC7 \u0111i\u1EC1u h\xE0nh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_4_a",
+        "text": "Qu\u1EA3n l\xED c\xE1c thi\u1EBFt b\u1ECB v\xE0 d\u1EEF li\u1EC7u c\u1EE7a m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_4_b",
+        "text": "Cung c\u1EA5p giao di\u1EC7n trao \u0111\u1ED5i th\xF4ng tin gi\u1EEFa ng\u01B0\u1EDDi d\xF9ng v\xE0 m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_4_c",
+        "text": "T\u1EA1o v\xE0 ch\u1EC9nh s\u1EEDa hi\u1EC7u \u1EE9ng cho m\u1ED9t b\u1EE9c \u1EA3nh ngh\u1EC7 thu\u1EADt.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_4_d",
+        "text": "Cung c\u1EA5p m\xF4i tr\u01B0\u1EDDng \u0111\u1EC3 ch\u1EA1y c\xE1c ph\u1EA7n m\u1EC1m \u1EE9ng d\u1EE5ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_5",
+    "type": "single_choice",
+    "prompt": "So v\u1EDBi sao l\u01B0u c\u1EE5c b\u1ED9 (l\u01B0u v\xE0o USB \u0111\u1EC3 c\xF9ng m\xE1y t\xEDnh), \u01B0u \u0111i\u1EC3m n\u1ED5i b\u1EADt c\u1EE7a sao l\u01B0u t\u1EEB xa b\u1EB1ng c\xF4ng ngh\u1EC7 \u0111\xE1m m\xE2y l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_5_a",
+        "text": "Kh\xF4ng c\u1EA7n k\u1EBFt n\u1ED1i Internet v\u1EABn c\xF3 th\u1EC3 truy c\u1EADp \u0111\u01B0\u1EE3c m\u1ECDi l\xFAc.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_5_b",
+        "text": "D\u1EEF li\u1EC7u v\u1EABn an to\xE0n khi m\xE1y t\xEDnh g\u1ED1c b\u1ECB h\u1ECFng ho\u1EB7c th\u1EA5t l\u1EA1c v\xE0 c\xF3 th\u1EC3 truy c\u1EADp t\u1EEB b\u1EA5t k\xEC m\xE1y t\xEDnh n\xE0o c\xF3 Internet.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_5_c",
+        "text": "Tuy\u1EC7t \u0111\u1ED1i kh\xF4ng bao gi\u1EDD c\u1EA7n d\xF9ng m\u1EADt kh\u1EA9u b\u1EA3o v\u1EC7.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_5_d",
+        "text": "Lu\xF4n c\xF3 t\u1ED1c \u0111\u1ED9 sao ch\xE9p nhanh h\u01A1n \u1ED5 c\u1EE9ng g\u1EAFn trong.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_6",
+    "type": "single_choice",
+    "prompt": "Trong File Explorer, khi th\u1EF1c hi\u1EC7n c\u1EB7p l\u1EC7nh Cut v\xE0 Paste \u0111\u1ED1i v\u1EDBi m\u1ED9t th\u01B0 m\u1EE5c, k\u1EBFt qu\u1EA3 n\xE0o s\u1EBD x\u1EA3y ra?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_6_a",
+        "text": "Th\u01B0 m\u1EE5c b\u1ECB x\xF3a v\u0129nh vi\u1EC5n kh\u1ECFi m\xE1y t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_6_b",
+        "text": "T\u1EA1o ra m\u1ED9t b\u1EA3n sao m\u1EDBi v\xE0 v\u1EABn gi\u1EEF nguy\xEAn th\u01B0 m\u1EE5c \u1EDF v\u1ECB tr\xED c\u0169.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_6_c",
+        "text": "Th\u01B0 m\u1EE5c \u0111\u01B0\u1EE3c di chuy\u1EC3n t\u1EEB v\u1ECB tr\xED c\u0169 sang v\u1ECB tr\xED m\u1EDBi.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_6_d",
+        "text": "Th\u01B0 m\u1EE5c \u0111\u01B0\u1EE3c \u0111\u1ED5i sang t\xEAn m\u1EDBi t\u1EA1i ch\u1ED7 c\u0169.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_7",
+    "type": "single_choice",
+    "prompt": "M\u1EADt kh\u1EA9u n\xE0o sau \u0111\xE2y l\xE0 m\u1EADt kh\u1EA9u M\u1EA0NH nh\u1EA5t \u0111\u1EC3 b\u1EA3o v\u1EC7 t\xE0i kho\u1EA3n tr\xEAn m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_7_a",
+        "text": "12345678",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_7_b",
+        "text": "nguyenvanan",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_7_c",
+        "text": "HaNoi2026",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_7_d",
+        "text": "T!nH0c#7A26",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_8",
+    "type": "single_choice",
+    "prompt": "M\xE1y t\xEDnh c\u1EE7a em \u0111ang m\u1EDF v\xE0 ch\u1EC9nh s\u1EEDa m\u1ED9t t\u1EC7p v\u0103n b\u1EA3n l\u01B0u tr\u1EF1c ti\u1EBFp tr\xEAn th\u1EBB nh\u1EDB USB. Th\u1EE9 t\u1EF1 c\xE1c thao t\xE1c \u0110\xDANG nh\u1EA5t \u0111\u1EC3 t\u1EAFt m\xE1y t\xEDnh an to\xE0n m\xE0 kh\xF4ng l\xE0m m\u1EA5t hay h\u1ECFng d\u1EEF li\u1EC7u tr\xEAn th\u1EBB nh\u1EDB l\xE0:",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_8_a",
+        "text": "R\xFAt th\u1EBB nh\u1EDB ra tr\u01B0\u1EDBc \u2192 \u0110\xF3ng t\u1EC7p \u2192 Ch\u1ECDn Shut down.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_8_b",
+        "text": "L\u01B0u n\u1ED9i dung t\u1EC7p \u2192 \u0110\xF3ng t\u1EC7p \u0111ang m\u1EDF \u2192 Ch\u1ECDn ng\u1EAFt k\u1EBFt n\u1ED1i an to\xE0n (Safe To Remove Hardware / Eject) r\u1ED3i r\xFAt th\u1EBB nh\u1EDB \u2192 Ch\u1ECDn Shut down.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_8_c",
+        "text": "Ch\u1ECDn Shut down ngay l\u1EADp t\u1EE9c \u2192 R\xFAt th\u1EBB nh\u1EDB khi m\xE1y \u0111ang t\u1EAFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_8_d",
+        "text": "Nh\u1EA5n gi\u1EEF n\xFAt ngu\u1ED3n 5 gi\xE2y \u2192 R\xFAt th\u1EBB nh\u1EDB ra.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_9",
+    "type": "single_choice",
+    "prompt": "M\u1EA1ng x\xE3 h\u1ED9i l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_9_a",
+        "text": "Ph\u1EA7n m\u1EC1m d\xF9ng \u0111\u1EC3 qu\u1EA3n l\xED t\u1EC7p v\xE0 th\u01B0 m\u1EE5c tr\xEAn \u1ED5 \u0111\u0129a c\u1EE9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_9_b",
+        "text": "C\u1ED9ng \u0111\u1ED3ng tr\u1EF1c tuy\u1EBFn \u0111\u1EC3 m\u1ECDi ng\u01B0\u1EDDi c\xF3 th\u1EC3 t\u01B0\u01A1ng t\xE1c, giao l\u01B0u v\xE0 chia s\u1EBB th\xF4ng tin v\u1EDBi nhau.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_9_c",
+        "text": "M\u1ED9t thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng gi\xFAp k\u1EBFt n\u1ED1i m\xE1y t\xEDnh v\u1EDBi m\xE1y in.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_9_d",
+        "text": "H\u1EC7 th\u1ED1ng d\xE2y c\xE1p m\u1EA1ng n\u1ED1i c\xE1c ph\xF2ng h\u1ECDc trong tr\u01B0\u1EDDng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_10",
+    "type": "single_choice",
+    "prompt": "Website m\u1EA1ng x\xE3 h\u1ED9i n\xE0o sau \u0111\xE2y c\xF3 m\u1EE5c \u0111\xEDch ch\xEDnh l\xE0 chia s\u1EBB v\xE0 xem video?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_10_a",
+        "text": "YouTube.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_10_b",
+        "text": "File Explorer.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_10_c",
+        "text": "Unikey.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_10_d",
+        "text": "Windows Defender.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_11",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o sau \u0111\xE2y \u0110\xDANG v\u1EC1 vi\u1EC7c tham gia m\u1EA1ng x\xE3 h\u1ED9i?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_11_a",
+        "text": "T\u1EA5t c\u1EA3 m\u1ECDi website tr\xEAn Internet \u0111\u1EC1u l\xE0 m\u1EA1ng x\xE3 h\u1ED9i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_11_b",
+        "text": "M\u1EA1ng x\xE3 h\u1ED9i ch\u1EC9 c\xF3 m\u1EB7t t\u1ED1t, kh\xF4ng t\u1ED3n t\u1EA1i r\u1EE7i ro hay th\xF4ng tin sai l\u1EC7ch.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_11_c",
+        "text": "Nhi\u1EC1u m\u1EA1ng x\xE3 h\u1ED9i ph\u1ED5 bi\u1EBFn (nh\u01B0 Facebook) quy \u0111\u1ECBnh \u0111\u1ED9 tu\u1ED5i t\u1ED1i thi\u1EC3u \u0111\u1EC3 t\u1EA1o t\xE0i kho\u1EA3n l\xE0 t\u1EEB 13 tu\u1ED5i tr\u1EDF l\xEAn.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_11_d",
+        "text": "Tham gia m\u1EA1ng x\xE3 h\u1ED9i b\u1EAFt bu\u1ED9c ph\u1EA3i c\xF4ng khai m\u1EADt kh\u1EA9u cho b\u1EA1n b\xE8 bi\u1EBFt.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_12",
+    "type": "single_choice",
+    "prompt": "Khi th\u1EA5y m\u1ED9t b\xE0i \u0111\u0103ng tr\xEAn m\u1EA1ng x\xE3 h\u1ED9i c\xF3 n\u1ED9i dung gi\u1EADt g\xE2n nh\u01B0ng ch\u01B0a r\xF5 ngu\u1ED3n g\u1ED1c, h\xE0nh \u0111\u1ED9ng n\xE0o sau \u0111\xE2y th\u1EC3 hi\u1EC7n c\xE1ch s\u1EED d\u1EE5ng m\u1EA1ng x\xE3 h\u1ED9i c\xF3 tr\xE1ch nhi\u1EC7m?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_12_a",
+        "text": "Chia s\u1EBB ngay l\xEAn trang c\xE1 nh\xE2n \u0111\u1EC3 nhi\u1EC1u ng\u01B0\u1EDDi bi\u1EBFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_12_b",
+        "text": "B\xECnh lu\u1EADn k\xEDch \u0111\u1ED9ng v\xE0 g\u1EAFn th\u1EBB th\xEAm nhi\u1EC1u b\u1EA1n b\xE8.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_12_c",
+        "text": "Kh\xF4ng chia s\u1EBB v\u1ED9i, ki\u1EC3m ch\u1EE9ng th\xF4ng tin t\u1EEB c\xE1c ngu\u1ED3n ch\xEDnh th\u1ED1ng \u0111\xE1ng tin c\u1EADy.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_12_d",
+        "text": "Ch\u1EE5p m\xE0n h\xECnh g\u1EEDi v\xE0o t\u1EA5t c\u1EA3 c\xE1c nh\xF3m l\u1EDBp.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_13",
+    "type": "single_choice",
+    "prompt": "Vi\u1EC7c l\xE0m n\xE0o sau \u0111\xE2y th\u1EC3 hi\u1EC7n \u1EE9ng x\u1EED C\xD3 V\u0102N H\xD3A khi giao ti\u1EBFp qua m\u1EA1ng?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_13_a",
+        "text": "S\u1EED d\u1EE5ng ng\xF4n ng\u1EEF, h\xECnh \u1EA3nh v\xE0 bi\u1EC3u t\u01B0\u1EE3ng l\u1ECBch s\u1EF1, t\xF4n tr\u1ECDng ng\u01B0\u1EDDi kh\xE1c.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_13_b",
+        "text": "D\xF9ng ti\u1EBFng l\xF3ng, l\u1EDDi l\u1EBD th\xF4 t\u1EE5c \u0111\u1EC3 tranh lu\u1EADn cho th\u1EAFng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_13_c",
+        "text": "B\xECnh lu\u1EADn ch\xEA bai ngo\u1EA1i h\xECnh c\u1EE7a b\u1EA1n c\xF9ng l\u1EDBp d\u01B0\u1EDBi \u1EA3nh b\u1EA1n \u0111\u0103ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_13_d",
+        "text": "T\u1EF1 \xFD \u0111\u0103ng \u1EA3nh ri\xEAng t\u01B0 c\u1EE7a b\u1EA1n l\xEAn m\u1EA1ng \u0111\u1EC3 tr\xEAu \u0111\xF9a.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_14",
+    "type": "single_choice",
+    "prompt": "H\xE0nh vi n\xE0o sau \u0111\xE2y l\xE0 h\xE0nh vi truy c\u1EADp KH\xD4NG h\u1EE3p l\u1EC7 v\xE0o ngu\u1ED3n th\xF4ng tin?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_14_a",
+        "text": "Truy c\u1EADp trang web h\u1ECDc t\u1EADp tr\u1EF1c tuy\u1EBFn b\u1EB1ng t\xE0i kho\u1EA3n c\u1EE7a ch\xEDnh m\xECnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_14_b",
+        "text": "T\xECm hi\u1EC3u m\u1EADt kh\u1EA9u v\xE0 t\u1EF1 \xFD \u0111\u0103ng nh\u1EADp v\xE0o h\u1ED9p th\u01B0 \u0111i\u1EC7n t\u1EED c\u1EE7a b\u1EA1n c\xF9ng l\u1EDBp.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_14_c",
+        "text": "T\xECm ki\u1EBFm t\xE0i li\u1EC7u l\u1ECBch s\u1EED tr\xEAn th\u01B0 vi\u1EC7n \u0111i\u1EC7n t\u1EED c\xF4ng c\u1ED9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_14_d",
+        "text": "\u0110\u1ECDc b\xE1o thi\u1EBFu ni\xEAn tr\xEAn trang web ch\xEDnh th\u1ED1ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_15",
+    "type": "single_choice",
+    "prompt": "Bi\u1EC3u hi\u1EC7n n\xE0o sau \u0111\xE2y l\xE0 d\u1EA5u hi\u1EC7u c\u1EA3nh b\xE1o c\u1EE7a b\u1EC7nh nghi\u1EC7n Internet?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_15_a",
+        "text": "S\u1EED d\u1EE5ng Internet 1 gi\u1EDD m\u1ED7i ng\xE0y \u0111\u1EC3 tra c\u1EE9u b\xE0i t\u1EADp v\xE0 \u0111\u1ECDc tin t\u1EE9c.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_15_b",
+        "text": "Th\u01B0\u1EDDng xuy\xEAn d\xE0nh qu\xE1 nhi\u1EC1u th\u1EDDi gian l\xEAn m\u1EA1ng, b\u1ECF b\xEA h\u1ECDc t\u1EADp, \u0103n ng\u1EE7 th\u1EA5t th\u01B0\u1EDDng v\xE0 c\xE1u g\u1EAFt khi kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_15_c",
+        "text": "Tham gia l\u1EDBp h\u1ECDc tr\u1EF1c tuy\u1EBFn \u0111\xFAng gi\u1EDD theo l\u1ECBch c\u1EE7a nh\xE0 tr\u01B0\u1EDDng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_15_d",
+        "text": "Ch\u1EE7 \u0111\u1ED9ng t\u1EAFt m\xE1y t\xEDnh \u0111\u1EC3 ra s\xE2n ch\u01A1i th\u1EC3 thao c\xF9ng b\u1EA1n b\xE8.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_16",
+    "type": "single_choice",
+    "prompt": "Khi b\u1ECB k\u1EBB x\u1EA5u nh\u1EAFn tin \u0111e d\u1ECDa ho\u1EB7c b\u1EAFt n\u1EA1t tr\xEAn m\u1EA1ng, em n\xEAn l\xE0m g\xEC \u0111\u1EA7u ti\xEAn?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_16_a",
+        "text": "Gi\u1EA5u k\xEDn v\xEC s\u1EE3 b\u1ED1 m\u1EB9 v\xE0 th\u1EA7y c\xF4 tr\xE1ch m\u1EAFng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_16_b",
+        "text": "Nh\u1EAFn tin ch\u1EEDi b\u1EDBi, \u0111e d\u1ECDa l\u1EA1i ng\u01B0\u1EDDi \u0111\xF3.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_16_c",
+        "text": "L\u01B0u l\u1EA1i b\u1EB1ng ch\u1EE9ng, ch\u1EB7n t\xE0i kho\u1EA3n \u0111\xF3 v\xE0 b\xE1o ngay cho b\u1ED1 m\u1EB9, th\u1EA7y c\xF4 ho\u1EB7c ng\u01B0\u1EDDi l\u1EDBn \u0111\xE1ng tin c\u1EADy.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_16_d",
+        "text": "L\xE0m theo m\u1ECDi y\xEAu c\u1EA7u c\u1EE7a k\u1EBB x\u1EA5u \u0111\u1EC3 \u0111\u01B0\u1EE3c y\xEAn th\xE2n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_17",
+    "type": "single_choice",
+    "prompt": "V\xEC sao khi giao ti\u1EBFp qua m\u1EA1ng, m\u1ED9t s\u1ED1 ng\u01B0\u1EDDi l\u1EA1i d\u1EC5 c\xF3 l\u1EDDi l\u1EBD thi\u1EBFu v\u0103n minh h\u01A1n so v\u1EDBi khi g\u1EB7p m\u1EB7t tr\u1EF1c ti\u1EBFp?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_17_a",
+        "text": "V\xEC khi giao ti\u1EBFp qua m\u1EA1ng kh\xF4ng nh\xECn th\u1EA5y tr\u1EF1c ti\u1EBFp bi\u1EC3u c\u1EA3m c\u1EE7a nhau v\xE0 nhi\u1EC1u ng\u01B0\u1EDDi ngh\u0129 m\xECnh c\xF3 th\u1EC3 \u1EA9n danh sau m\xE0n h\xECnh.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_17_b",
+        "text": "V\xEC m\u1EA1ng Internet b\u1EAFt bu\u1ED9c ng\u01B0\u1EDDi d\xF9ng ph\u1EA3i vi\u1EBFt l\u1EDDi l\u1EBD gay g\u1EAFt.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_17_c",
+        "text": "V\xEC b\xE0n ph\xEDm m\xE1y t\xEDnh kh\xF4ng g\xF5 \u0111\u01B0\u1EE3c c\xE1c t\u1EEB l\u1ECBch s\u1EF1.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_17_d",
+        "text": "V\xEC giao ti\u1EBFp qua m\u1EA1ng lu\xF4n ho\xE0n to\xE0n kh\xF4ng b\u1ECB ph\xE1p lu\u1EADt qu\u1EA3n l\xED.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_18",
+    "type": "single_choice",
+    "prompt": "T\xE1c h\u1EA1i nghi\xEAm tr\u1ECDng c\u1EE7a vi\u1EC7c l\u1EA1m d\u1EE5ng Internet (nghi\u1EC7n Internet) \u0111\u1ED1i v\u1EDBi h\u1ECDc sinh l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_18_a",
+        "text": "Gi\xFAp c\u1EA3i thi\u1EC7n th\u1ECB l\u1EF1c v\xE0 t\u0103ng chi\u1EC1u cao nhanh h\u01A1n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_18_b",
+        "text": "Suy gi\u1EA3m s\u1EE9c kh\u1ECFe th\u1EC3 ch\u1EA5t v\xE0 tinh th\u1EA7n, gi\u1EA3m s\xFAt k\u1EBFt qu\u1EA3 h\u1ECDc t\u1EADp, ng\u1EA1i giao ti\u1EBFp v\u1EDBi th\u1EBF gi\u1EDBi th\u1EF1c.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_18_c",
+        "text": "Gi\xFAp ho\xE0n th\xE0nh m\u1ECDi b\xE0i t\u1EADp v\u1EC1 nh\xE0 m\xE0 kh\xF4ng c\u1EA7n suy ngh\u0129.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_18_d",
+        "text": "Kh\xF4ng g\xE2y \u1EA3nh h\u01B0\u1EDFng g\xEC n\u1EBFu ch\u1EC9 s\u1EED d\u1EE5ng v\xE0o ban \u0111\xEAm.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_19",
+    "type": "single_choice",
+    "prompt": "Khi v\xF4 t\xECnh b\u1EA5m v\xE0o m\u1ED9t \u0111\u01B0\u1EDDng li\xEAn k\u1EBFt d\u1EABn t\u1EDBi trang web ch\u1EE9a h\xECnh \u1EA3nh b\u1EA1o l\u1EF1c ho\u1EB7c n\u1ED9i dung kh\xF4ng ph\xF9 h\u1EE3p l\u1EE9a tu\u1ED5i, c\xE1ch x\u1EED l\xED \u0110\xDANG l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_19_a",
+        "text": "Chia s\u1EBB \u0111\u01B0\u1EDDng link \u0111\xF3 cho b\u1EA1n b\xE8 xem th\u1EED.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_19_b",
+        "text": "\u0110\xF3ng ngay trang web \u0111\xF3 l\u1EA1i, kh\xF4ng t\u1EA3i t\u1EC7p hay l\xE0m theo h\u01B0\u1EDBng d\u1EABn tr\xEAn trang v\xE0 b\xE1o cho ng\u01B0\u1EDDi l\u1EDBn bi\u1EBFt.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_19_c",
+        "text": "L\u01B0u \u0111\u01B0\u1EDDng link v\xE0o m\u1EE5c y\xEAu th\xEDch \u0111\u1EC3 h\xF4m sau xem l\u1EA1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_19_d",
+        "text": "B\xECnh lu\u1EADn tranh c\xE3i ngay d\u01B0\u1EDBi b\xE0i vi\u1EBFt tr\xEAn trang \u0111\xF3.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_20",
+    "type": "single_choice",
+    "prompt": "B\u1EA1n Nam mu\u1ED1n h\u1EA1n ch\u1EBF th\u1EDDi gian s\u1EED d\u1EE5ng \u0111i\u1EC7n tho\u1EA1i, m\u1EA1ng x\xE3 h\u1ED9i \u0111\u1EC3 ph\xF2ng tr\xE1nh b\u1EC7nh nghi\u1EC7n Internet. Gi\u1EA3i ph\xE1p n\xE0o sau \u0111\xE2y l\xE0 THI\u1EBET TH\u1EF0C v\xE0 HI\u1EC6U QU\u1EA2 nh\u1EA5t?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_20_a",
+        "text": "Tuy\u1EC7t \u0111\u1ED1i kh\xF4ng bao gi\u1EDD \u0111\u1EE5ng v\xE0o m\xE1y t\xEDnh k\u1EC3 c\u1EA3 gi\u1EDD h\u1ECDc Tin h\u1ECDc.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_20_b",
+        "text": "L\u1EADp th\u1EDDi gian bi\u1EC3u h\u1ECDc t\u1EADp \u2013 s\u1EED d\u1EE5ng Internet h\u1EE3p l\xED, t\u1EAFt th\xF4ng b\xE1o \u1EE9ng d\u1EE5ng kh\xF4ng c\u1EA7n thi\u1EBFt v\xE0 t\xEDch c\u1EF1c tham gia th\u1EC3 thao, ho\u1EA1t \u0111\u1ED9ng c\xF9ng gia \u0111\xECnh.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_20_c",
+        "text": "Ch\u1EC9 d\xF9ng m\u1EA1ng x\xE3 h\u1ED9i v\xE0o ban \u0111\xEAm sau 12 gi\u1EDD.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_20_d",
+        "text": "L\u1EADp th\xEAm nhi\u1EC1u t\xE0i kho\u1EA3n m\u1EA1ng x\xE3 h\u1ED9i m\u1EDBi \u0111\u1EC3 chia nh\u1ECF th\u1EDDi gian d\xF9ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_21",
+    "type": "single_choice",
+    "prompt": "Trong nh\xF3m chat c\u1EE7a l\u1EDBp, hai b\u1EA1n x\u1EA3y ra hi\u1EC3u l\u1EA7m v\xE0 b\u1EAFt \u0111\u1EA7u d\xF9ng l\u1EDDi l\u1EBD x\xFAc ph\u1EA1m nhau. L\xE0 th\xE0nh vi\xEAn trong nh\xF3m, em n\xEAn \u1EE9ng x\u1EED nh\u01B0 th\u1EBF n\xE0o cho ph\xF9 h\u1EE3p v\u0103n h\xF3a m\u1EA1ng?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_21_a",
+        "text": "C\u1ED5 v\u0169 hai b\u1EA1n tranh c\xE3i ti\u1EBFp cho vui v\xE0 ch\u1EE5p \u1EA3nh m\xE0n h\xECnh \u0111\u0103ng c\xF4ng khai l\xEAn Facebook.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_21_b",
+        "text": "B\xECnh t\u0129nh khuy\xEAn gi\u1EA3i hai b\u1EA1n d\u1EEBng tranh c\xE3i c\xF4ng khai, trao \u0111\u1ED5i l\u1ECBch s\u1EF1 \u0111\u1EC3 gi\u1EA3i quy\u1EBFt hi\u1EC3u l\u1EA7m ho\u1EB7c nh\u1EDD th\u1EA7y c\xF4 ch\u1EE7 nhi\u1EC7m h\u1ED7 tr\u1EE3 n\u1EBFu c\u1EA7n.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_21_c",
+        "text": "V\xE0o h\xF9a n\xF3i x\u1EA5u m\u1ED9t trong hai b\u1EA1n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_21_d",
+        "text": "R\u1EDDi kh\u1ECFi nh\xF3m ngay m\xE0 kh\xF4ng th\xF4ng b\xE1o v\u1EDBi ai v\u1EC1 c\xE1c b\xE0i h\u1ECDc chung.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_22",
+    "type": "single_choice",
+    "prompt": "Ch\u1EE9c n\u0103ng ch\xEDnh c\u1EE7a ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh (nh\u01B0 Microsoft Excel) l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_22_a",
+        "text": "Ch\u1EC9 d\xF9ng \u0111\u1EC3 v\u1EBD tranh k\u0129 thu\u1EADt s\u1ED1.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_22_b",
+        "text": "Nh\u1EADp, l\u01B0u tr\u1EEF, tr\xECnh b\xE0y d\u1EEF li\u1EC7u d\u01B0\u1EDBi d\u1EA1ng b\u1EA3ng, t\xEDnh to\xE1n t\u1EF1 \u0111\u1ED9ng v\xE0 t\u1EA1o bi\u1EC3u \u0111\u1ED3.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_22_c",
+        "text": "Ch\u1EC9 d\xF9ng \u0111\u1EC3 g\u1EEDi v\xE0 nh\u1EADn th\u01B0 \u0111i\u1EC7n t\u1EED.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_22_d",
+        "text": "Qu\u1EA3n l\xED v\xE0 \u0111i\u1EC1u khi\u1EC3n tr\u1EF1c ti\u1EBFp ph\u1EA7n c\u1EE9ng m\xE1y t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_23",
+    "type": "single_choice",
+    "prompt": "Tr\xEAn trang t\xEDnh, \xF4 t\xEDnh (Cell) \u0111\u01B0\u1EE3c t\u1EA1o th\xE0nh t\u1EEB \u0111\xE2u?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_23_a",
+        "text": "Giao c\u1EE7a hai c\u1ED9t li\u1EC1n k\u1EC1 nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_23_b",
+        "text": "Giao c\u1EE7a hai h\xE0ng li\u1EC1n k\u1EC1 nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_23_c",
+        "text": "Giao c\u1EE7a m\u1ED9t c\u1ED9t v\xE0 m\u1ED9t h\xE0ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_23_d",
+        "text": "Giao c\u1EE7a hai trang t\xEDnh kh\xE1c nhau.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_24",
+    "type": "single_choice",
+    "prompt": "\u0110\u1ECBa ch\u1EC9 c\u1EE7a \xF4 n\u1EB1m \u1EDF c\u1ED9t D v\xE0 h\xE0ng 7 tr\xEAn trang t\xEDnh \u0111\u01B0\u1EE3c vi\u1EBFt nh\u01B0 th\u1EBF n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_24_a",
+        "text": "7D",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_24_b",
+        "text": "D7",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_24_c",
+        "text": "D:7",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_24_d",
+        "text": "7:D",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_25",
+    "type": "single_choice",
+    "prompt": "C\xE1ch vi\u1EBFt \u0111\u1ECBa ch\u1EC9 m\u1ED9t v\xF9ng d\u1EEF li\u1EC7u (kh\u1ED1i \xF4) t\u1EEB \xF4 B2 \u0111\u1EBFn \xF4 E6 tr\xEAn trang t\xEDnh l\xE0:",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_25_a",
+        "text": "B2-E6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_25_b",
+        "text": "B2;E6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_25_c",
+        "text": "B2:E6",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_25_d",
+        "text": "B2.E6",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_26",
+    "type": "single_choice",
+    "prompt": "Khi nh\u1EADp d\u1EEF li\u1EC7u ki\u1EC3u S\u1ED0 v\xE0o m\u1ED9t \xF4 t\xEDnh (ch\u01B0a \u0111\u1ECBnh d\u1EA1ng c\u0103n l\u1EC1), ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh t\u1EF1 \u0111\u1ED9ng c\u0103n l\u1EC1 d\u1EEF li\u1EC7u \u0111\xF3 sang ph\xEDa n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_26_a",
+        "text": "C\u0103n l\u1EC1 tr\xE1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_26_b",
+        "text": "C\u0103n l\u1EC1 ph\u1EA3i.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_26_c",
+        "text": "C\u0103n gi\u1EEFa.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_26_d",
+        "text": "C\u0103n \u0111\u1EC1u hai b\xEAn.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_27",
+    "type": "single_choice",
+    "prompt": "Khi nh\u1EADp m\u1ED9t c\xF4ng th\u1EE9c v\xE0o \xF4 t\xEDnh, k\xED t\u1EF1 \u0110\u1EA6U TI\xCAN b\u1EAFt bu\u1ED9c ph\u1EA3i g\xF5 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_27_a",
+        "text": "D\u1EA5u c\u1ED9ng (+).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_27_b",
+        "text": "D\u1EA5u hai ch\u1EA5m (:).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_27_c",
+        "text": "D\u1EA5u b\u1EB1ng (=).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_27_d",
+        "text": 'D\u1EA5u ngo\u1EB7c \u0111\u01A1n "(".',
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_28",
+    "type": "single_choice",
+    "prompt": "Trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh Excel, c\xE1c k\xED hi\u1EC7u d\xF9ng cho ph\xE9p nh\xE2n, ph\xE9p chia v\xE0 ph\xE9p l\u0169y th\u1EEBa l\u1EA7n l\u01B0\u1EE3t l\xE0:",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_28_a",
+        "text": "x, :, ^",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_28_b",
+        "text": "*, /, ^",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_28_c",
+        "text": "*, :, **",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_28_d",
+        "text": "x, /, ^",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_29",
+    "type": "single_choice",
+    "prompt": "H\xE0m n\xE0o trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh d\xF9ng \u0111\u1EC3 t\xEDnh T\u1ED4NG c\xE1c gi\xE1 tr\u1ECB s\u1ED1?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_29_a",
+        "text": "AVERAGE",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_29_b",
+        "text": "COUNT",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_29_c",
+        "text": "SUM",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_29_d",
+        "text": "MAX",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_30",
+    "type": "single_choice",
+    "prompt": "H\xE0m AVERAGE trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh c\xF3 c\xF4ng d\u1EE5ng g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_30_a",
+        "text": "T\xECm gi\xE1 tr\u1ECB l\u1EDBn nh\u1EA5t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_30_b",
+        "text": "T\xEDnh trung b\xECnh c\u1ED9ng c\xE1c gi\xE1 tr\u1ECB s\u1ED1.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_30_c",
+        "text": "T\xECm gi\xE1 tr\u1ECB nh\u1ECF nh\u1EA5t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_30_d",
+        "text": "\u0110\u1EBFm s\u1ED1 l\u01B0\u1EE3ng \xF4 ch\u1EE9a d\u1EEF li\u1EC7u s\u1ED1.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_31",
+    "type": "single_choice",
+    "prompt": "H\xE0m n\xE0o d\xF9ng \u0111\u1EC3 t\xECm gi\xE1 tr\u1ECB NH\u1ECE NH\u1EA4T trong m\u1ED9t v\xF9ng d\u1EEF li\u1EC7u s\u1ED1?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_31_a",
+        "text": "MAX",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_31_b",
+        "text": "MIN",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_31_c",
+        "text": "COUNT",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_31_d",
+        "text": "SUM",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_32",
+    "type": "single_choice",
+    "prompt": "Tr\xEAn c\u1EEDa s\u1ED5 b\u1EA3ng t\xEDnh, H\u1ED9p t\xEAn (Name Box) v\xE0 Thanh c\xF4ng th\u1EE9c (Formula Bar) l\u1EA7n l\u01B0\u1EE3t hi\u1EC3n th\u1ECB th\xF4ng tin g\xEC c\u1EE7a \xF4 \u0111ang ch\u1ECDn?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_32_a",
+        "text": "H\u1ED9p t\xEAn hi\u1EC3n th\u1ECB c\xF4ng th\u1EE9c; thanh c\xF4ng th\u1EE9c hi\u1EC3n th\u1ECB \u0111\u1ECBa ch\u1EC9 \xF4.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_32_b",
+        "text": "H\u1ED9p t\xEAn hi\u1EC3n th\u1ECB \u0111\u1ECBa ch\u1EC9 c\u1EE7a \xF4 hi\u1EC7n th\u1EDDi; thanh c\xF4ng th\u1EE9c hi\u1EC3n th\u1ECB d\u1EEF li\u1EC7u ho\u1EB7c c\xF4ng th\u1EE9c ch\u1EE9a trong \xF4 hi\u1EC7n th\u1EDDi.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_32_c",
+        "text": "C\u1EA3 hai \u0111\u1EC1u ch\u1EC9 hi\u1EC3n th\u1ECB t\xEAn t\u1EC7p b\u1EA3ng t\xEDnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_32_d",
+        "text": "H\u1ED9p t\xEAn hi\u1EC3n th\u1ECB t\u1ED5ng s\u1ED1 h\xE0ng; thanh c\xF4ng th\u1EE9c hi\u1EC3n th\u1ECB t\u1ED5ng s\u1ED1 c\u1ED9t.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_33",
+    "type": "single_choice",
+    "prompt": "L\u1EE3i \xEDch quan tr\u1ECDng nh\u1EA5t c\u1EE7a vi\u1EC7c s\u1EED d\u1EE5ng \u0110\u1ECAA CH\u1EC8 \xD4 trong c\xF4ng th\u1EE9c thay cho nh\u1EADp tr\u1EF1c ti\u1EBFp gi\xE1 tr\u1ECB s\u1ED1 c\u1EE5 th\u1EC3 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_33_a",
+        "text": "Gi\xFAp \xF4 t\xEDnh hi\u1EC3n th\u1ECB ch\u1EEF to v\xE0 \u0111\u1EB9p h\u01A1n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_33_b",
+        "text": "Khi d\u1EEF li\u1EC7u trong c\xE1c \xF4 tham chi\u1EBFu thay \u0111\u1ED5i, k\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c s\u1EBD t\u1EF1 \u0111\u1ED9ng \u0111\u01B0\u1EE3c t\xEDnh to\xE1n v\xE0 c\u1EADp nh\u1EADt l\u1EA1i.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_33_c",
+        "text": "Gi\xFAp t\u1EC7p b\u1EA3ng t\xEDnh kh\xF4ng bao gi\u1EDD b\u1ECB m\u1EA5t khi c\xFAp \u0111i\u1EC7n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_33_d",
+        "text": "Kh\xF4ng c\u1EA7n ph\u1EA3i g\xF5 d\u1EA5u b\u1EB1ng (=) \u1EDF \u0111\u1EA7u c\xF4ng th\u1EE9c.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_34",
+    "type": "single_choice",
+    "prompt": "C\xF4ng th\u1EE9c n\xE0o sau \u0111\xE2y vi\u1EBFt \u0110\xDANG c\xFA ph\xE1p \u0111\u1EC3 chuy\u1EC3n \u0111\u1ED5i bi\u1EC3u th\u1EE9c to\xE1n h\u1ECDc (15 + 5) \xD7 4\xB2 : 2 v\xE0o b\u1EA3ng t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_34_a",
+        "text": "(15+5)*4^2/2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_34_b",
+        "text": "=(15+5)x4^2:2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_34_c",
+        "text": "=(15+5)*4^2/2",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_34_d",
+        "text": "=15+5*4^2/2",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_35",
+    "type": "single_choice",
+    "prompt": "Khi m\u1ED9t \xF4 t\xEDnh hi\u1EC3n th\u1ECB d\xE3y k\xED hi\u1EC7u \u201C#####\u201D sau khi nh\u1EADp s\u1ED1 ho\u1EB7c t\xEDnh c\xF4ng th\u1EE9c, nguy\xEAn nh\xE2n ph\u1ED5 bi\u1EBFn nh\u1EA5t l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_35_a",
+        "text": "C\xF4ng th\u1EE9c b\u1ECB sai t\xEAn h\xE0m.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_35_b",
+        "text": "\u0110\u1ED9 r\u1ED9ng c\u1EE7a c\u1ED9t qu\xE1 h\u1EB9p kh\xF4ng \u0111\u1EE7 ch\u1ED7 \u0111\u1EC3 hi\u1EC3n th\u1ECB h\u1EBFt d\u1EEF li\u1EC7u s\u1ED1.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_35_c",
+        "text": "M\xE1y t\xEDnh b\u1ECB nhi\u1EC5m virus.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_35_d",
+        "text": "D\u1EEF li\u1EC7u nh\u1EADp v\xE0o l\xE0 ki\u1EC3u v\u0103n b\u1EA3n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_36",
+    "type": "single_choice",
+    "prompt": "C\xE1ch vi\u1EBFt h\xE0m n\xE0o sau \u0111\xE2y \u0110\xDANG c\xFA ph\xE1p trong Microsoft Excel?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_36_a",
+        "text": "=SUM(A1:A5)",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_36_b",
+        "text": "SUM=(A1:A5)",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_36_c",
+        "text": "=SUM[A1:A5]",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_36_d",
+        "text": "=SUM(A1-A5)",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_37",
+    "type": "single_choice",
+    "prompt": "Ch\u1EE9c n\u0103ng c\u1EE7a h\xE0m COUNT(A1:A10) l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_37_a",
+        "text": "T\xEDnh t\u1ED5ng t\u1EA5t c\u1EA3 c\xE1c s\u1ED1 t\u1EEB \xF4 A1 \u0111\u1EBFn A10.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_37_b",
+        "text": "\u0110\u1EBFm t\u1EA5t c\u1EA3 c\xE1c \xF4 c\xF3 d\u1EEF li\u1EC7u (c\u1EA3 ch\u1EEF v\xE0 s\u1ED1) trong v\xF9ng A1:A10.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_37_c",
+        "text": "\u0110\u1EBFm s\u1ED1 l\u01B0\u1EE3ng c\xE1c \xF4 ch\u1EE9a d\u1EEF li\u1EC7u S\u1ED0 trong v\xF9ng A1:A10.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_37_d",
+        "text": "\u0110\u1EBFm s\u1ED1 \xF4 tr\u1ED1ng trong v\xF9ng A1:A10.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_38",
+    "type": "single_choice",
+    "prompt": "V\xF9ng d\u1EEF li\u1EC7u B2:D5 tr\xEAn trang t\xEDnh bao g\u1ED3m t\u1EA5t c\u1EA3 bao nhi\xEAu \xF4 t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_38_a",
+        "text": "7 \xF4.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_38_b",
+        "text": "9 \xF4.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_38_c",
+        "text": "12 \xF4.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_38_d",
+        "text": "15 \xF4.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_39",
+    "type": "single_choice",
+    "prompt": "T\u1EA1i \xF4 D2 c\xF3 c\xF4ng th\u1EE9c =B2*C2. N\u1EBFu sao ch\xE9p c\xF4ng th\u1EE9c t\u1EEB \xF4 D2 xu\u1ED1ng \xF4 D5 (ho\u1EB7c k\xE9o th\u1EA3 n\xFAt \u0111i\u1EC1n t\u1EF1 \u0111\u1ED9ng), c\xF4ng th\u1EE9c t\u1EA1i \xF4 D5 s\u1EBD t\u1EF1 \u0111\u1ED9ng thay \u0111\u1ED5i th\xE0nh g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_39_a",
+        "text": "=B2*C2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_39_b",
+        "text": "=B5*C5",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_39_c",
+        "text": "=B3*C3",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_39_d",
+        "text": "=D2*D5",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_40",
+    "type": "single_choice",
+    "prompt": "Gi\u1EA3 s\u1EED c\xE1c \xF4 A1 = 6, A2 = 8, A3 = 10, A4 = 4. K\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c =MAX(A1:A4) + MIN(A1:A4) l\xE0 bao nhi\xEAu?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_40_a",
+        "text": "10",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_40_b",
+        "text": "14",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_40_c",
+        "text": "16",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_40_d",
+        "text": "28",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_41",
+    "type": "single_choice",
+    "prompt": 'Gi\u1EA3 s\u1EED c\xE1c \xF4 B1 = 7, B2 = 9, B3 = "V\u1EAFng", B4 = 8. K\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c =COUNT(B1:B4) l\xE0 bao nhi\xEAu?',
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_41_a",
+        "text": "1",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_41_b",
+        "text": "3",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_41_c",
+        "text": "4",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_41_d",
+        "text": "B\xE1o l\u1ED7i #VALUE!",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_42",
+    "type": "single_choice",
+    "prompt": 'V\u1EDBi d\u1EEF li\u1EC7u \u1EDF C\xE2u 41 (B1 = 7, B2 = 9, B3 = "V\u1EAFng", B4 = 8), k\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c =AVERAGE(B1:B4) l\xE0 bao nhi\xEAu?',
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_42_a",
+        "text": "6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_42_b",
+        "text": "8",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_42_c",
+        "text": "24",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_42_d",
+        "text": "B\xE1o l\u1ED7i #NAME?",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_43",
+    "type": "single_choice",
+    "prompt": "Tr\xEAn trang t\xEDnh, \xF4 A1 ch\u1EE9a s\u1ED1 4, \xF4 B1 ch\u1EE9a s\u1ED1 8, \xF4 C1 ch\u1EE9a c\xF4ng th\u1EE9c =A1+B1 v\xE0 \xF4 D1 ch\u1EE9a c\xF4ng th\u1EE9c =AVERAGE(A1:C1). N\u1EBFu em s\u1EEDa gi\xE1 tr\u1ECB \u1EDF \xF4 A1 t\u1EEB 4 th\xE0nh 10, th\xEC gi\xE1 tr\u1ECB hi\u1EC3n th\u1ECB \u1EDF \xF4 D1 sau khi c\u1EADp nh\u1EADt l\xE0 bao nhi\xEAu?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_43_a",
+        "text": "8",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_43_b",
+        "text": "10",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_43_c",
+        "text": "12",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_43_d",
+        "text": "18",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_44",
+    "type": "single_choice",
+    "prompt": "Trong b\u1EA3ng t\u1ED5ng k\u1EBFt quy\xEAn g\xF3p s\xE1ch c\u1EE7a l\u1EDBp 7A: c\u1ED9t C (t\u1EEB C3 \u0111\u1EBFn C12) l\u01B0u s\u1ED1 quy\u1EC3n s\xE1ch c\u1EE7a 10 t\u1ED5/nh\xF3m (ri\xEAng \xF4 C7 \u0111\u1EC3 tr\u1ED1ng do nh\xF3m ch\u01B0a n\u1ED9p). \u0110\u1EC3 t\xEDnh trung b\xECnh s\u1ED1 s\xE1ch quy\xEAn g\xF3p tr\xEAn T\u1EA4T C\u1EA2 10 nh\xF3m (t\xEDnh c\u1EA3 nh\xF3m ch\u01B0a n\u1ED9p l\xE0 0 quy\u1EC3n), c\xF4ng th\u1EE9c n\xE0o sau \u0111\xE2y cho k\u1EBFt qu\u1EA3 CH\xCDNH X\xC1C nh\u1EA5t?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_dc_44_a",
+        "text": "=AVERAGE(C3:C12)",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_44_b",
+        "text": "=SUM(C3:C12)/10",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_dc_44_c",
+        "text": "=SUM(C3:C12)/COUNT(C3:C12)",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_dc_44_d",
+        "text": "=COUNT(C3:C12)/10",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_45",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CThi\u1EBFt b\u1ECB v\xE0o \u2013 ra, ph\u1EA7n m\u1EC1m v\xE0 qu\u1EA3n l\xED d\u1EEF li\u1EC7u\u201D:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_45_a",
+        "text": "T\u1EA5m c\u1EA3m \u1EE9ng (touchpad) tr\xEAn m\xE1y t\xEDnh x\xE1ch tay c\xF3 ch\u1EE9c n\u0103ng t\u01B0\u01A1ng t\u1EF1 nh\u01B0 chu\u1ED9t m\xE1y t\xEDnh th\xF4ng th\u01B0\u1EDDng.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_45_b",
+        "text": "M\xE1y t\xEDnh ch\u1EC9 c\u1EA7n c\xE0i \u0111\u1EB7t ph\u1EA7n m\u1EC1m \u1EE9ng d\u1EE5ng (nh\u01B0 Word, Excel) l\xE0 \u0111\xE3 c\xF3 th\u1EC3 ho\u1EA1t \u0111\u1ED9ng m\xE0 kh\xF4ng c\u1EA7n h\u1EC7 \u0111i\u1EC1u h\xE0nh.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_45_c",
+        "text": "\u0110\u1EC3 b\u1EA3o v\u1EC7 d\u1EEF li\u1EC7u tr\xE1nh nhi\u1EC5m virus, c\u1EA7n c\xE0i \u0111\u1EB7t ph\u1EA7n m\u1EC1m di\u1EC7t virus, th\u01B0\u1EDDng xuy\xEAn c\u1EADp nh\u1EADt v\xE0 kh\xF4ng m\u1EDF t\u1EC7p kh\xF4ng r\xF5 ngu\u1ED3n g\u1ED1c.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_45_d",
+        "text": "Khi m\xE1y t\xEDnh b\u1ECB treo ho\u1EB7c sau khi d\xF9ng xong, c\xE1ch t\u1EAFt m\xE1y an to\xE0n nh\u1EA5t l\xE0 r\xFAt ngay d\xE2y ngu\u1ED3n ra kh\u1ECFi \u1ED5 c\u1EAFm \u0111i\u1EC7n.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_46",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CM\u1EA1ng x\xE3 h\u1ED9i v\xE0 c\xE1c k\xEAnh trao \u0111\u1ED5i th\xF4ng tin tr\xEAn Internet\u201D:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_46_a",
+        "text": "Th\u01B0 \u0111i\u1EC7n t\u1EED, di\u1EC5n \u0111\xE0n (Forum) v\xE0 m\u1EA1ng x\xE3 h\u1ED9i \u0111\u1EC1u l\xE0 c\xE1c k\xEAnh trao \u0111\u1ED5i th\xF4ng tin ph\u1ED5 bi\u1EBFn tr\xEAn Internet.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_46_b",
+        "text": "M\u1EA1ng x\xE3 h\u1ED9i cho ph\xE9p ng\u01B0\u1EDDi d\xF9ng t\u01B0\u01A1ng t\xE1c, chia s\u1EBB b\xE0i vi\u1EBFt, h\xECnh \u1EA3nh, video v\u1EDBi b\u1EA1n b\xE8 m\xE0 kh\xF4ng c\u1EA7n g\u1EB7p m\u1EB7t tr\u1EF1c ti\u1EBFp.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_46_c",
+        "text": "V\xEC m\u1EA1ng x\xE3 h\u1ED9i l\xE0 kh\xF4ng gian \u1EA3o n\xEAn ng\u01B0\u1EDDi d\xF9ng chia s\u1EBB th\xF4ng tin sai s\u1EF1 th\u1EADt s\u1EBD kh\xF4ng b\u1ECB x\u1EED l\xED theo quy \u0111\u1ECBnh ph\xE1p lu\u1EADt.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_46_d",
+        "text": "H\u1ECDc sinh ch\u1EE5p \u1EA3nh \u0111\u1EC1 thi g\u1EEDi l\xEAn m\u1EA1ng x\xE3 h\u1ED9i nh\u1EDD ng\u01B0\u1EDDi kh\xE1c gi\u1EA3i h\u1ED9 trong gi\u1EDD thi l\xE0 h\xE0nh vi vi ph\u1EA1m nghi\xEAm tr\u1ECDng quy ch\u1EBF thi.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_47",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc t\xECnh hu\u1ED1ng sau v\u1EC1 \u201C\u1EE8ng x\u1EED tr\xEAn m\u1EA1ng\u201D: B\u1EA1n H\xE0 tham gia m\u1ED9t nh\xF3m h\u1ECDc t\u1EADp tr\xEAn m\u1EA1ng x\xE3 h\u1ED9i. G\u1EA7n \u0111\xE2y, c\xF3 m\u1ED9t t\xE0i kho\u1EA3n l\u1EA1 li\xEAn t\u1EE5c nh\u1EAFn tin ch\u1EBF gi\u1EC5u ngo\u1EA1i h\xECnh c\u1EE7a H\xE0 v\xE0 d\u1ECDa s\u1EBD gh\xE9p \u1EA3nh x\u1EA5u \u0111\u0103ng l\xEAn m\u1EA1ng n\u1EBFu H\xE0 kh\xF4ng chuy\u1EC3n ti\u1EC1n. \u0110\xE1nh gi\xE1 c\xE1c c\xE1ch \u1EE9ng x\u1EED sau:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_47_a",
+        "text": "B\u1EA1n H\xE0 n\xEAn gi\u1EEF b\xED m\u1EADt tuy\u1EC7t \u0111\u1ED1i, kh\xF4ng k\u1EC3 cho b\u1ED1 m\u1EB9 hay th\u1EA7y c\xF4 bi\u1EBFt \u0111\u1EC3 tr\xE1nh b\u1ECB m\u1EAFng.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_47_b",
+        "text": "B\u1EA1n H\xE0 n\xEAn ch\u1EE5p l\u1EA1i m\xE0n h\xECnh tin nh\u1EAFn l\xE0m b\u1EB1ng ch\u1EE9ng, ch\u1EB7n t\xE0i kho\u1EA3n l\u1EA1 \u0111\xF3 v\xE0 b\xE1o ngay cho b\u1ED1 m\u1EB9 ho\u1EB7c th\u1EA7y c\xF4 \u0111\u1EC3 \u0111\u01B0\u1EE3c h\u1ED7 tr\u1EE3.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_47_c",
+        "text": "B\u1EA1n H\xE0 n\xEAn l\u1EADp m\u1ED9t t\xE0i kho\u1EA3n \u1EA9n danh kh\xE1c \u0111\u1EC3 nh\u1EAFn tin \u0111e d\u1ECDa v\xE0 ch\u1EEDi b\u1EDBi l\u1EA1i t\xE0i kho\u1EA3n l\u1EA1 kia.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_47_d",
+        "text": "\u0110\u1EC3 ph\xF2ng tr\xE1nh c\xE1c r\u1EE7i ro t\u01B0\u01A1ng t\u1EF1, h\u1ECDc sinh n\xEAn h\u1EA1n ch\u1EBF c\xF4ng khai th\xF4ng tin v\xE0 h\xECnh \u1EA3nh c\xE1 nh\xE2n cho ng\u01B0\u1EDDi l\u1EA1 tr\xEAn m\u1EA1ng x\xE3 h\u1ED9i.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_48",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CL\xE0m quen v\u1EDBi ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh\u201D:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_48_a",
+        "text": "Tr\xEAn trang t\xEDnh, c\xE1c c\u1ED9t \u0111\u01B0\u1EE3c \u0111\u1EB7t t\xEAn b\u1EB1ng ch\u1EEF c\xE1i in hoa (A, B, C,...) c\xF2n c\xE1c h\xE0ng \u0111\u01B0\u1EE3c \u0111\xE1nh s\u1ED1 th\u1EE9 t\u1EF1 (1, 2, 3,...).",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_48_b",
+        "text": "\u0110\u1ECBa ch\u1EC9 c\u1EE7a m\u1ED9t \xF4 t\xEDnh \u0111\u01B0\u1EE3c vi\u1EBFt theo th\u1EE9 t\u1EF1 t\xEAn h\xE0ng tr\u01B0\u1EDBc, t\xEAn c\u1ED9t sau (v\xED d\u1EE5: 5C).",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_48_c",
+        "text": "M\u1EB7c \u0111\u1ECBnh khi nh\u1EADp v\xE0o trang t\xEDnh, d\u1EEF li\u1EC7u v\u0103n b\u1EA3n \u0111\u01B0\u1EE3c c\u0103n l\u1EC1 tr\xE1i c\xF2n d\u1EEF li\u1EC7u s\u1ED1 \u0111\u01B0\u1EE3c c\u0103n l\u1EC1 ph\u1EA3i.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_48_d",
+        "text": "\u0110\u1EC3 s\u1EEDa d\u1EEF li\u1EC7u \u0111\xE3 nh\u1EADp trong m\u1ED9t \xF4, ta c\xF3 th\u1EC3 nh\xE1y \u0111\xFAp chu\u1ED9t v\xE0o \xF4 \u0111\xF3 ho\u1EB7c ch\u1ECDn \xF4 r\u1ED3i s\u1EEDa tr\xEAn thanh c\xF4ng th\u1EE9c.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_49",
+    "type": "true_false",
+    "prompt": "\u0110\u1ECDc c\xE1c ph\xE1t bi\u1EC3u sau v\u1EC1 \u201CT\xEDnh to\xE1n t\u1EF1 \u0111\u1ED9ng tr\xEAn b\u1EA3ng t\xEDnh\u201D:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_49_a",
+        "text": "N\u1EBFu nh\u1EADp bi\u1EC3u th\u1EE9c 10+20 v\xE0o m\u1ED9t \xF4 t\xEDnh m\xE0 kh\xF4ng c\xF3 d\u1EA5u b\u1EB1ng (=) \u1EDF \u0111\u1EA7u, Excel s\u1EBD hi\u1EC3u \u0111\xF3 l\xE0 d\u1EEF li\u1EC7u v\u0103n b\u1EA3n ch\u1EE9 kh\xF4ng th\u1EF1c hi\u1EC7n ph\xE9p c\u1ED9ng.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_49_b",
+        "text": "Th\u1EE9 t\u1EF1 \u01B0u ti\xEAn th\u1EF1c hi\u1EC7n c\xE1c ph\xE9p to\xE1n trong c\xF4ng th\u1EE9c b\u1EA3ng t\xEDnh ho\xE0n to\xE0n kh\xE1c v\u1EDBi th\u1EE9 t\u1EF1 th\u1EF1c hi\u1EC7n trong to\xE1n h\u1ECDc.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_49_c",
+        "text": "Khi sao ch\xE9p c\xF4ng th\u1EE9c =A1+B1 t\u1EEB \xF4 C1 sang \xF4 C2, c\xF4ng th\u1EE9c t\u1EA1i \xF4 C2 s\u1EBD t\u1EF1 \u0111\u1ED9ng \u0111\u1ED5i th\xE0nh =A2+B2.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_49_d",
+        "text": "C\xF4ng th\u1EE9c =(8+4)/2^2 cho k\u1EBFt qu\u1EA3 b\u1EB1ng 6.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_dc_tf_50",
+    "type": "true_false",
+    "prompt": 'Cho b\u1EA3ng \u0111i\u1EC3m Tin h\u1ECDc c\u1EE7a 4 h\u1ECDc sinh \u0111\u01B0\u1EE3c nh\u1EADp v\xE0o v\xF9ng B2:B5 nh\u01B0 sau: B2 = 9, B3 = 7, B4 = "Ngh\u1EC9 thi", B5 = 8. X\xE9t c\xE1c nh\u1EADn \u0111\u1ECBnh v\u1EC1 k\u1EBFt qu\u1EA3 c\xE1c h\xE0m sau:',
+    "items": [
+      {
+        "id": "sub_t7_ck1_dc_50_a",
+        "text": 'C\xF4ng th\u1EE9c =SUM(B2:B5) b\xE1o l\u1ED7i v\xEC trong v\xF9ng d\u1EEF li\u1EC7u c\xF3 ch\u1EE9a \xF4 v\u0103n b\u1EA3n "Ngh\u1EC9 thi".',
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_dc_50_b",
+        "text": "C\xF4ng th\u1EE9c =AVERAGE(B2:B5) tr\u1EA3 v\u1EC1 k\u1EBFt qu\u1EA3 l\xE0 8.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_50_c",
+        "text": "C\xF4ng th\u1EE9c =COUNT(B2:B5) tr\u1EA3 v\u1EC1 k\u1EBFt qu\u1EA3 l\xE0 3.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_dc_50_d",
+        "text": "N\u1EBFu s\u1EEDa \xF4 B3 t\u1EEB 7 th\xE0nh 10 th\xEC k\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c =MAX(B2:B5) s\u1EBD t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt t\u1EEB 9 th\xE0nh 10.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_cuong_cuoi_ki_1",
+      "dung_sai_chum",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_1",
+    "type": "single_choice",
+    "prompt": "Thi\u1EBFt b\u1ECB n\xE0o sau \u0111\xE2y v\u1EEBa l\xE0 thi\u1EBFt b\u1ECB v\xE0o v\u1EEBa l\xE0 thi\u1EBFt b\u1ECB ra?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_1_a",
+        "text": "M\xE1y chi\u1EBFu g\u1EAFn tr\u1EA7n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_1_b",
+        "text": "Loa vi t\xEDnh th\u01B0\u1EDDng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_1_c",
+        "text": "M\xE0n h\xECnh c\u1EA3m \u1EE9ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_1_d",
+        "text": "B\xE0n ph\xEDm m\xE1y t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_2",
+    "type": "single_choice",
+    "prompt": "Ph\u1EA7n m\u1EC1m n\xE0o sau \u0111\xE2y l\xE0 h\u1EC7 \u0111i\u1EC1u h\xE0nh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_2_a",
+        "text": "Microsoft Excel.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_2_b",
+        "text": "Windows 10.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_2_c",
+        "text": "Microsoft PowerPoint.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_2_d",
+        "text": "Google Chrome.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_3",
+    "type": "single_choice",
+    "prompt": "Trong Windows, t\u1EC7p ch\u01B0\u01A1ng tr\xECnh m\xE1y t\xEDnh th\u01B0\u1EDDng c\xF3 ph\u1EA7n m\u1EDF r\u1ED9ng n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_3_a",
+        "text": ".docx, .doc, .txt, .rtf",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_3_b",
+        "text": ".mp3, .mp4, .avi, .wav",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_3_c",
+        "text": ".exe, .com, .bat, .msi",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_3_d",
+        "text": ".jpg, .png, .bmp, .gif",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_4",
+    "type": "single_choice",
+    "prompt": "M\u1EA1ng x\xE3 h\u1ED9i l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_4_a",
+        "text": "Thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng trung gian gi\xFAp n\u1ED1i nhi\u1EC1u m\xE1y t\xEDnh v\u1EDBi m\xE1y in.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_4_b",
+        "text": "C\u1ED9ng \u0111\u1ED3ng tr\u1EF1c tuy\u1EBFn \u0111\u1EC3 m\u1ECDi ng\u01B0\u1EDDi t\u01B0\u01A1ng t\xE1c v\xE0 chia s\u1EBB th\xF4ng tin.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_4_c",
+        "text": "H\u1EC7 th\u1ED1ng d\xE2y c\xE1p quang n\u1ED1i c\xE1c ph\xF2ng m\xE1y t\xEDnh trong c\xF9ng t\xF2a nh\xE0.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_4_d",
+        "text": "Ph\u1EA7n m\u1EC1m h\u1EC7 th\u1ED1ng d\xF9ng \u0111\u1EC3 qu\u1EA3n l\xED t\u1EC7p tin l\u01B0u tr\xEAn \u1ED5 \u0111\u0129a c\u1EE9ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_5",
+    "type": "single_choice",
+    "prompt": "Website m\u1EA1ng x\xE3 h\u1ED9i n\xE0o c\xF3 m\u1EE5c \u0111\xEDch ch\xEDnh l\xE0 chia s\u1EBB v\xE0 xem video?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_5_a",
+        "text": "Microsoft Word.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_5_b",
+        "text": "Windows Defender.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_5_c",
+        "text": "YouTube.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_5_d",
+        "text": "File Explorer.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_6",
+    "type": "single_choice",
+    "prompt": "Vi\u1EC7c l\xE0m n\xE0o th\u1EC3 hi\u1EC7n \u1EE9ng x\u1EED C\xD3 V\u0102N H\xD3A khi giao ti\u1EBFp qua m\u1EA1ng?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_6_a",
+        "text": "T\u1EF1 \xFD \u0111\u0103ng t\u1EA3i h\xECnh \u1EA3nh ri\xEAng t\u01B0 c\u1EE7a b\u1EA1n l\xEAn m\u1EA1ng \u0111\u1EC3 tr\xEAu \u0111\xF9a.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_6_b",
+        "text": "D\xF9ng ng\xF4n ng\u1EEF l\u1ECBch s\u1EF1, t\xF4n tr\u1ECDng ng\u01B0\u1EDDi kh\xE1c khi trao \u0111\u1ED5i.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_6_c",
+        "text": "D\xF9ng l\u1EDDi l\u1EBD ch\xEA bai ngo\u1EA1i h\xECnh b\u1EA1n b\xE8 d\u01B0\u1EDBi c\xE1c b\xE0i \u0111\u0103ng \u1EA3nh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_6_d",
+        "text": "S\u1EED d\u1EE5ng ng\xF4n t\u1EEB th\xF4 t\u1EE5c khi tranh lu\u1EADn trong c\xE1c nh\xF3m h\u1ECDc t\u1EADp.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_7",
+    "type": "single_choice",
+    "prompt": "H\xE0nh vi n\xE0o sau \u0111\xE2y l\xE0 truy c\u1EADp KH\xD4NG h\u1EE3p l\u1EC7 v\xE0o ngu\u1ED3n th\xF4ng tin?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_7_a",
+        "text": "\u0110\u1ECDc tin t\u1EE9c gi\xE1o d\u1EE5c v\xE0 khoa h\u1ECDc tr\xEAn c\xE1c trang b\xE1o ch\xEDnh th\u1ED1ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_7_b",
+        "text": "T\xECm ki\u1EBFm t\u01B0 li\u1EC7u l\u1ECBch s\u1EED tr\xEAn th\u01B0 vi\u1EC7n \u0111i\u1EC7n t\u1EED m\u1EDF c\xF4ng c\u1ED9ng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_7_c",
+        "text": "\u0110\u0103ng nh\u1EADp trang h\u1ECDc tr\u1EF1c tuy\u1EBFn b\u1EB1ng t\xE0i kho\u1EA3n c\u1EE7a ch\xEDnh m\xECnh.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_7_d",
+        "text": "T\u1EF1 \xFD \u0111\u0103ng nh\u1EADp v\xE0o h\u1ED9p th\u01B0 \u0111i\u1EC7n t\u1EED c\u1EE7a b\u1EA1n c\xF9ng l\u1EDBp.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_8",
+    "type": "single_choice",
+    "prompt": "D\u1EA5u hi\u1EC7u n\xE0o sau \u0111\xE2y c\u1EA3nh b\xE1o t\xECnh tr\u1EA1ng nghi\u1EC7n Internet \u1EDF h\u1ECDc sinh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_8_a",
+        "text": "L\xEAn m\u1EA1ng qu\xE1 m\u1EE9c, b\u1ECF b\xEA h\u1ECDc t\u1EADp v\xE0 c\xE1u g\u1EAFt khi b\u1ECB ng\u1EAFt m\u1EA1ng.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_8_b",
+        "text": "D\xF9ng m\xE1y t\xEDnh m\u1ED9t gi\u1EDD m\u1ED7i ng\xE0y \u0111\u1EC3 tra c\u1EE9u t\u01B0 li\u1EC7u l\xE0m b\xE0i t\u1EADp.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_8_c",
+        "text": "Tham gia \u0111\u1EA7y \u0111\u1EE7 c\xE1c bu\u1ED5i h\u1ECDc tr\u1EF1c tuy\u1EBFn theo l\u1ECBch nh\xE0 tr\u01B0\u1EDDng.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_8_d",
+        "text": "Ch\u1EE7 \u0111\u1ED9ng t\u1EAFt m\xE1y t\xEDnh \u0111\xFAng gi\u1EDD \u0111\u1EC3 ch\u01A1i th\u1EC3 thao c\xF9ng b\u1EA1n b\xE8.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_9",
+    "type": "single_choice",
+    "prompt": "Tr\xEAn trang t\xEDnh, m\u1ED9t \xF4 t\xEDnh (Cell) \u0111\u01B0\u1EE3c t\u1EA1o th\xE0nh t\u1EEB \u0111\xE2u?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_9_a",
+        "text": "Giao c\u1EE7a hai c\u1ED9t \u0111\u1EB7t li\u1EC1n k\u1EC1 nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_9_b",
+        "text": "Giao c\u1EE7a hai trang t\xEDnh kh\xE1c nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_9_c",
+        "text": "Giao c\u1EE7a hai h\xE0ng n\u1EB1m s\xE1t nhau.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_9_d",
+        "text": "Giao c\u1EE7a m\u1ED9t c\u1ED9t v\xE0 m\u1ED9t h\xE0ng.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_10",
+    "type": "single_choice",
+    "prompt": "\u0110\u1ECBa ch\u1EC9 c\u1EE7a \xF4 n\u1EB1m \u1EDF c\u1ED9t D v\xE0 h\xE0ng 7 tr\xEAn trang t\xEDnh vi\u1EBFt nh\u01B0 th\u1EBF n\xE0o?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_10_a",
+        "text": "D7",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_10_b",
+        "text": "D:7",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_10_c",
+        "text": "7D",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_10_d",
+        "text": "7:D",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_11",
+    "type": "single_choice",
+    "prompt": "C\xE1ch vi\u1EBFt \u0111\u1ECBa ch\u1EC9 v\xF9ng d\u1EEF li\u1EC7u (kh\u1ED1i \xF4) t\u1EEB \xF4 B2 \u0111\u1EBFn \xF4 E6 tr\xEAn trang t\xEDnh l\xE0:",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_11_a",
+        "text": "B2;E6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_11_b",
+        "text": "B2..E6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_11_c",
+        "text": "B2-E6",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_11_d",
+        "text": "B2:E6",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_12",
+    "type": "single_choice",
+    "prompt": "Khi nh\u1EADp d\u1EEF li\u1EC7u ki\u1EC3u S\u1ED0 v\xE0o \xF4 t\xEDnh (ch\u01B0a \u0111\u1ECBnh d\u1EA1ng), b\u1EA3ng t\xEDnh m\u1EB7c \u0111\u1ECBnh c\u0103n l\u1EC1 sang \u0111\xE2u?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_12_a",
+        "text": "C\u0103n ch\xEDnh gi\u1EEFa.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_12_b",
+        "text": "C\u0103n l\u1EC1 ph\u1EA3i.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_12_c",
+        "text": "C\u0103n l\u1EC1 tr\xE1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_12_d",
+        "text": "C\u0103n \u0111\u1EC1u hai b\xEAn.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_13",
+    "type": "single_choice",
+    "prompt": "K\xED t\u1EF1 \u0110\u1EA6U TI\xCAN b\u1EAFt bu\u1ED9c ph\u1EA3i g\xF5 khi nh\u1EADp m\u1ED9t c\xF4ng th\u1EE9c v\xE0o \xF4 t\xEDnh l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_13_a",
+        "text": 'D\u1EA5u m\u1EDF ngo\u1EB7c "(".',
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_13_b",
+        "text": "D\u1EA5u c\u1ED9ng (+).",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_13_c",
+        "text": "D\u1EA5u b\u1EB1ng (=).",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_13_d",
+        "text": "D\u1EA5u hai ch\u1EA5m (:).",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_14",
+    "type": "single_choice",
+    "prompt": "Trong Excel, c\xE1c k\xED hi\u1EC7u d\xF9ng cho ph\xE9p nh\xE2n, ph\xE9p chia v\xE0 ph\xE9p l\u0169y th\u1EEBa l\u1EA7n l\u01B0\u1EE3t l\xE0:",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_14_a",
+        "text": "x, :, ^",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_14_b",
+        "text": "x, /, **",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_14_c",
+        "text": "*, /, ^",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_14_d",
+        "text": "*, :, **",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_15",
+    "type": "single_choice",
+    "prompt": "H\xE0m n\xE0o trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh d\xF9ng \u0111\u1EC3 t\xEDnh T\u1ED4NG c\xE1c gi\xE1 tr\u1ECB s\u1ED1?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_15_a",
+        "text": "SUM",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_15_b",
+        "text": "COUNT",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_15_c",
+        "text": "AVERAGE",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_15_d",
+        "text": "MAX",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_16",
+    "type": "single_choice",
+    "prompt": "H\xE0m n\xE0o trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh d\xF9ng \u0111\u1EC3 t\xECm gi\xE1 tr\u1ECB L\u1EDAN NH\u1EA4T trong v\xF9ng s\u1ED1 li\u1EC7u?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_16_a",
+        "text": "SUM",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_16_b",
+        "text": "COUNT",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_16_c",
+        "text": "MIN",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_16_d",
+        "text": "MAX",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_17",
+    "type": "single_choice",
+    "prompt": "Ch\u1EE9c n\u0103ng n\xE0o sau \u0111\xE2y KH\xD4NG ph\u1EA3i l\xE0 ch\u1EE9c n\u0103ng c\u01A1 b\u1EA3n c\u1EE7a h\u1EC7 \u0111i\u1EC1u h\xE0nh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_17_a",
+        "text": "Qu\u1EA3n l\xED c\xE1c thi\u1EBFt b\u1ECB ph\u1EA7n c\u1EE9ng v\xE0 t\u1EC7p d\u1EEF li\u1EC7u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_17_b",
+        "text": "Ch\u1EC9nh s\u1EEDa hi\u1EC7u \u1EE9ng cho m\u1ED9t b\u1EE9c \u1EA3nh ngh\u1EC7 thu\u1EADt.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_17_c",
+        "text": "Cung c\u1EA5p giao di\u1EC7n trao \u0111\u1ED5i gi\u1EEFa ng\u01B0\u1EDDi v\xE0 m\xE1y.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_17_d",
+        "text": "T\u1EA1o m\xF4i tr\u01B0\u1EDDng \u0111\u1EC3 ch\u1EA1y c\xE1c ph\u1EA7n m\u1EC1m \u1EE9ng d\u1EE5ng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_18",
+    "type": "single_choice",
+    "prompt": "Trong File Explorer, thao t\xE1c n\xE0o d\xF9ng \u0111\u1EC3 t\u1EA1o m\u1ED9t b\u1EA3n sao c\u1EE7a t\u1EC7p tin t\u1EA1i th\u01B0 m\u1EE5c m\u1EDBi m\xE0 v\u1EABn gi\u1EEF t\u1EC7p g\u1ED1c?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_18_a",
+        "text": "Th\u1EF1c hi\u1EC7n l\u1EC7nh Delete r\u1ED3i nh\u1EA5n Enter.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_18_b",
+        "text": "Th\u1EF1c hi\u1EC7n c\u1EB7p l\u1EC7nh Copy v\xE0 Paste.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_18_c",
+        "text": "Th\u1EF1c hi\u1EC7n l\u1EC7nh Rename r\u1ED3i g\xF5 t\xEAn m\u1EDBi.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_18_d",
+        "text": "Th\u1EF1c hi\u1EC7n c\u1EB7p l\u1EC7nh Cut v\xE0 Paste.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_19",
+    "type": "single_choice",
+    "prompt": "Ph\xE1t bi\u1EC3u n\xE0o sau \u0111\xE2y \u0110\xDANG khi n\xF3i v\u1EC1 m\u1EA1ng x\xE3 h\u1ED9i?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_19_a",
+        "text": "M\u1EA1ng x\xE3 h\u1ED9i ch\u1EC9 c\xF3 m\u1EB7t t\u1ED1t, kh\xF4ng t\u1ED3n t\u1EA1i th\xF4ng tin gi\u1EA3.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_19_b",
+        "text": "M\u1ECDi website \u0111\u1ECDc b\xE1o tr\xEAn Internet \u0111\u1EC1u l\xE0 m\u1EA1ng x\xE3 h\u1ED9i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_19_c",
+        "text": "Ng\u01B0\u1EDDi d\xF9ng n\xEAn c\xF4ng khai m\u1EADt kh\u1EA9u \u0111\u1EC3 k\u1EBFt n\u1ED1i nhi\u1EC1u b\u1EA1n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_19_d",
+        "text": "Nhi\u1EC1u m\u1EA1ng x\xE3 h\u1ED9i quy \u0111\u1ECBnh \u0111\u1ED9 tu\u1ED5i t\u1ED1i thi\u1EC3u t\u1EEB 13 tu\u1ED5i.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd2_mang_xa_hoi_trao_doi"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_20",
+    "type": "single_choice",
+    "prompt": "Khi b\u1ECB t\xE0i kho\u1EA3n l\u1EA1 nh\u1EAFn tin \u0111e d\u1ECDa ho\u1EB7c b\u1EAFt n\u1EA1t tr\xEAn m\u1EA1ng, c\xE1ch x\u1EED l\xED \u0111\xFAng nh\u1EA5t l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_20_a",
+        "text": "L\u01B0u b\u1EB1ng ch\u1EE9ng, ch\u1EB7n t\xE0i kho\u1EA3n v\xE0 b\xE1o b\u1ED1 m\u1EB9, th\u1EA7y c\xF4.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_20_b",
+        "text": "L\u1EADp t\xE0i kho\u1EA3n \u1EA9n danh kh\xE1c \u0111\u1EC3 nh\u1EAFn tin \u0111e d\u1ECDa ng\u01B0\u1EE3c l\u1EA1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_20_c",
+        "text": "L\xE0m theo to\xE0n b\u1ED9 y\xEAu c\u1EA7u c\u1EE7a k\u1EBB x\u1EA5u \u0111\u1EC3 \u0111\u01B0\u1EE3c y\xEAn th\xE2n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_20_d",
+        "text": "Gi\u1EA5u k\xEDn s\u1EF1 vi\u1EC7c ho\xE0n to\xE0n v\xEC s\u1EE3 b\u1ECB ng\u01B0\u1EDDi l\u1EDBn tr\xE1ch m\u1EAFng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_21",
+    "type": "single_choice",
+    "prompt": "T\xE1c h\u1EA1i nghi\xEAm tr\u1ECDng c\u1EE7a vi\u1EC7c l\u1EA1m d\u1EE5ng Internet (nghi\u1EC7n Internet) \u0111\u1ED1i v\u1EDBi h\u1ECDc sinh l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_21_a",
+        "text": "Gi\xFAp c\u1EA3i thi\u1EC7n th\u1ECB l\u1EF1c v\xE0 ng\u1EE7 s\xE2u h\u01A1n v\xE0o m\u1ED7i bu\u1ED5i t\u1ED1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_21_b",
+        "text": "Ch\u1EC9 l\xE0m t\u1ED1n th\xEAm ti\u1EC1n \u0111i\u1EC7n m\xE0 kh\xF4ng \u1EA3nh h\u01B0\u1EDFng s\u1EE9c kh\u1ECFe.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_21_c",
+        "text": "Suy gi\u1EA3m s\u1EE9c kh\u1ECFe, sa s\xFAt h\u1ECDc t\u1EADp v\xE0 ng\u1EA1i giao ti\u1EBFp th\u1EF1c.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_21_d",
+        "text": "Kh\xF4ng \u0111\u1EC3 l\u1EA1i h\u1EADu qu\u1EA3 g\xEC n\u1EBFu ch\u1EC9 d\xF9ng \u0111i\u1EC7n tho\u1EA1i ban \u0111\xEAm.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_22",
+    "type": "single_choice",
+    "prompt": "Khi v\xF4 t\xECnh b\u1EA5m v\xE0o \u0111\u01B0\u1EDDng link m\u1EDF ra trang web ch\u1EE9a n\u1ED9i dung b\u1EA1o l\u1EF1c, em c\u1EA7n l\xE0m g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_22_a",
+        "text": "\u0110\xF3ng ngay trang web, kh\xF4ng t\u1EA3i t\u1EC7p v\xE0 b\xE1o ng\u01B0\u1EDDi l\u1EDBn.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_22_b",
+        "text": "Sao ch\xE9p \u0111\u01B0\u1EDDng link g\u1EEDi v\xE0o nh\xF3m l\u1EDBp cho b\u1EA1n xem th\u1EED.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_22_c",
+        "text": "T\u1EA3i ph\u1EA7n m\u1EC1m qu\u1EA3ng c\xE1o tr\xEAn trang \u0111\u1EC3 l\u1ECDc n\u1ED9i dung x\u1EA5u.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_22_d",
+        "text": "B\xECnh lu\u1EADn tranh c\xE3i gay g\u1EAFt d\u01B0\u1EDBi b\xE0i vi\u1EBFt tr\xEAn trang \u0111\xF3.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_23",
+    "type": "single_choice",
+    "prompt": "Tr\xEAn c\u1EEDa s\u1ED5 b\u1EA3ng t\xEDnh, H\u1ED9p t\xEAn (Name Box) d\xF9ng \u0111\u1EC3 hi\u1EC3n th\u1ECB th\xF4ng tin g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_23_a",
+        "text": "\u0110\u1ECBa ch\u1EC9 c\u1EE7a \xF4 t\xEDnh \u0111ang \u0111\u01B0\u1EE3c ch\u1ECDn.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_23_b",
+        "text": "N\u1ED9i dung c\xF4ng th\u1EE9c c\u1EE7a \xF4 \u0111ang ch\u1ECDn.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_23_c",
+        "text": "T\xEAn t\u1EC7p b\u1EA3ng t\xEDnh \u0111ang m\u1EDF hi\u1EC7n t\u1EA1i.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_23_d",
+        "text": "T\u1ED5ng s\u1ED1 h\xE0ng v\xE0 c\u1ED9t c\u1EE7a trang t\xEDnh.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_24",
+    "type": "single_choice",
+    "prompt": "L\u1EE3i \xEDch quan tr\u1ECDng nh\u1EA5t c\u1EE7a vi\u1EC7c d\xF9ng \u0110\u1ECAA CH\u1EC8 \xD4 trong c\xF4ng th\u1EE9c thay v\xEC nh\u1EADp tr\u1EF1c ti\u1EBFp con s\u1ED1 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_24_a",
+        "text": "Ng\u01B0\u1EDDi d\xF9ng kh\xF4ng c\u1EA7n ph\u1EA3i g\xF5 d\u1EA5u b\u1EB1ng \u1EDF \u0111\u1EA7u c\xF4ng th\u1EE9c n\u1EEFa.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_24_b",
+        "text": "B\u1EA3ng t\xEDnh t\u1EF1 \u0111\u1ED9ng t\xF4 m\xE0u ti\xEAu \u0111\u1EC1 v\xE0 v\u1EBD s\u1EB5n bi\u1EC3u \u0111\u1ED3 c\u1ED9t.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_24_c",
+        "text": "Ng\u0103n ch\u1EB7n ho\xE0n to\xE0n vi\u1EC7c m\u1EA5t t\u1EC7p khi m\xE1y t\xEDnh m\u1EA5t \u0111i\u1EC7n.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_24_d",
+        "text": "K\u1EBFt qu\u1EA3 t\u1EF1 \u0111\u1ED9ng c\u1EADp nh\u1EADt khi d\u1EEF li\u1EC7u \xF4 tham chi\u1EBFu thay \u0111\u1ED5i.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_25",
+    "type": "single_choice",
+    "prompt": "C\xF4ng th\u1EE9c n\xE0o vi\u1EBFt \u0110\xDANG c\xFA ph\xE1p Excel cho bi\u1EC3u th\u1EE9c to\xE1n h\u1ECDc (15 + 5) \xD7 4\xB2 : 2?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_25_a",
+        "text": "=(15+5)x4^2:2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_25_b",
+        "text": "(15+5)*4^2/2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_25_c",
+        "text": "=15+5*4^2/2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_25_d",
+        "text": "=(15+5)*4^2/2",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_26",
+    "type": "single_choice",
+    "prompt": "Khi \xF4 t\xEDnh hi\u1EC3n th\u1ECB d\xE3y k\xED hi\u1EC7u \u201C#####\u201D sau khi nh\u1EADp s\u1ED1, nguy\xEAn nh\xE2n ph\u1ED5 bi\u1EBFn nh\u1EA5t l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_26_a",
+        "text": "\xD4 t\xEDnh \u0111ang ch\u1EE9a d\u1EEF li\u1EC7u ki\u1EC3u v\u0103n b\u1EA3n ng\u1EAFn.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_26_b",
+        "text": "T\xEAn h\xE0m trong c\xF4ng th\u1EE9c b\u1ECB g\xF5 sai ch\xEDnh t\u1EA3.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_26_c",
+        "text": "\u0110\u1ED9 r\u1ED9ng c\u1ED9t qu\xE1 h\u1EB9p so v\u1EDBi d\u1EEF li\u1EC7u s\u1ED1.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_26_d",
+        "text": "T\u1EC7p b\u1EA3ng t\xEDnh \u0111\xE3 b\u1ECB nhi\u1EC5m virus l\xE0m h\u1ECFng.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_27",
+    "type": "single_choice",
+    "prompt": "Ch\u1EE9c n\u0103ng c\u1EE7a h\xE0m COUNT(A1:A10) trong Excel l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_27_a",
+        "text": "\u0110\u1EBFm m\u1ECDi \xF4 c\xF3 c\u1EA3 ch\u1EEF v\xE0 s\u1ED1 trong v\xF9ng A1:A10.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_27_b",
+        "text": "\u0110\u1EBFm s\u1ED1 l\u01B0\u1EE3ng \xF4 \u0111ang tr\u1ED1ng trong v\xF9ng A1:A10.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_27_c",
+        "text": "\u0110\u1EBFm s\u1ED1 \xF4 ch\u1EE9a d\u1EEF li\u1EC7u s\u1ED1 trong v\xF9ng A1:A10.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_27_d",
+        "text": "T\xEDnh t\u1ED5ng c\xE1c gi\xE1 tr\u1ECB s\u1ED1 trong v\xF9ng A1:A10.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_28",
+    "type": "single_choice",
+    "prompt": "Trong ph\u1EA7n m\u1EC1m b\u1EA3ng t\xEDnh Excel, c\xE1ch vi\u1EBFt h\xE0m n\xE0o sau \u0111\xE2y \u0110\xDANG c\xFA ph\xE1p?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_28_a",
+        "text": "=AVERAGE(C2:C8)",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_28_b",
+        "text": "AVERAGE=(C2:C8)",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_28_c",
+        "text": "=AVERAGE(C2-C8)",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_28_d",
+        "text": "=AVERAGE[C2:C8]",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_29",
+    "type": "single_choice",
+    "prompt": "M\u1EADt kh\u1EA9u n\xE0o sau \u0111\xE2y \u0111\u1EA1t ti\xEAu chu\u1EA9n m\u1EADt kh\u1EA9u M\u1EA0NH nh\u1EA5t \u0111\u1EC3 b\u1EA3o v\u1EC7 t\xE0i kho\u1EA3n m\xE1y t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_29_a",
+        "text": "TruongPascal",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_29_b",
+        "text": "12345678901",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_29_c",
+        "text": "nguyenvanan",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_29_d",
+        "text": "T!nH0c#7A26",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd1_may_tinh_va_cong_dong"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_30",
+    "type": "single_choice",
+    "prompt": "T\u1EA1i \xF4 D2 c\xF3 c\xF4ng th\u1EE9c =B2*C2. Khi sao ch\xE9p c\xF4ng th\u1EE9c t\u1EEB \xF4 D2 xu\u1ED1ng \xF4 D5, c\xF4ng th\u1EE9c t\u1EA1i \xF4 D5 l\xE0 g\xEC?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_30_a",
+        "text": "=B3*C3",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_30_b",
+        "text": "=B5*C5",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_30_c",
+        "text": "=B2*C2",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_30_d",
+        "text": "=D2*D5",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_31",
+    "type": "single_choice",
+    "prompt": "Cho c\xE1c \xF4 A1 = 6, A2 = 8, A3 = 10, A4 = 4. K\u1EBFt qu\u1EA3 c\u1EE7a c\xF4ng th\u1EE9c =MAX(A1:A4) + MIN(A1:A4) l\xE0 bao nhi\xEAu?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_31_a",
+        "text": "14",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_31_b",
+        "text": "28",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_31_c",
+        "text": "16",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_31_d",
+        "text": "10",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_32",
+    "type": "single_choice",
+    "prompt": "V\xF9ng d\u1EEF li\u1EC7u B3:E6 tr\xEAn trang t\xEDnh bao g\u1ED3m t\u1EA5t c\u1EA3 bao nhi\xEAu \xF4 t\xEDnh?",
+    "options": [
+      {
+        "id": "opt_t7_ck1_kt_32_a",
+        "text": "9 \xF4.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_32_b",
+        "text": "16 \xF4.",
+        "is_correct": true
+      },
+      {
+        "id": "opt_t7_ck1_kt_32_c",
+        "text": "12 \xF4.",
+        "is_correct": false
+      },
+      {
+        "id": "opt_t7_ck1_kt_32_d",
+        "text": "20 \xF4.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_tf_1",
+    "type": "true_false",
+    "prompt": "T\xECnh hu\u1ED1ng v\u1EC1 \u201C\u1EE8ng x\u1EED tr\xEAn m\u1EA1ng\u201D: B\u1EA1n H\xE0 tham gia m\u1ED9t nh\xF3m h\u1ECDc t\u1EADp tr\u1EF1c tuy\u1EBFn. G\u1EA7n \u0111\xE2y, m\u1ED9t t\xE0i kho\u1EA3n l\u1EA1 li\xEAn t\u1EE5c nh\u1EAFn tin ch\u1EBF gi\u1EC5u ngo\u1EA1i h\xECnh c\u1EE7a H\xE0 v\xE0 d\u1ECDa s\u1EBD gh\xE9p \u1EA3nh x\u1EA5u \u0111\u0103ng l\xEAn m\u1EA1ng n\u1EBFu H\xE0 kh\xF4ng l\xE0m theo y\xEAu c\u1EA7u. \u0110\xE1nh gi\xE1 c\xE1c nh\u1EADn \u0111\u1ECBnh sau:",
+    "items": [
+      {
+        "id": "sub_t7_ck1_kt_1_a",
+        "text": "B\u1EA1n H\xE0 n\xEAn gi\u1EEF b\xED m\u1EADt, kh\xF4ng b\xE1o v\u1EDBi cha m\u1EB9 hay th\u1EA7y c\xF4 \u0111\u1EC3 tr\xE1nh g\xE2y r\u1EAFc r\u1ED1i.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_kt_1_b",
+        "text": "B\u1EA1n H\xE0 n\xEAn ch\u1EE5p l\u1EA1i m\xE0n h\xECnh tin nh\u1EAFn l\xE0m b\u1EB1ng ch\u1EE9ng, ch\u1EB7n t\xE0i kho\u1EA3n \u0111\xF3 v\xE0 b\xE1o ngay cho cha m\u1EB9, th\u1EA7y c\xF4.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_kt_1_c",
+        "text": "B\u1EA1n H\xE0 n\xEAn l\u1EADp m\u1ED9t t\xE0i kho\u1EA3n \u1EA9n danh kh\xE1c \u0111\u1EC3 nh\u1EAFn tin \u0111e d\u1ECDa v\xE0 c\xF4ng k\xEDch l\u1EA1i t\xE0i kho\u1EA3n l\u1EA1 kia.",
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_kt_1_d",
+        "text": "H\u1ECDc sinh n\xEAn h\u1EA1n ch\u1EBF chia s\u1EBB c\xF4ng khai th\xF4ng tin, h\xECnh \u1EA3nh c\xE1 nh\xE2n cho ng\u01B0\u1EDDi l\u1EA1 \u0111\u1EC3 gi\u1EA3m thi\u1EC3u r\u1EE7i ro tr\xEAn m\u1EA1ng.",
+        "is_correct": true
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "dung_sai_chum",
+      "cd3_ung_xu_tren_mang"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
+  },
+  {
+    "id": "q_tin7_ck1_kt_tf_2",
+    "type": "true_false",
+    "prompt": 'Cho b\u1EA3ng th\u1ED1ng k\xEA s\u1ED1 quy\u1EC3n s\xE1ch quy\xEAn g\xF3p c\u1EE7a 4 t\u1ED5 l\u1EDBp 7A nh\u1EADp t\u1EA1i v\xF9ng B2:B5 nh\u01B0 sau: B2 = 12, B3 = 8, B4 = "Ch\u01B0a n\u1ED9p", B5 = 10. \xD4 B6 ch\u1EE9a c\xF4ng th\u1EE9c =SUM(B2:B5), \xF4 B7 ch\u1EE9a c\xF4ng th\u1EE9c =AVERAGE(B2:B5). X\xE9t c\xE1c nh\u1EADn \u0111\u1ECBnh sau:',
+    "items": [
+      {
+        "id": "sub_t7_ck1_kt_2_a",
+        "text": 'C\xF4ng th\u1EE9c t\u1EA1i \xF4 B6 b\xE1o l\u1ED7i #VALUE! v\xEC \xF4 B4 ch\u1EE9a d\u1EEF li\u1EC7u ki\u1EC3u v\u0103n b\u1EA3n "Ch\u01B0a n\u1ED9p".',
+        "is_correct": false
+      },
+      {
+        "id": "sub_t7_ck1_kt_2_b",
+        "text": "C\xF4ng th\u1EE9c =COUNT(B2:B5) tr\u1EA3 v\u1EC1 k\u1EBFt qu\u1EA3 l\xE0 3 v\xEC h\xE0m COUNT b\u1ECF qua \xF4 ch\u1EE9a v\u0103n b\u1EA3n.",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_kt_2_c",
+        "text": "Gi\xE1 tr\u1ECB hi\u1EC3n th\u1ECB t\u1EA1i \xF4 B7 l\xE0 10 (t\xEDnh trung b\xECnh tr\xEAn 3 t\u1ED5 \u0111\xE3 nh\u1EADp s\u1ED1 li\u1EC7u).",
+        "is_correct": true
+      },
+      {
+        "id": "sub_t7_ck1_kt_2_d",
+        "text": "N\u1EBFu mu\u1ED1n t\xEDnh trung b\xECnh s\u1ED1 s\xE1ch tr\xEAn c\u1EA3 4 t\u1ED5 (t\xEDnh t\u1ED5 ch\u01B0a n\u1ED9p l\xE0 0 quy\u1EC3n), ch\u1EC9 c\u1EA7n d\xF9ng c\xF4ng th\u1EE9c =AVERAGE(B2:B5) l\xE0 ra \u0111\xFAng 7,5.",
+        "is_correct": false
+      }
+    ],
+    "tags": [
+      "tin_hoc_7",
+      "cuoi_ki_1",
+      "de_thi_mau_cuoi_ki_1",
+      "ma_de_201",
+      "dung_sai_chum",
+      "cd4_phan_mem_bang_tinh"
+    ],
+    "grade": "L\u1EDBp 7",
+    "subject": "Tin h\u1ECDc",
+    "term": "Cu\u1ED1i k\xEC I"
   }
 ];
 var DEFAULT_EXAM_CONFIG = {

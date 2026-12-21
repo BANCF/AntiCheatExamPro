@@ -86,6 +86,10 @@ export function generateStudentExam(
     const matched = pool.filter((q) => getQuestionClassification(q).term === config.target_term);
     if (matched.length > 0) pool = matched;
   }
+  if (config.target_tag && config.target_tag !== 'all') {
+    const matched = pool.filter((q) => Array.isArray(q.tags) && q.tags.includes(config.target_tag!));
+    if (matched.length > 0) pool = matched;
+  }
 
   // Group by type
   const singleChoicePool = pool.filter((q) => q.type === 'single_choice');

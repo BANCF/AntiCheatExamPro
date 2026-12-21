@@ -59,7 +59,15 @@ class ServerStore {
       if (fs.existsSync(DATA_FILE)) {
         const raw = fs.readFileSync(DATA_FILE, 'utf-8');
         const parsed: StoredData = JSON.parse(raw);
-        if (parsed.bank && Array.isArray(parsed.bank)) this.bank = parsed.bank;
+        if (parsed.bank && Array.isArray(parsed.bank)) {
+          this.bank = parsed.bank;
+          const existingIds = new Set(this.bank.map((q) => q.id));
+          const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
+          if (missing.length > 0) {
+            this.bank = [...this.bank, ...missing];
+            this.persist();
+          }
+        }
         if (parsed.config) this.config = parsed.config;
         if (parsed.submissions && Array.isArray(parsed.submissions)) this.submissions = parsed.submissions;
         if (parsed.teachers && Array.isArray(parsed.teachers) && parsed.teachers.length > 0) {

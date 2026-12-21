@@ -4866,6 +4866,6138 @@
       "grade": "Lớp 7",
       "subject": "Tin học",
       "term": "Giữa kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_1",
+      "type": "single_choice",
+      "prompt": "Thông tin được ghi lên vật mang tin trở thành gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_1_a",
+          "text": "Kiến thức.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_1_b",
+          "text": "Dữ liệu.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_1_c",
+          "text": "Bộ xử lí.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_1_d",
+          "text": "Phần mềm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_2",
+      "type": "single_choice",
+      "prompt": "Quá trình xử lí thông tin của con người gồm những hoạt động cơ bản nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_2_a",
+          "text": "Thu nhận, lưu trữ, xử lí và truyền thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_2_b",
+          "text": "Nhập liệu, tính toán, in ấn và xóa thông tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_2_c",
+          "text": "Quan sát, ghi nhớ, suy nghĩ và sao lưu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_2_d",
+          "text": "Nghe, nhìn, đọc và viết thông tin.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_3",
+      "type": "single_choice",
+      "prompt": "Đơn vị nhỏ nhất để lưu trữ thông tin trong máy tính là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_3_a",
+          "text": "Byte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_3_b",
+          "text": "Kilobyte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_3_c",
+          "text": "Bit.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_3_d",
+          "text": "Megabyte.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_4",
+      "type": "single_choice",
+      "prompt": "Giá trị của 1 Gigabyte (GB) bằng bao nhiêu Megabyte (MB)?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_4_a",
+          "text": "100 MB.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_4_b",
+          "text": "1000 MB.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_4_c",
+          "text": "1024 MB.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_4_d",
+          "text": "8 MB.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_5",
+      "type": "single_choice",
+      "prompt": "Khi em đọc bảng thông báo lượng mưa ở Hà Nội và rút ra nhận xét “Tháng 7 mưa nhiều nhất trong năm”, nhận xét đó là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_5_a",
+          "text": "Vật mang tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_5_b",
+          "text": "Dữ liệu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_5_c",
+          "text": "Thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_5_d",
+          "text": "Thiết bị lưu trữ.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_6",
+      "type": "single_choice",
+      "prompt": "Trong máy tính, bộ phận nào thực hiện hoạt động xử lí thông tin tương tự như bộ não của con người?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_6_a",
+          "text": "Thiết bị vào (bàn phím, chuột).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_6_b",
+          "text": "Bộ xử lí (CPU).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_6_c",
+          "text": "Thiết bị ra (màn hình, loa).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_6_d",
+          "text": "Bộ nhớ ngoài (thẻ nhớ, đĩa quang).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_7",
+      "type": "single_choice",
+      "prompt": "Tại sao mọi thông tin dạng số, văn bản, hình ảnh, âm thanh đều phải chuyển thành dãy bit khi đưa vào máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_7_a",
+          "text": "Để con người dễ đọc hơn trên màn hình.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_7_b",
+          "text": "Vì máy tính thông dụng hiện nay chỉ làm việc với hai kí hiệu 0 và 1.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_7_c",
+          "text": "Để giảm hoàn toàn kích thước tệp về 0 byte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_7_d",
+          "text": "Vì bộ nhớ máy tính không thể lưu trữ chữ cái.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_8",
+      "type": "single_choice",
+      "prompt": "Một bức ảnh chụp có dung lượng khoảng 4 MB. Một chiếc USB còn trống đúng 2 GB có thể lưu trữ tối đa bao nhiêu bức ảnh như vậy? (Biết 1 GB = 1024 MB)",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_8_a",
+          "text": "256 bức ảnh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_8_b",
+          "text": "500 bức ảnh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_8_c",
+          "text": "512 bức ảnh.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_8_d",
+          "text": "1024 bức ảnh.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_9",
+      "type": "single_choice",
+      "prompt": "Em đang chép nội dung tóm tắt bài học từ bảng vào vở để về nhà ôn tập. Việc làm này chủ yếu thuộc hoạt động nào trong quá trình xử lí thông tin?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_9_a",
+          "text": "Thu nhận thông tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_9_b",
+          "text": "Lưu trữ thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_9_c",
+          "text": "Xử lí thông tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_9_d",
+          "text": "Truyền thông tin.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_10",
+      "type": "single_choice",
+      "prompt": "Một hình ảnh đen trắng kĩ thuật số được vẽ trên lưới ô vuông kích thước 8 × 8 điểm ảnh (pixel), mỗi điểm ảnh đen trắng dùng 1 bit để biểu diễn. Tổng dung lượng của hình ảnh này là bao nhiêu byte?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_10_a",
+          "text": "8 byte.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_10_b",
+          "text": "16 byte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_10_c",
+          "text": "64 byte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_10_d",
+          "text": "512 byte.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_11",
+      "type": "single_choice",
+      "prompt": "Mạng máy tính được hình thành khi nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_11_a",
+          "text": "Có một máy tính kết nối với bàn phím và chuột.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_11_b",
+          "text": "Hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_11_c",
+          "text": "Có nhiều máy tính đặt chung trong một căn phòng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_11_d",
+          "text": "Máy tính được cài đặt nhiều phần mềm học tập.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_12",
+      "type": "single_choice",
+      "prompt": "Ba thành phần chính của một mạng máy tính bao gồm:",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_12_a",
+          "text": "Màn hình, bàn phím và dây điện.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_12_b",
+          "text": "Các thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_12_c",
+          "text": "Người dùng, máy chủ và trình duyệt web.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_12_d",
+          "text": "Ổ cứng, thẻ nhớ và bộ xử lí trung tâm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_13",
+      "type": "single_choice",
+      "prompt": "Internet là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_13_a",
+          "text": "Mạng kết nối các máy tính trong phạm vi một trường học.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_13_b",
+          "text": "Một phần mềm dùng để soạn thảo văn bản trực tuyến.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_13_c",
+          "text": "Mạng liên kết các mạng máy tính trên khắp thế giới.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_13_d",
+          "text": "Hệ thống các đài phát thanh và truyền hình quốc gia.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_14",
+      "type": "single_choice",
+      "prompt": "Để máy tính có thể kết nối với Internet, người dùng cần đăng kí dịch vụ thông qua đâu?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_14_a",
+          "text": "Một cửa hàng bán máy in.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_14_b",
+          "text": "Nhà cung cấp dịch vụ Internet (ISP).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_14_c",
+          "text": "Người quản trị một trang web bất kì.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_14_d",
+          "text": "Phần mềm diệt virus trên máy tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_15",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào sau đây KHÔNG phải là đặc điểm của Internet?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_15_a",
+          "text": "Tính toàn cầu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_15_b",
+          "text": "Tính tương tác.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_15_c",
+          "text": "Tính không chủ sở hữu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_15_d",
+          "text": "Tính chính xác tuyệt đối của mọi thông tin.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_16",
+      "type": "single_choice",
+      "prompt": "Thiết bị nào sau đây là thiết bị kết nối (thiết bị trung gian) trong mạng máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_16_a",
+          "text": "Máy in và máy quét.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_16_b",
+          "text": "Điện thoại thông minh và máy tính bảng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_16_c",
+          "text": "Bộ chuyển mạch (Switch), bộ định tuyến (Router), điểm truy cập không dây.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_16_d",
+          "text": "Máy ảnh kĩ thuật số và máy tính xách tay.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_17",
+      "type": "single_choice",
+      "prompt": "Vì sao kết nối mạng không dây (như Wi-Fi) thường thuận tiện hơn kết nối có dây đối với điện thoại và máy tính xách tay?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_17_a",
+          "text": "Vì thiết bị có thể linh hoạt thay đổi vị trí mà vẫn duy trì kết nối, không vướng dây dẫn.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_17_b",
+          "text": "Vì mạng không dây không cần bất kì thiết bị phát sóng nào.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_17_c",
+          "text": "Vì mạng không dây luôn có tốc độ nhanh hơn mạng cáp quang.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_17_d",
+          "text": "Vì mạng không dây giúp tiết kiệm hoàn toàn pin cho thiết bị.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_18",
+      "type": "single_choice",
+      "prompt": "Đặc điểm “Tính không chủ sở hữu” của Internet có nghĩa là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_18_a",
+          "text": "Không ai được phép sử dụng Internet nếu chưa xin phép.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_18_b",
+          "text": "Internet không thuộc quyền sở hữu hay do riêng một cá nhân, tổ chức nào điều hành.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_18_c",
+          "text": "Mọi dịch vụ trên Internet đều hoàn toàn miễn phí.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_18_d",
+          "text": "Không ai có quyền đăng tải thông tin lên Internet.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_19",
+      "type": "single_choice",
+      "prompt": "Lợi ích nào sau đây của Internet hỗ trợ trực tiếp cho việc học tập của học sinh?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_19_a",
+          "text": "Tham gia các khóa học trực tuyến và tra cứu nguồn tài liệu học tập phong phú.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_19_b",
+          "text": "Chơi trò chơi điện tử trực tuyến liên tục nhiều giờ liền.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_19_c",
+          "text": "Chia sẻ mật khẩu tài khoản học tập cho người lạ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_19_d",
+          "text": "Sao chép bài làm của người khác mà không cần tìm hiểu.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_20",
+      "type": "single_choice",
+      "prompt": "Trong một văn phòng có 6 máy tính để bàn nhưng chỉ có 1 chiếc máy in. Nhờ kết nối mạng máy tính, cả 6 máy đều có thể in tài liệu ra chiếc máy in đó. Điều này thể hiện lợi ích nào của mạng máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_20_a",
+          "text": "Liên lạc bằng giọng nói.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_20_b",
+          "text": "Dùng chung các thiết bị trên mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_20_c",
+          "text": "Tăng tốc độ xử lí của CPU.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_20_d",
+          "text": "Tự động sửa lỗi văn bản.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_21",
+      "type": "single_choice",
+      "prompt": "Khi đang ngồi trên xe khách di chuyển từ Hà Nội đi Hải Phòng, hành khách vẫn có thể đọc báo và nhắn tin cho người thân qua điện thoại. Tình huống này minh họa cho đặc điểm nào của Internet và loại kết nối nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_21_a",
+          "text": "Tính dễ tiếp cận – kết nối không dây.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_21_b",
+          "text": "Tính ẩn danh – kết nối có dây.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_21_c",
+          "text": "Tính lưu trữ – kết nối cáp đồng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_21_d",
+          "text": "Tính bảo mật – kết nối cáp quang.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_22",
+      "type": "single_choice",
+      "prompt": "Gia đình bạn Minh có 1 bộ định tuyến không dây (Wireless Router) nối Internet, 2 điện thoại di động, 1 máy tính xách tay kết nối Wi-Fi và 1 máy tính để bàn nối dây cáp vào bộ định tuyến đó. Nhận xét nào sau đây ĐÚNG về hệ thống mạng nhà bạn Minh?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_22_a",
+          "text": "Không tạo thành mạng máy tính vì dùng cả dây dẫn và sóng không dây.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_22_b",
+          "text": "Tạo thành mạng máy tính gồm 4 thiết bị đầu cuối và 1 thiết bị kết nối trung gian là bộ định tuyến không dây.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_22_c",
+          "text": "Chỉ 2 điện thoại và máy tính xách tay mới nằm trong mạng, máy tính để bàn nằm ngoài mạng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_22_d",
+          "text": "Bộ định tuyến không dây đóng vai trò là thiết bị đầu cuối.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_23",
+      "type": "single_choice",
+      "prompt": "Cụm từ WWW là viết tắt của cụm từ tiếng Anh nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_23_a",
+          "text": "World Web Wide.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_23_b",
+          "text": "Wide World Web.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_23_c",
+          "text": "World Wide Web.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_23_d",
+          "text": "Web World Wide.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_24",
+      "type": "single_choice",
+      "prompt": "Website là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_24_a",
+          "text": "Một phần mềm dùng để soạn thảo văn bản.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_24_b",
+          "text": "Một tập hợp các trang web liên quan được truy cập thông qua một địa chỉ.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_24_c",
+          "text": "Tên gọi khác của dây cáp mạng Internet.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_24_d",
+          "text": "Thiết bị phần cứng dùng để kết nối Wi-Fi.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_25",
+      "type": "single_choice",
+      "prompt": "Trang web đầu tiên được mở ra khi em truy cập vào một website được gọi là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_25_a",
+          "text": "Trang tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_25_b",
+          "text": "Trang chủ (Home page).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_25_c",
+          "text": "Trang liên kết.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_25_d",
+          "text": "Trang tìm kiếm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_26",
+      "type": "single_choice",
+      "prompt": "Phần mềm giúp người sử dụng truy cập và xem các trang web trên Internet gọi là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_26_a",
+          "text": "Hệ điều hành.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_26_b",
+          "text": "Trình duyệt web.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_26_c",
+          "text": "Phần mềm bảng tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_26_d",
+          "text": "Phần mềm nén tệp.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_27",
+      "type": "single_choice",
+      "prompt": "Đâu là tên một trình duyệt web phổ biến hiện nay?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_27_a",
+          "text": "Microsoft Word.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_27_b",
+          "text": "Google Chrome.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_27_c",
+          "text": "Unikey.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_27_d",
+          "text": "Microsoft PowerPoint.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_28",
+      "type": "single_choice",
+      "prompt": "Máy tìm kiếm (Search Engine) là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_28_a",
+          "text": "Một thiết bị phần cứng gắn bên trong máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_28_b",
+          "text": "Một website đặc biệt giúp người sử dụng tìm kiếm thông tin trên Internet nhanh chóng dựa vào từ khóa.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_28_c",
+          "text": "Một ứng dụng chỉ dùng để nhắn tin giữa hai người.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_28_d",
+          "text": "Một chương trình vẽ hình ảnh kĩ thuật số.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_29",
+      "type": "single_choice",
+      "prompt": "Để tìm kiếm thông tin bằng máy tìm kiếm, em cần nhập gì vào ô tìm kiếm?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_29_a",
+          "text": "Mật khẩu máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_29_b",
+          "text": "Từ khóa tìm kiếm.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_29_c",
+          "text": "Số thứ tự trong lớp.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_29_d",
+          "text": "Tên hệ điều hành đang dùng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_30",
+      "type": "single_choice",
+      "prompt": "Cấu trúc chuẩn của một địa chỉ thư điện tử (Email) có dạng nào sau đây?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_30_a",
+          "text": "<tên miền>@<tên đăng nhập>",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_30_b",
+          "text": "<tên đăng nhập>#<tên miền nhà cung cấp dịch vụ>",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_30_c",
+          "text": "<tên đăng nhập>@<tên miền nhà cung cấp dịch vụ>",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_30_d",
+          "text": "www.<tên đăng nhập>.com",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_31",
+      "type": "single_choice",
+      "prompt": "Đâu là một địa chỉ thư điện tử hợp lệ?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_31_a",
+          "text": "www.moet.gov.vn",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_31_b",
+          "text": "minhanh6a@gmail.com",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_31_c",
+          "text": "minhanh6a.gmail.com",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_31_d",
+          "text": "minh anh@gmail.com",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_32",
+      "type": "single_choice",
+      "prompt": "Siêu văn bản (Hypertext) khác với văn bản thông thường ở điểm nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_32_a",
+          "text": "Chỉ chứa các con số mà không có chữ cái.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_32_b",
+          "text": "Tích hợp nhiều dạng dữ liệu (văn bản, hình ảnh, âm thanh, video) và chứa các siêu liên kết tới các trang web khác.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_32_c",
+          "text": "Chỉ có thể đọc khi in ra giấy.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_32_d",
+          "text": "Không thể hiển thị được trên màn hình máy tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_33",
+      "type": "single_choice",
+      "prompt": "Khi di chuyển con trỏ chuột vào một siêu liên kết (hyperlink) trên trang web, con trỏ chuột thường biến đổi thành hình gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_33_a",
+          "text": "Hình đồng hồ cát.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_33_b",
+          "text": "Hình bàn tay có ngón trỏ chỉ vào.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_33_c",
+          "text": "Hình mũi tên hai chiều.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_33_d",
+          "text": "Hình chữ I in hoa.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_34",
+      "type": "single_choice",
+      "prompt": "Kết quả mà máy tìm kiếm (như Google) trả về sau khi em gõ từ khóa và nhấn Enter là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_34_a",
+          "text": "Duy nhất một tệp văn bản Word đã soạn sẵn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_34_b",
+          "text": "Danh sách các liên kết trỏ đến những trang web có chứa từ khóa liên quan.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_34_c",
+          "text": "Một hộp thư điện tử chứa các bức thư mới.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_34_d",
+          "text": "Một bảng tính thống kê dung lượng máy tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_35",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào sau đây phân biệt ĐÚNG giữa máy tìm kiếm (ví dụ Google) và trình duyệt web (ví dụ Google Chrome)?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_35_a",
+          "text": "Trình duyệt web là phần mềm để mở và xem các trang web, còn máy tìm kiếm là một website giúp tìm thông tin trên Internet.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_35_b",
+          "text": "Trình duyệt web và máy tìm kiếm là hai tên gọi hoàn toàn giống nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_35_c",
+          "text": "Máy tìm kiếm phải cài đặt vào ổ cứng, còn trình duyệt web không cần cài đặt.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_35_d",
+          "text": "Chỉ trình duyệt Google Chrome mới mở được máy tìm kiếm Google.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_36",
+      "type": "single_choice",
+      "prompt": "So với thư truyền thống gửi qua bưu điện, ưu điểm nổi bật của thư điện tử (Email) là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_36_a",
+          "text": "Không cần máy tính hay kết nối Internet vẫn gửi được.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_36_b",
+          "text": "Chi phí thấp, tốc độ truyền gần như tức thời, có thể gửi đồng thời cho nhiều người và đính kèm tệp.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_36_c",
+          "text": "Tuyệt đối không bao giờ nhận phải thư rác hay mã độc.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_36_d",
+          "text": "Có thể gửi trực tiếp các bưu phẩm vật lí như quần áo, sách giấy.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_37",
+      "type": "single_choice",
+      "prompt": "Trong địa chỉ thư điện tử “hoangnam2014@gmail.com”, phần “gmail.com” cho biết điều gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_37_a",
+          "text": "Tên đăng nhập của người dùng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_37_b",
+          "text": "Mật khẩu hộp thư.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_37_c",
+          "text": "Tên miền của nhà cung cấp dịch vụ thư điện tử.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_37_d",
+          "text": "Địa chỉ nhà riêng của bạn Hoàng Nam.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_38",
+      "type": "single_choice",
+      "prompt": "Trong cửa sổ soạn thư điện tử, khi em muốn gửi kèm một bài thuyết trình PowerPoint hoặc bức ảnh cho bạn, em cần sử dụng chức năng nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_38_a",
+          "text": "Chuyển tiếp (Forward).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_38_b",
+          "text": "Đính kèm tệp (biểu tượng chiếc kẹp giấy).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_38_c",
+          "text": "Thư rác (Spam).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_38_d",
+          "text": "Đăng xuất (Sign out).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_39",
+      "type": "single_choice",
+      "prompt": "Để tìm kiếm thông tin chính xác về “di tích Hoàng thành Thăng Long” cho bài thuyết trình Lịch sử, từ khóa nào sau đây giúp thu hẹp kết quả tìm kiếm hiệu quả nhất?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_39_a",
+          "text": "lịch sử Việt Nam",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_39_b",
+          "text": "du lịch Hà Nội",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_39_c",
+          "text": "\"Hoàng thành Thăng Long\"",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_39_d",
+          "text": "di tích cổ",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_40",
+      "type": "single_choice",
+      "prompt": "Em muốn xem lại trang web vừa truy cập ngay trước đó trên cùng một thẻ (tab) của trình duyệt. Em cần nháy chuột vào nút lệnh nào trên thanh công cụ trình duyệt?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_40_a",
+          "text": "Nút mũi tên quay lại (Back).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_40_b",
+          "text": "Nút mũi tên đi tới (Forward).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_40_c",
+          "text": "Nút tải lại trang (Reload/Refresh).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_40_d",
+          "text": "Nút dấu nhân (Close).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_41",
+      "type": "single_choice",
+      "prompt": "Cô giáo gửi email giao bài tập nhóm cho cả lớp. Em muốn trả lời lại email đó cho riêng cô giáo để nộp bài thì nên chọn chức năng nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_41_a",
+          "text": "Xóa thư (Delete).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_41_b",
+          "text": "Trả lời (Reply).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_41_c",
+          "text": "Báo cáo thư rác (Report spam).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_41_d",
+          "text": "Lưu nháp (Drafts).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_42",
+      "type": "single_choice",
+      "prompt": "Khi đăng kí tài khoản Gmail, hệ thống báo lỗi “Tên người dùng đã được sử dụng. Hãy thử tên khác”. Nguyên nhân của thông báo này là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_42_a",
+          "text": "Máy tính của em bị mất kết nối Internet.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_42_b",
+          "text": "Tên đăng nhập đó đã có người khác đăng kí trên cùng nhà cung cấp dịch vụ gmail.com vì mỗi địa chỉ email phải là duy nhất.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_42_c",
+          "text": "Mật khẩu em nhập quá dài.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_42_d",
+          "text": "Nhà cung cấp dịch vụ không cho phép học sinh lớp 6 dùng email.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_43",
+      "type": "single_choice",
+      "prompt": "Bạn Lan nhận được một email từ người lạ có tiêu đề “CHÚC MỪNG BẠN TRÚNG THƯỞNG ĐIỆN THOẠI 20 TRIỆU” kèm theo một tệp đính kèm lạ và đường link yêu cầu nhập mật khẩu email để nhận quà. Cách xử lí AN TOÀN và ĐÚNG ĐẮN nhất của Lan là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_43_a",
+          "text": "Nháy ngay vào đường link và nhập mật khẩu để kiểm tra xem có thật không.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_43_b",
+          "text": "Tải tệp đính kèm về mở ra xem rồi chuyển tiếp cho cả lớp cùng nhận thưởng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_43_c",
+          "text": "Không mở tệp đính kèm, không nháy vào liên kết lạ, đánh dấu là thư rác/lừa đảo và xóa bỏ, đồng thời báo cho người lớn biết.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_43_d",
+          "text": "Trả lời lại email để hỏi địa chỉ nhà người gửi.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_44",
+      "type": "single_choice",
+      "prompt": "Nhóm bạn An cần tìm kiếm hình ảnh và bài viết về “Khởi nghĩa Hai Bà Trưng” để làm báo tường điện tử. Nếu gõ từ khóa “Hai Bà Trưng” trên Google, kết quả xuất hiện lẫn cả tên đường, quận Hai Bà Trưng ở Hà Nội và trường học. Bạn An nên điều chỉnh cách tìm kiếm như thế nào để lọc đúng tư liệu lịch sử cần thiết?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_dc_44_a",
+          "text": "Đổi sang trình duyệt web khác và vẫn gõ từ khóa “Hai Bà Trưng”.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_44_b",
+          "text": "Cụ thể hóa từ khóa thành “khởi nghĩa Hai Bà Trưng năm 40” hoặc đặt trong dấu ngoặc kép \"khởi nghĩa Hai Bà Trưng\" kết hợp chuyển sang thẻ Hình ảnh khi cần tìm ảnh.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_dc_44_c",
+          "text": "Gõ chữ in hoa toàn bộ từ khóa “HAI BÀ TRƯNG”.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_dc_44_d",
+          "text": "Tắt máy tính khởi động lại để Google hiển thị kết quả khác.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_45",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Thông tin, dữ liệu và biểu diễn thông tin trong máy tính”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_45_a",
+          "text": "Thông tin là những gì đem lại hiểu biết cho con người, còn dữ liệu là thông tin được ghi lên vật mang tin.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_45_b",
+          "text": "Trong máy tính, 1 byte bằng 10 bit và bit là đơn vị nhỏ nhất trong lưu trữ thông tin.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_45_c",
+          "text": "Một tệp video có dung lượng 2048 MB thì có dung lượng tương đương đúng 2 GB.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_45_d",
+          "text": "Khi một bức ảnh đen trắng 4 × 4 điểm ảnh được số hóa (quy ước ô đen là 1, ô trắng là 0), toàn bộ bức ảnh đó cần 16 bit để biểu diễn.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_46",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Mạng máy tính và các thành phần mạng”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_46_a",
+          "text": "Chỉ cần hai máy tính được kết nối với nhau để truyền thông tin là đã tạo thành một mạng máy tính.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_46_b",
+          "text": "Máy tính để bàn, điện thoại thông minh và máy in kết nối vào mạng được gọi là các thiết bị kết nối.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_46_c",
+          "text": "Sóng Wi-Fi và Bluetooth thuộc loại đường truyền dữ liệu không nhìn thấy (không dây).",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_46_d",
+          "text": "Khi kết nối mạng, người sử dụng có thể chia sẻ dữ liệu và dùng chung các thiết bị như máy in.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_47",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Internet – Đặc điểm và lợi ích”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_47_a",
+          "text": "Internet thuộc quyền sở hữu và quản lí duy nhất của một tổ chức toàn cầu nên mọi thông tin trên đó đều đã được kiểm duyệt tuyệt đối.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_47_b",
+          "text": "Nhờ Internet, học sinh có thể tham gia lớp học trực tuyến, trao đổi bài tập và tra cứu từ điển mọi lúc mọi nơi.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_47_c",
+          "text": "Tính tương tác của Internet cho phép người dùng không chỉ đọc thông tin mà còn có thể bình luận, gửi câu hỏi và chia sẻ bài viết.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_47_d",
+          "text": "Máy tính không cần đăng kí dịch vụ với nhà cung cấp dịch vụ Internet (ISP) vẫn có thể tự động truy cập Internet ở bất kì đâu.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_48",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Mạng thông tin toàn cầu (World Wide Web)”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_48_a",
+          "text": "World Wide Web (WWW) là một tên gọi khác của mạng Internet.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_48_b",
+          "text": "Mỗi website đều có một địa chỉ truy cập riêng và thường mở đầu bằng trang chủ.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_48_c",
+          "text": "Trình duyệt web (như Google Chrome, Microsoft Edge, Firefox) là phần mềm giúp người dùng truy cập và xem nội dung các trang web.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_48_d",
+          "text": "Siêu liên kết trên một trang web chỉ có thể dẫn đến vị trí khác trên cùng trang web đó, không thể mở sang website khác.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_49",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Tìm kiếm thông tin trên Internet”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_49_a",
+          "text": "Google, Bing và Cốc Cốc là những ví dụ phổ biến về máy tìm kiếm.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_49_b",
+          "text": "Máy tìm kiếm luôn tìm được mọi thông tin mật trong máy tính cá nhân của người khác.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_49_c",
+          "text": "Khi kết quả tìm kiếm quá nhiều và lan man, người dùng nên thu hẹp từ khóa cho cụ thể hơn hoặc đặt cụm từ khóa chính xác trong dấu ngoặc kép.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_49_d",
+          "text": "Máy tìm kiếm chỉ hỗ trợ tìm kiếm thông tin dạng văn bản, không hỗ trợ tìm kiếm hình ảnh hay video.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_dc_tf_50",
+      "type": "true_false",
+      "prompt": "Đọc tình huống sau về “Thư điện tử (Email)”: Bạn Hùng có địa chỉ email là hung6b@gmail.com muốn gửi thư đính kèm tệp ảnh cho hai bạn là Mai (mai6b@yahoo.com) và Nam (nam6b@gmail.com) để chuẩn bị bài thuyết trình nhóm.",
+      "items": [
+        {
+          "id": "sub_t6_ck1_dc_50_a",
+          "text": "Bạn Hùng không thể gửi thư từ tài khoản @gmail.com sang tài khoản @yahoo.com của bạn Mai vì khác nhà cung cấp dịch vụ.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_dc_50_b",
+          "text": "Bạn Hùng có thể gửi cùng một bức thư điện tử đồng thời cho cả bạn Mai và bạn Nam trong một lần gửi.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_50_c",
+          "text": "Để đảm bảo an toàn tài khoản, sau khi sử dụng email trên máy tính phòng thực hành ở trường, bạn Hùng cần nhấn Đăng xuất (Sign out) trước khi rời đi.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_dc_50_d",
+          "text": "Nếu hộp thư của bạn Hùng nhận được email từ người lạ kèm tệp tin tên “QuaTang.exe”, bạn Hùng nên mở ngay để kiểm tra vì email luôn an toàn, không có virus.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_1",
+      "type": "single_choice",
+      "prompt": "Thông tin được ghi lên vật mang tin trở thành gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_1_a",
+          "text": "Dữ liệu.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_1_b",
+          "text": "Phần mềm.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_1_c",
+          "text": "Kiến thức.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_1_d",
+          "text": "Bộ xử lí.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_2",
+      "type": "single_choice",
+      "prompt": "Quá trình xử lí thông tin của con người gồm những hoạt động cơ bản nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_2_a",
+          "text": "Thu nhận, lưu trữ, xử lí và truyền thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_2_b",
+          "text": "Tìm kiếm, thu thập, sao chép và chia sẻ văn bản.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_2_c",
+          "text": "Quan sát, ghi nhớ, suy luận và so sánh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_2_d",
+          "text": "Nhập liệu, tính toán và in ấn dữ liệu.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_3",
+      "type": "single_choice",
+      "prompt": "Đơn vị nhỏ nhất dùng để lưu trữ thông tin trong máy tính là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_3_a",
+          "text": "Megabyte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_3_b",
+          "text": "Bit.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_3_c",
+          "text": "Kilobyte.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_3_d",
+          "text": "Byte.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_4",
+      "type": "single_choice",
+      "prompt": "Trong các đơn vị đo dung lượng thông tin, 1 Gigabyte (GB) bằng bao nhiêu Megabyte (MB)?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_4_a",
+          "text": "2048 MB.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_4_b",
+          "text": "512 MB.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_4_c",
+          "text": "1000 MB.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_4_d",
+          "text": "1024 MB.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_5",
+      "type": "single_choice",
+      "prompt": "Mạng máy tính được hình thành khi nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_5_a",
+          "text": "Một máy tính xách tay được cài đặt sẵn nhiều phần mềm học tập và vẽ hình.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_5_b",
+          "text": "Nhiều máy tính cá nhân được đặt gần nhau trong cùng một phòng tin học.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_5_c",
+          "text": "Một máy tính để bàn được cắm đầy đủ màn hình, bàn phím và chuột quang.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_5_d",
+          "text": "Hai hay nhiều máy tính và thiết bị được kết nối để truyền thông tin cho nhau.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_6",
+      "type": "single_choice",
+      "prompt": "Ba thành phần chính của một mạng máy tính bao gồm những gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_6_a",
+          "text": "Người sử dụng mạng, nhà cung cấp dịch vụ và bộ nhớ ngoài.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_6_b",
+          "text": "Thiết bị đầu cuối, thiết bị kết nối và phần mềm mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_6_c",
+          "text": "Màn hình, bàn phím có dây và chuột quang.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_6_d",
+          "text": "Ổ đĩa cứng gắn trong, thẻ nhớ di động và hệ điều hành.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_7",
+      "type": "single_choice",
+      "prompt": "Internet được định nghĩa đúng nhất là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_7_a",
+          "text": "Hệ thống đài phát thanh và truyền hình phủ sóng toàn quốc gia.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_7_b",
+          "text": "Phần mềm ứng dụng hỗ trợ soạn thảo văn bản và tạo bảng tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_7_c",
+          "text": "Mạng nội bộ chỉ nối các máy tính trong trường học.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_7_d",
+          "text": "Mạng liên kết các mạng máy tính trên khắp thế giới.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_8",
+      "type": "single_choice",
+      "prompt": "Để kết nối máy tính với Internet, người dùng cần đăng kí dịch vụ thông qua đơn vị nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_8_a",
+          "text": "Cửa hàng bán thiết bị máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_8_b",
+          "text": "Người quản trị một trang web.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_8_c",
+          "text": "Nhà cung cấp dịch vụ Internet.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_8_d",
+          "text": "Nhà sản xuất phần mềm diệt virus.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_9",
+      "type": "single_choice",
+      "prompt": "Cụm từ viết tắt WWW đại diện cho cụm từ tiếng Anh nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_9_a",
+          "text": "World Web Wide.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_9_b",
+          "text": "Wide World Web.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_9_c",
+          "text": "Web World Wide.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_9_d",
+          "text": "World Wide Web.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_10",
+      "type": "single_choice",
+      "prompt": "Website là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_10_a",
+          "text": "Đường dây cáp quang chuyên dụng nối trực tiếp giữa hai máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_10_b",
+          "text": "Tập hợp các trang web liên quan có chung một địa chỉ truy cập.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_10_c",
+          "text": "Thiết bị phần cứng trung gian dùng để phát sóng mạng không dây.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_10_d",
+          "text": "Phần mềm cài đặt trên máy tính dùng để soạn văn bản.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_11",
+      "type": "single_choice",
+      "prompt": "Trang web đầu tiên mở ra khi em truy cập vào một website được gọi là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_11_a",
+          "text": "Trang tìm kiếm.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_11_b",
+          "text": "Trang chủ.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_11_c",
+          "text": "Trang liên kết.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_11_d",
+          "text": "Trang tin.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_12",
+      "type": "single_choice",
+      "prompt": "Phần mềm giúp người sử dụng truy cập và xem các trang web trên Internet gọi là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_12_a",
+          "text": "Hệ điều hành.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_12_b",
+          "text": "Phần mềm nén tệp.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_12_c",
+          "text": "Trình duyệt web.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_12_d",
+          "text": "Phần mềm bảng tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_13",
+      "type": "single_choice",
+      "prompt": "Phần mềm nào sau đây là một trình duyệt web phổ biến?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_13_a",
+          "text": "Google Chrome.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_13_b",
+          "text": "Microsoft Excel.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_13_c",
+          "text": "Microsoft Word.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_13_d",
+          "text": "Unikey.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_14",
+      "type": "single_choice",
+      "prompt": "Máy tìm kiếm (Search Engine) là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_14_a",
+          "text": "Thiết bị phần cứng giúp tăng tốc độ xử lí máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_14_b",
+          "text": "Ứng dụng nhắn tin nội bộ giữa hai máy tính đặt trong cùng một phòng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_14_c",
+          "text": "Bộ định tuyến không dây phát tín hiệu Wi-Fi cho các thiết bị di động.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_14_d",
+          "text": "Website giúp tìm kiếm thông tin trên Internet nhanh theo từ khóa.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_15",
+      "type": "single_choice",
+      "prompt": "Cấu trúc chuẩn của một địa chỉ thư điện tử (Email) có dạng nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_15_a",
+          "text": "<tên đăng nhập>@<tên miền nhà cung cấp dịch vụ>",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_15_b",
+          "text": "<tên miền nhà cung cấp>@<tên đăng nhập>",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_15_c",
+          "text": "www.<tên đăng nhập>.<tên miền nhà cung cấp dịch vụ>",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_15_d",
+          "text": "<tên đăng nhập>#<tên miền nhà cung cấp dịch vụ>",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_16",
+      "type": "single_choice",
+      "prompt": "Dịch vụ nào trên Internet cho phép gửi và nhận thư kèm tệp tin gần như tức thời qua mạng máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_16_a",
+          "text": "Trình duyệt web.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_16_b",
+          "text": "Thư điện tử (Email).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_16_c",
+          "text": "Bưu điện truyền thống.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_16_d",
+          "text": "Máy tìm kiếm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_17",
+      "type": "single_choice",
+      "prompt": "Khi đọc bảng lượng mưa Hà Nội và rút ra nhận xét “Tháng 7 mưa nhiều nhất”, nhận xét đó là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_17_a",
+          "text": "Thiết bị nhớ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_17_b",
+          "text": "Thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_17_c",
+          "text": "Vật mang tin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_17_d",
+          "text": "Dữ liệu.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_18",
+      "type": "single_choice",
+      "prompt": "Vì sao văn bản, hình ảnh và âm thanh đều phải chuyển thành dãy bit khi đưa vào máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_18_a",
+          "text": "Vì con người đọc mã nhị phân nhanh hơn chữ viết.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_18_b",
+          "text": "Vì bộ nhớ ngoài như thẻ nhớ không lưu được hình ảnh hay âm thanh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_18_c",
+          "text": "Vì máy tính hiện nay chỉ làm việc với hai kí hiệu 0 và 1.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_18_d",
+          "text": "Vì quá trình này giúp giảm dung lượng mọi tệp về đúng bằng 0 byte.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_19",
+      "type": "single_choice",
+      "prompt": "Nhóm thiết bị nào sau đây đều là thiết bị kết nối (trung gian) trong mạng máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_19_a",
+          "text": "Bộ chuyển mạch, bộ định tuyến và điểm truy cập không dây.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_19_b",
+          "text": "Máy in dùng chung, máy quét tài liệu và máy ảnh kĩ thuật số.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_19_c",
+          "text": "Máy tính để bàn, máy tính xách tay và điện thoại thông minh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_19_d",
+          "text": "Trình duyệt web, ứng dụng nhắn tin và hệ điều hành.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_20",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào sau đây KHÔNG phải là đặc điểm của Internet?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_20_a",
+          "text": "Có tính tương tác, cho phép người dùng trao đổi thông tin hai chiều.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_20_b",
+          "text": "Có tính không chủ sở hữu, không thuộc riêng cá nhân nào.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_20_c",
+          "text": "Có tính toàn cầu, kết nối người dùng ở khắp mọi nơi trên thế giới.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_20_d",
+          "text": "Mọi thông tin đăng tải trên Internet đều chính xác tuyệt đối.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_21",
+      "type": "single_choice",
+      "prompt": "Vì sao kết nối mạng không dây (Wi-Fi) thường tiện dụng hơn mạng có dây cho điện thoại?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_21_a",
+          "text": "Mạng không dây giúp điện thoại không bị tiêu hao dung lượng pin.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_21_b",
+          "text": "Thiết bị có thể di chuyển linh hoạt mà vẫn duy trì được kết nối.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_21_c",
+          "text": "Mạng không dây luôn có tốc độ truyền nhanh hơn mạng cáp quang.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_21_d",
+          "text": "Mạng không dây không cần thiết bị phát sóng trung gian.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_22",
+      "type": "single_choice",
+      "prompt": "Siêu văn bản (Hypertext) khác với văn bản thông thường ở điểm nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_22_a",
+          "text": "Chỉ mở được bằng phần mềm bảng tính mà không mở trên trình duyệt.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_22_b",
+          "text": "Tích hợp nhiều dạng dữ liệu và chứa các siêu liên kết.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_22_c",
+          "text": "Chỉ chứa các chữ số 0 và 1, không hiện chữ cái.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_22_d",
+          "text": "Chỉ đọc được nội dung sau khi in trực tiếp ra giấy trắng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_23",
+      "type": "single_choice",
+      "prompt": "Khi di chuyển con trỏ chuột vào một siêu liên kết trên trang web, con trỏ thường đổi thành hình gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_23_a",
+          "text": "Hình dấu nhân màu đỏ để đóng cửa sổ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_23_b",
+          "text": "Hình chiếc đồng hồ cát xoay tròn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_23_c",
+          "text": "Hình bàn tay có ngón trỏ chỉ vào.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_23_d",
+          "text": "Hình mũi tên hai chiều để kéo giãn.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_24",
+      "type": "single_choice",
+      "prompt": "Kết quả mà máy tìm kiếm trả về sau khi gõ từ khóa và nhấn Enter là gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_24_a",
+          "text": "Một hộp thư điện tử mới chứa thư của những người trùng từ khóa.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_24_b",
+          "text": "Bảng thống kê dung lượng trống của ổ đĩa cứng trên máy tính em.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_24_c",
+          "text": "Danh sách liên kết trỏ tới trang web chứa từ khóa liên quan.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_24_d",
+          "text": "Một tệp văn bản hoàn chỉnh đã được máy tính soạn sẵn.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_25",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào phân biệt ĐÚNG giữa trình duyệt web và máy tìm kiếm?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_25_a",
+          "text": "Trình duyệt web và máy tìm kiếm là hai tên gọi khác nhau của một phần mềm.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_25_b",
+          "text": "Máy tìm kiếm phải cài vào ổ cứng, còn trình duyệt chỉ mở qua link.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_25_c",
+          "text": "Mỗi trình duyệt web chỉ truy cập được một máy tìm kiếm cố định.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_25_d",
+          "text": "Trình duyệt là phần mềm xem web, còn máy tìm kiếm là website tìm tin.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_26",
+      "type": "single_choice",
+      "prompt": "Trong địa chỉ email “hoangnam2014@gmail.com”, phần “gmail.com” cho biết điều gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_26_a",
+          "text": "Tên đăng nhập riêng của người sở hữu hộp thư.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_26_b",
+          "text": "Địa chỉ nhà riêng và số điện thoại của người dùng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_26_c",
+          "text": "Mật khẩu bảo vệ tài khoản email trên máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_26_d",
+          "text": "Tên miền của nhà cung cấp dịch vụ thư điện tử.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_27",
+      "type": "single_choice",
+      "prompt": "Trong cửa sổ soạn thư điện tử, biểu tượng chiếc kẹp giấy có công dụng gì?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_27_a",
+          "text": "Đính kèm tệp gửi đi cùng bức thư.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_27_b",
+          "text": "Thay đổi mật khẩu đăng nhập của tài khoản.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_27_c",
+          "text": "Đăng xuất khỏi hộp thư đang mở hiện tại.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_27_d",
+          "text": "Chuyển bức thư vào mục thư rác.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_28",
+      "type": "single_choice",
+      "prompt": "Khi mở nhiều trang web cùng lúc trên một cửa sổ trình duyệt, thành phần nào giúp chuyển qua lại giữa các trang đó?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_28_a",
+          "text": "Các thẻ (Tab) trên thanh trên cùng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_28_b",
+          "text": "Nút tắt nguồn trong bảng chọn Start.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_28_c",
+          "text": "Cổng cắm dây cáp mạng phía sau thân máy.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_28_d",
+          "text": "Thư mục thư rác trong hộp thư điện tử.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_29",
+      "type": "single_choice",
+      "prompt": "Một bức ảnh chụp có dung lượng 4 MB. Chiếc USB còn trống đúng 2 GB lưu được tối đa bao nhiêu bức ảnh như vậy? (1 GB = 1024 MB)",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_29_a",
+          "text": "256 bức ảnh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_29_b",
+          "text": "1024 bức ảnh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_29_c",
+          "text": "512 bức ảnh.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_29_d",
+          "text": "500 bức ảnh.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_30",
+      "type": "single_choice",
+      "prompt": "Thư viện trường có 5 máy tính nối mạng dùng chung 1 chiếc máy in. Việc này thể hiện lợi ích nào của mạng máy tính?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_30_a",
+          "text": "Giúp máy tính hoạt động khi mất điện.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_30_b",
+          "text": "Tự động sao lưu tệp lên đám mây quốc tế.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_30_c",
+          "text": "Dùng chung các thiết bị trên mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_30_d",
+          "text": "Tăng tốc độ xử lí của CPU.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_31",
+      "type": "single_choice",
+      "prompt": "Để tìm kiếm chính xác tài liệu về cụm từ “Hoàng thành Thăng Long” trên Google, cách nhập từ khóa nào hiệu quả nhất?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_31_a",
+          "text": "\"Hoàng thành Thăng Long\"",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_31_b",
+          "text": "lịch sử Việt Nam",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_31_c",
+          "text": "di tích lịch sử cổ tại Hà Nội",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_31_d",
+          "text": "địa điểm du lịch nổi tiếng miền Bắc",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_32",
+      "type": "single_choice",
+      "prompt": "Để xem lại trang web vừa rời khỏi ngay trước đó trên cùng một thẻ trình duyệt, em nháy chuột vào nút lệnh nào?",
+      "options": [
+        {
+          "id": "opt_t6_ck1_kt_32_a",
+          "text": "Nút tải lại trang (Reload).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_32_b",
+          "text": "Nút đi tới (Forward).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t6_ck1_kt_32_c",
+          "text": "Nút quay lại (Back).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t6_ck1_kt_32_d",
+          "text": "Nút đóng thẻ (Close).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_tf_1",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Mạng máy tính và Internet”:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_kt_1_a",
+          "text": "Sóng Wi-Fi và Bluetooth thuộc loại đường truyền dữ liệu không nhìn thấy (không dây).",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_kt_1_b",
+          "text": "Máy tính để bàn, điện thoại thông minh và máy in nối mạng đều được gọi là thiết bị kết nối.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_kt_1_c",
+          "text": "Internet không thuộc quyền sở hữu của riêng cá nhân hay tổ chức nào nên mọi thông tin trên đó không phải lúc nào cũng đã được kiểm chứng.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_kt_1_d",
+          "text": "Máy tính không cần đăng kí dịch vụ với nhà cung cấp dịch vụ Internet (ISP) vẫn tự động kết nối được vào Internet ở bất kì đâu.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "dung_sai_chum",
+        "cd2_mang_may_tinh_va_internet"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin6_ck1_kt_tf_2",
+      "type": "true_false",
+      "prompt": "Tình huống: Bạn Hùng (hung6b@gmail.com) đang dùng máy tính tại phòng thực hành Tin học để gửi email đính kèm bài thuyết trình cho hai bạn là Mai (mai6b@yahoo.com) và Nam (nam6b@gmail.com). Trong hộp thư đến của Hùng bất ngờ có thư từ người lạ báo “Trúng thưởng 20 triệu” kèm tệp “QuaTang.exe” và đường link yêu cầu nhập mật khẩu email. Đánh giá các nhận định sau:",
+      "items": [
+        {
+          "id": "sub_t6_ck1_kt_2_a",
+          "text": "Hùng không thể gửi thư cho Mai vì địa chỉ email của Mai dùng nhà cung cấp dịch vụ @yahoo.com khác với @gmail.com.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t6_ck1_kt_2_b",
+          "text": "Hùng có thể gửi cùng một bức thư kèm tệp bài thuyết trình đồng thời cho cả Mai và Nam trong một lần gửi.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_kt_2_c",
+          "text": "Hùng không nên mở tệp “QuaTang.exe” và không nhập mật khẩu vào đường link lạ vì đó có dấu hiệu thư lừa đảo, chứa mã độc.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t6_ck1_kt_2_d",
+          "text": "Sau khi gửi bài xong trên máy tính dùng chung ở trường, Hùng chỉ cần đóng cửa sổ trình duyệt mà không cần nhấn Đăng xuất (Sign out).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_6",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_101",
+        "dung_sai_chum",
+        "cd3_luu_tru_tim_kiem_trao_doi"
+      ],
+      "grade": "Lớp 6",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_1",
+      "type": "single_choice",
+      "prompt": "Thiết bị nào sau đây vừa là thiết bị vào vừa là thiết bị ra?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_1_a",
+          "text": "Bàn phím máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_1_b",
+          "text": "Màn hình cảm ứng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_1_c",
+          "text": "Máy chiếu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_1_d",
+          "text": "Loa máy tính thông thường.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_2",
+      "type": "single_choice",
+      "prompt": "Phần mềm nào sau đây là hệ điều hành?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_2_a",
+          "text": "Microsoft Excel.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_2_b",
+          "text": "Google Chrome.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_2_c",
+          "text": "Windows 10.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_2_d",
+          "text": "Microsoft PowerPoint.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_3",
+      "type": "single_choice",
+      "prompt": "Trong hệ điều hành Windows, tệp chương trình máy tính thường có phần mở rộng nào sau đây?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_3_a",
+          "text": ".docx, .txt",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_3_b",
+          "text": ".jpg, .png",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_3_c",
+          "text": ".exe, .com, .bat, .msi",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_3_d",
+          "text": ".mp3, .mp4",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_4",
+      "type": "single_choice",
+      "prompt": "Chức năng nào sau đây KHÔNG phải là chức năng của hệ điều hành?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_4_a",
+          "text": "Quản lí các thiết bị và dữ liệu của máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_4_b",
+          "text": "Cung cấp giao diện trao đổi thông tin giữa người dùng và máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_4_c",
+          "text": "Tạo và chỉnh sửa hiệu ứng cho một bức ảnh nghệ thuật.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_4_d",
+          "text": "Cung cấp môi trường để chạy các phần mềm ứng dụng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_5",
+      "type": "single_choice",
+      "prompt": "So với sao lưu cục bộ (lưu vào USB để cùng máy tính), ưu điểm nổi bật của sao lưu từ xa bằng công nghệ đám mây là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_5_a",
+          "text": "Không cần kết nối Internet vẫn có thể truy cập được mọi lúc.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_5_b",
+          "text": "Dữ liệu vẫn an toàn khi máy tính gốc bị hỏng hoặc thất lạc và có thể truy cập từ bất kì máy tính nào có Internet.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_5_c",
+          "text": "Tuyệt đối không bao giờ cần dùng mật khẩu bảo vệ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_5_d",
+          "text": "Luôn có tốc độ sao chép nhanh hơn ổ cứng gắn trong.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_6",
+      "type": "single_choice",
+      "prompt": "Trong File Explorer, khi thực hiện cặp lệnh Cut và Paste đối với một thư mục, kết quả nào sẽ xảy ra?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_6_a",
+          "text": "Thư mục bị xóa vĩnh viễn khỏi máy tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_6_b",
+          "text": "Tạo ra một bản sao mới và vẫn giữ nguyên thư mục ở vị trí cũ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_6_c",
+          "text": "Thư mục được di chuyển từ vị trí cũ sang vị trí mới.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_6_d",
+          "text": "Thư mục được đổi sang tên mới tại chỗ cũ.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_7",
+      "type": "single_choice",
+      "prompt": "Mật khẩu nào sau đây là mật khẩu MẠNH nhất để bảo vệ tài khoản trên máy tính?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_7_a",
+          "text": "12345678",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_7_b",
+          "text": "nguyenvanan",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_7_c",
+          "text": "HaNoi2026",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_7_d",
+          "text": "T!nH0c#7A26",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_8",
+      "type": "single_choice",
+      "prompt": "Máy tính của em đang mở và chỉnh sửa một tệp văn bản lưu trực tiếp trên thẻ nhớ USB. Thứ tự các thao tác ĐÚNG nhất để tắt máy tính an toàn mà không làm mất hay hỏng dữ liệu trên thẻ nhớ là:",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_8_a",
+          "text": "Rút thẻ nhớ ra trước → Đóng tệp → Chọn Shut down.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_8_b",
+          "text": "Lưu nội dung tệp → Đóng tệp đang mở → Chọn ngắt kết nối an toàn (Safe To Remove Hardware / Eject) rồi rút thẻ nhớ → Chọn Shut down.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_8_c",
+          "text": "Chọn Shut down ngay lập tức → Rút thẻ nhớ khi máy đang tắt.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_8_d",
+          "text": "Nhấn giữ nút nguồn 5 giây → Rút thẻ nhớ ra.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_9",
+      "type": "single_choice",
+      "prompt": "Mạng xã hội là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_9_a",
+          "text": "Phần mềm dùng để quản lí tệp và thư mục trên ổ đĩa cứng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_9_b",
+          "text": "Cộng đồng trực tuyến để mọi người có thể tương tác, giao lưu và chia sẻ thông tin với nhau.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_9_c",
+          "text": "Một thiết bị phần cứng giúp kết nối máy tính với máy in.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_9_d",
+          "text": "Hệ thống dây cáp mạng nối các phòng học trong trường.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_10",
+      "type": "single_choice",
+      "prompt": "Website mạng xã hội nào sau đây có mục đích chính là chia sẻ và xem video?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_10_a",
+          "text": "YouTube.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_10_b",
+          "text": "File Explorer.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_10_c",
+          "text": "Unikey.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_10_d",
+          "text": "Windows Defender.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_11",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào sau đây ĐÚNG về việc tham gia mạng xã hội?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_11_a",
+          "text": "Tất cả mọi website trên Internet đều là mạng xã hội.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_11_b",
+          "text": "Mạng xã hội chỉ có mặt tốt, không tồn tại rủi ro hay thông tin sai lệch.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_11_c",
+          "text": "Nhiều mạng xã hội phổ biến (như Facebook) quy định độ tuổi tối thiểu để tạo tài khoản là từ 13 tuổi trở lên.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_11_d",
+          "text": "Tham gia mạng xã hội bắt buộc phải công khai mật khẩu cho bạn bè biết.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_12",
+      "type": "single_choice",
+      "prompt": "Khi thấy một bài đăng trên mạng xã hội có nội dung giật gân nhưng chưa rõ nguồn gốc, hành động nào sau đây thể hiện cách sử dụng mạng xã hội có trách nhiệm?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_12_a",
+          "text": "Chia sẻ ngay lên trang cá nhân để nhiều người biết.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_12_b",
+          "text": "Bình luận kích động và gắn thẻ thêm nhiều bạn bè.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_12_c",
+          "text": "Không chia sẻ vội, kiểm chứng thông tin từ các nguồn chính thống đáng tin cậy.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_12_d",
+          "text": "Chụp màn hình gửi vào tất cả các nhóm lớp.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_13",
+      "type": "single_choice",
+      "prompt": "Việc làm nào sau đây thể hiện ứng xử CÓ VĂN HÓA khi giao tiếp qua mạng?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_13_a",
+          "text": "Sử dụng ngôn ngữ, hình ảnh và biểu tượng lịch sự, tôn trọng người khác.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_13_b",
+          "text": "Dùng tiếng lóng, lời lẽ thô tục để tranh luận cho thắng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_13_c",
+          "text": "Bình luận chê bai ngoại hình của bạn cùng lớp dưới ảnh bạn đăng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_13_d",
+          "text": "Tự ý đăng ảnh riêng tư của bạn lên mạng để trêu đùa.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_14",
+      "type": "single_choice",
+      "prompt": "Hành vi nào sau đây là hành vi truy cập KHÔNG hợp lệ vào nguồn thông tin?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_14_a",
+          "text": "Truy cập trang web học tập trực tuyến bằng tài khoản của chính mình.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_14_b",
+          "text": "Tìm hiểu mật khẩu và tự ý đăng nhập vào hộp thư điện tử của bạn cùng lớp.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_14_c",
+          "text": "Tìm kiếm tài liệu lịch sử trên thư viện điện tử công cộng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_14_d",
+          "text": "Đọc báo thiếu niên trên trang web chính thống.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_15",
+      "type": "single_choice",
+      "prompt": "Biểu hiện nào sau đây là dấu hiệu cảnh báo của bệnh nghiện Internet?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_15_a",
+          "text": "Sử dụng Internet 1 giờ mỗi ngày để tra cứu bài tập và đọc tin tức.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_15_b",
+          "text": "Thường xuyên dành quá nhiều thời gian lên mạng, bỏ bê học tập, ăn ngủ thất thường và cáu gắt khi không được dùng mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_15_c",
+          "text": "Tham gia lớp học trực tuyến đúng giờ theo lịch của nhà trường.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_15_d",
+          "text": "Chủ động tắt máy tính để ra sân chơi thể thao cùng bạn bè.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_16",
+      "type": "single_choice",
+      "prompt": "Khi bị kẻ xấu nhắn tin đe dọa hoặc bắt nạt trên mạng, em nên làm gì đầu tiên?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_16_a",
+          "text": "Giấu kín vì sợ bố mẹ và thầy cô trách mắng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_16_b",
+          "text": "Nhắn tin chửi bới, đe dọa lại người đó.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_16_c",
+          "text": "Lưu lại bằng chứng, chặn tài khoản đó và báo ngay cho bố mẹ, thầy cô hoặc người lớn đáng tin cậy.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_16_d",
+          "text": "Làm theo mọi yêu cầu của kẻ xấu để được yên thân.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_17",
+      "type": "single_choice",
+      "prompt": "Vì sao khi giao tiếp qua mạng, một số người lại dễ có lời lẽ thiếu văn minh hơn so với khi gặp mặt trực tiếp?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_17_a",
+          "text": "Vì khi giao tiếp qua mạng không nhìn thấy trực tiếp biểu cảm của nhau và nhiều người nghĩ mình có thể ẩn danh sau màn hình.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_17_b",
+          "text": "Vì mạng Internet bắt buộc người dùng phải viết lời lẽ gay gắt.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_17_c",
+          "text": "Vì bàn phím máy tính không gõ được các từ lịch sự.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_17_d",
+          "text": "Vì giao tiếp qua mạng luôn hoàn toàn không bị pháp luật quản lí.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_18",
+      "type": "single_choice",
+      "prompt": "Tác hại nghiêm trọng của việc lạm dụng Internet (nghiện Internet) đối với học sinh là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_18_a",
+          "text": "Giúp cải thiện thị lực và tăng chiều cao nhanh hơn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_18_b",
+          "text": "Suy giảm sức khỏe thể chất và tinh thần, giảm sút kết quả học tập, ngại giao tiếp với thế giới thực.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_18_c",
+          "text": "Giúp hoàn thành mọi bài tập về nhà mà không cần suy nghĩ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_18_d",
+          "text": "Không gây ảnh hưởng gì nếu chỉ sử dụng vào ban đêm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_19",
+      "type": "single_choice",
+      "prompt": "Khi vô tình bấm vào một đường liên kết dẫn tới trang web chứa hình ảnh bạo lực hoặc nội dung không phù hợp lứa tuổi, cách xử lí ĐÚNG là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_19_a",
+          "text": "Chia sẻ đường link đó cho bạn bè xem thử.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_19_b",
+          "text": "Đóng ngay trang web đó lại, không tải tệp hay làm theo hướng dẫn trên trang và báo cho người lớn biết.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_19_c",
+          "text": "Lưu đường link vào mục yêu thích để hôm sau xem lại.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_19_d",
+          "text": "Bình luận tranh cãi ngay dưới bài viết trên trang đó.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_20",
+      "type": "single_choice",
+      "prompt": "Bạn Nam muốn hạn chế thời gian sử dụng điện thoại, mạng xã hội để phòng tránh bệnh nghiện Internet. Giải pháp nào sau đây là THIẾT THỰC và HIỆU QUẢ nhất?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_20_a",
+          "text": "Tuyệt đối không bao giờ đụng vào máy tính kể cả giờ học Tin học.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_20_b",
+          "text": "Lập thời gian biểu học tập – sử dụng Internet hợp lí, tắt thông báo ứng dụng không cần thiết và tích cực tham gia thể thao, hoạt động cùng gia đình.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_20_c",
+          "text": "Chỉ dùng mạng xã hội vào ban đêm sau 12 giờ.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_20_d",
+          "text": "Lập thêm nhiều tài khoản mạng xã hội mới để chia nhỏ thời gian dùng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_21",
+      "type": "single_choice",
+      "prompt": "Trong nhóm chat của lớp, hai bạn xảy ra hiểu lầm và bắt đầu dùng lời lẽ xúc phạm nhau. Là thành viên trong nhóm, em nên ứng xử như thế nào cho phù hợp văn hóa mạng?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_21_a",
+          "text": "Cổ vũ hai bạn tranh cãi tiếp cho vui và chụp ảnh màn hình đăng công khai lên Facebook.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_21_b",
+          "text": "Bình tĩnh khuyên giải hai bạn dừng tranh cãi công khai, trao đổi lịch sự để giải quyết hiểu lầm hoặc nhờ thầy cô chủ nhiệm hỗ trợ nếu cần.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_21_c",
+          "text": "Vào hùa nói xấu một trong hai bạn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_21_d",
+          "text": "Rời khỏi nhóm ngay mà không thông báo với ai về các bài học chung.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_22",
+      "type": "single_choice",
+      "prompt": "Chức năng chính của phần mềm bảng tính (như Microsoft Excel) là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_22_a",
+          "text": "Chỉ dùng để vẽ tranh kĩ thuật số.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_22_b",
+          "text": "Nhập, lưu trữ, trình bày dữ liệu dưới dạng bảng, tính toán tự động và tạo biểu đồ.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_22_c",
+          "text": "Chỉ dùng để gửi và nhận thư điện tử.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_22_d",
+          "text": "Quản lí và điều khiển trực tiếp phần cứng máy tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_23",
+      "type": "single_choice",
+      "prompt": "Trên trang tính, ô tính (Cell) được tạo thành từ đâu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_23_a",
+          "text": "Giao của hai cột liền kề nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_23_b",
+          "text": "Giao của hai hàng liền kề nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_23_c",
+          "text": "Giao của một cột và một hàng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_23_d",
+          "text": "Giao của hai trang tính khác nhau.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_24",
+      "type": "single_choice",
+      "prompt": "Địa chỉ của ô nằm ở cột D và hàng 7 trên trang tính được viết như thế nào?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_24_a",
+          "text": "7D",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_24_b",
+          "text": "D7",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_24_c",
+          "text": "D:7",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_24_d",
+          "text": "7:D",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_25",
+      "type": "single_choice",
+      "prompt": "Cách viết địa chỉ một vùng dữ liệu (khối ô) từ ô B2 đến ô E6 trên trang tính là:",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_25_a",
+          "text": "B2-E6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_25_b",
+          "text": "B2;E6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_25_c",
+          "text": "B2:E6",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_25_d",
+          "text": "B2.E6",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_26",
+      "type": "single_choice",
+      "prompt": "Khi nhập dữ liệu kiểu SỐ vào một ô tính (chưa định dạng căn lề), phần mềm bảng tính tự động căn lề dữ liệu đó sang phía nào?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_26_a",
+          "text": "Căn lề trái.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_26_b",
+          "text": "Căn lề phải.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_26_c",
+          "text": "Căn giữa.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_26_d",
+          "text": "Căn đều hai bên.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_27",
+      "type": "single_choice",
+      "prompt": "Khi nhập một công thức vào ô tính, kí tự ĐẦU TIÊN bắt buộc phải gõ là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_27_a",
+          "text": "Dấu cộng (+).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_27_b",
+          "text": "Dấu hai chấm (:).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_27_c",
+          "text": "Dấu bằng (=).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_27_d",
+          "text": "Dấu ngoặc đơn \"(\".",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_28",
+      "type": "single_choice",
+      "prompt": "Trong phần mềm bảng tính Excel, các kí hiệu dùng cho phép nhân, phép chia và phép lũy thừa lần lượt là:",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_28_a",
+          "text": "x, :, ^",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_28_b",
+          "text": "*, /, ^",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_28_c",
+          "text": "*, :, **",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_28_d",
+          "text": "x, /, ^",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_29",
+      "type": "single_choice",
+      "prompt": "Hàm nào trong phần mềm bảng tính dùng để tính TỔNG các giá trị số?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_29_a",
+          "text": "AVERAGE",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_29_b",
+          "text": "COUNT",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_29_c",
+          "text": "SUM",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_29_d",
+          "text": "MAX",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_30",
+      "type": "single_choice",
+      "prompt": "Hàm AVERAGE trong phần mềm bảng tính có công dụng gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_30_a",
+          "text": "Tìm giá trị lớn nhất.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_30_b",
+          "text": "Tính trung bình cộng các giá trị số.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_30_c",
+          "text": "Tìm giá trị nhỏ nhất.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_30_d",
+          "text": "Đếm số lượng ô chứa dữ liệu số.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_31",
+      "type": "single_choice",
+      "prompt": "Hàm nào dùng để tìm giá trị NHỎ NHẤT trong một vùng dữ liệu số?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_31_a",
+          "text": "MAX",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_31_b",
+          "text": "MIN",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_31_c",
+          "text": "COUNT",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_31_d",
+          "text": "SUM",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_32",
+      "type": "single_choice",
+      "prompt": "Trên cửa sổ bảng tính, Hộp tên (Name Box) và Thanh công thức (Formula Bar) lần lượt hiển thị thông tin gì của ô đang chọn?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_32_a",
+          "text": "Hộp tên hiển thị công thức; thanh công thức hiển thị địa chỉ ô.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_32_b",
+          "text": "Hộp tên hiển thị địa chỉ của ô hiện thời; thanh công thức hiển thị dữ liệu hoặc công thức chứa trong ô hiện thời.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_32_c",
+          "text": "Cả hai đều chỉ hiển thị tên tệp bảng tính.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_32_d",
+          "text": "Hộp tên hiển thị tổng số hàng; thanh công thức hiển thị tổng số cột.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_33",
+      "type": "single_choice",
+      "prompt": "Lợi ích quan trọng nhất của việc sử dụng ĐỊA CHỈ Ô trong công thức thay cho nhập trực tiếp giá trị số cụ thể là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_33_a",
+          "text": "Giúp ô tính hiển thị chữ to và đẹp hơn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_33_b",
+          "text": "Khi dữ liệu trong các ô tham chiếu thay đổi, kết quả của công thức sẽ tự động được tính toán và cập nhật lại.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_33_c",
+          "text": "Giúp tệp bảng tính không bao giờ bị mất khi cúp điện.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_33_d",
+          "text": "Không cần phải gõ dấu bằng (=) ở đầu công thức.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_34",
+      "type": "single_choice",
+      "prompt": "Công thức nào sau đây viết ĐÚNG cú pháp để chuyển đổi biểu thức toán học (15 + 5) × 4² : 2 vào bảng tính?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_34_a",
+          "text": "(15+5)*4^2/2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_34_b",
+          "text": "=(15+5)x4^2:2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_34_c",
+          "text": "=(15+5)*4^2/2",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_34_d",
+          "text": "=15+5*4^2/2",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_35",
+      "type": "single_choice",
+      "prompt": "Khi một ô tính hiển thị dãy kí hiệu “#####” sau khi nhập số hoặc tính công thức, nguyên nhân phổ biến nhất là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_35_a",
+          "text": "Công thức bị sai tên hàm.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_35_b",
+          "text": "Độ rộng của cột quá hẹp không đủ chỗ để hiển thị hết dữ liệu số.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_35_c",
+          "text": "Máy tính bị nhiễm virus.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_35_d",
+          "text": "Dữ liệu nhập vào là kiểu văn bản.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_36",
+      "type": "single_choice",
+      "prompt": "Cách viết hàm nào sau đây ĐÚNG cú pháp trong Microsoft Excel?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_36_a",
+          "text": "=SUM(A1:A5)",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_36_b",
+          "text": "SUM=(A1:A5)",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_36_c",
+          "text": "=SUM[A1:A5]",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_36_d",
+          "text": "=SUM(A1-A5)",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_37",
+      "type": "single_choice",
+      "prompt": "Chức năng của hàm COUNT(A1:A10) là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_37_a",
+          "text": "Tính tổng tất cả các số từ ô A1 đến A10.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_37_b",
+          "text": "Đếm tất cả các ô có dữ liệu (cả chữ và số) trong vùng A1:A10.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_37_c",
+          "text": "Đếm số lượng các ô chứa dữ liệu SỐ trong vùng A1:A10.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_37_d",
+          "text": "Đếm số ô trống trong vùng A1:A10.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_38",
+      "type": "single_choice",
+      "prompt": "Vùng dữ liệu B2:D5 trên trang tính bao gồm tất cả bao nhiêu ô tính?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_38_a",
+          "text": "7 ô.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_38_b",
+          "text": "9 ô.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_38_c",
+          "text": "12 ô.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_38_d",
+          "text": "15 ô.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_39",
+      "type": "single_choice",
+      "prompt": "Tại ô D2 có công thức =B2*C2. Nếu sao chép công thức từ ô D2 xuống ô D5 (hoặc kéo thả nút điền tự động), công thức tại ô D5 sẽ tự động thay đổi thành gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_39_a",
+          "text": "=B2*C2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_39_b",
+          "text": "=B5*C5",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_39_c",
+          "text": "=B3*C3",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_39_d",
+          "text": "=D2*D5",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_40",
+      "type": "single_choice",
+      "prompt": "Giả sử các ô A1 = 6, A2 = 8, A3 = 10, A4 = 4. Kết quả của công thức =MAX(A1:A4) + MIN(A1:A4) là bao nhiêu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_40_a",
+          "text": "10",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_40_b",
+          "text": "14",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_40_c",
+          "text": "16",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_40_d",
+          "text": "28",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_41",
+      "type": "single_choice",
+      "prompt": "Giả sử các ô B1 = 7, B2 = 9, B3 = \"Vắng\", B4 = 8. Kết quả của công thức =COUNT(B1:B4) là bao nhiêu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_41_a",
+          "text": "1",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_41_b",
+          "text": "3",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_41_c",
+          "text": "4",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_41_d",
+          "text": "Báo lỗi #VALUE!",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_42",
+      "type": "single_choice",
+      "prompt": "Với dữ liệu ở Câu 41 (B1 = 7, B2 = 9, B3 = \"Vắng\", B4 = 8), kết quả của công thức =AVERAGE(B1:B4) là bao nhiêu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_42_a",
+          "text": "6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_42_b",
+          "text": "8",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_42_c",
+          "text": "24",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_42_d",
+          "text": "Báo lỗi #NAME?",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_43",
+      "type": "single_choice",
+      "prompt": "Trên trang tính, ô A1 chứa số 4, ô B1 chứa số 8, ô C1 chứa công thức =A1+B1 và ô D1 chứa công thức =AVERAGE(A1:C1). Nếu em sửa giá trị ở ô A1 từ 4 thành 10, thì giá trị hiển thị ở ô D1 sau khi cập nhật là bao nhiêu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_43_a",
+          "text": "8",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_43_b",
+          "text": "10",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_43_c",
+          "text": "12",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_43_d",
+          "text": "18",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_44",
+      "type": "single_choice",
+      "prompt": "Trong bảng tổng kết quyên góp sách của lớp 7A: cột C (từ C3 đến C12) lưu số quyển sách của 10 tổ/nhóm (riêng ô C7 để trống do nhóm chưa nộp). Để tính trung bình số sách quyên góp trên TẤT CẢ 10 nhóm (tính cả nhóm chưa nộp là 0 quyển), công thức nào sau đây cho kết quả CHÍNH XÁC nhất?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_dc_44_a",
+          "text": "=AVERAGE(C3:C12)",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_44_b",
+          "text": "=SUM(C3:C12)/10",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_dc_44_c",
+          "text": "=SUM(C3:C12)/COUNT(C3:C12)",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_dc_44_d",
+          "text": "=COUNT(C3:C12)/10",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_45",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Thiết bị vào – ra, phần mềm và quản lí dữ liệu”:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_45_a",
+          "text": "Tấm cảm ứng (touchpad) trên máy tính xách tay có chức năng tương tự như chuột máy tính thông thường.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_45_b",
+          "text": "Máy tính chỉ cần cài đặt phần mềm ứng dụng (như Word, Excel) là đã có thể hoạt động mà không cần hệ điều hành.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_45_c",
+          "text": "Để bảo vệ dữ liệu tránh nhiễm virus, cần cài đặt phần mềm diệt virus, thường xuyên cập nhật và không mở tệp không rõ nguồn gốc.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_45_d",
+          "text": "Khi máy tính bị treo hoặc sau khi dùng xong, cách tắt máy an toàn nhất là rút ngay dây nguồn ra khỏi ổ cắm điện.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_46",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Mạng xã hội và các kênh trao đổi thông tin trên Internet”:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_46_a",
+          "text": "Thư điện tử, diễn đàn (Forum) và mạng xã hội đều là các kênh trao đổi thông tin phổ biến trên Internet.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_46_b",
+          "text": "Mạng xã hội cho phép người dùng tương tác, chia sẻ bài viết, hình ảnh, video với bạn bè mà không cần gặp mặt trực tiếp.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_46_c",
+          "text": "Vì mạng xã hội là không gian ảo nên người dùng chia sẻ thông tin sai sự thật sẽ không bị xử lí theo quy định pháp luật.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_46_d",
+          "text": "Học sinh chụp ảnh đề thi gửi lên mạng xã hội nhờ người khác giải hộ trong giờ thi là hành vi vi phạm nghiêm trọng quy chế thi.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_47",
+      "type": "true_false",
+      "prompt": "Đọc tình huống sau về “Ứng xử trên mạng”: Bạn Hà tham gia một nhóm học tập trên mạng xã hội. Gần đây, có một tài khoản lạ liên tục nhắn tin chế giễu ngoại hình của Hà và dọa sẽ ghép ảnh xấu đăng lên mạng nếu Hà không chuyển tiền. Đánh giá các cách ứng xử sau:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_47_a",
+          "text": "Bạn Hà nên giữ bí mật tuyệt đối, không kể cho bố mẹ hay thầy cô biết để tránh bị mắng.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_47_b",
+          "text": "Bạn Hà nên chụp lại màn hình tin nhắn làm bằng chứng, chặn tài khoản lạ đó và báo ngay cho bố mẹ hoặc thầy cô để được hỗ trợ.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_47_c",
+          "text": "Bạn Hà nên lập một tài khoản ẩn danh khác để nhắn tin đe dọa và chửi bới lại tài khoản lạ kia.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_47_d",
+          "text": "Để phòng tránh các rủi ro tương tự, học sinh nên hạn chế công khai thông tin và hình ảnh cá nhân cho người lạ trên mạng xã hội.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_48",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Làm quen với phần mềm bảng tính”:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_48_a",
+          "text": "Trên trang tính, các cột được đặt tên bằng chữ cái in hoa (A, B, C,...) còn các hàng được đánh số thứ tự (1, 2, 3,...).",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_48_b",
+          "text": "Địa chỉ của một ô tính được viết theo thứ tự tên hàng trước, tên cột sau (ví dụ: 5C).",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_48_c",
+          "text": "Mặc định khi nhập vào trang tính, dữ liệu văn bản được căn lề trái còn dữ liệu số được căn lề phải.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_48_d",
+          "text": "Để sửa dữ liệu đã nhập trong một ô, ta có thể nháy đúp chuột vào ô đó hoặc chọn ô rồi sửa trên thanh công thức.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_49",
+      "type": "true_false",
+      "prompt": "Đọc các phát biểu sau về “Tính toán tự động trên bảng tính”:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_49_a",
+          "text": "Nếu nhập biểu thức 10+20 vào một ô tính mà không có dấu bằng (=) ở đầu, Excel sẽ hiểu đó là dữ liệu văn bản chứ không thực hiện phép cộng.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_49_b",
+          "text": "Thứ tự ưu tiên thực hiện các phép toán trong công thức bảng tính hoàn toàn khác với thứ tự thực hiện trong toán học.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_49_c",
+          "text": "Khi sao chép công thức =A1+B1 từ ô C1 sang ô C2, công thức tại ô C2 sẽ tự động đổi thành =A2+B2.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_49_d",
+          "text": "Công thức =(8+4)/2^2 cho kết quả bằng 6.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_dc_tf_50",
+      "type": "true_false",
+      "prompt": "Cho bảng điểm Tin học của 4 học sinh được nhập vào vùng B2:B5 như sau: B2 = 9, B3 = 7, B4 = \"Nghỉ thi\", B5 = 8. Xét các nhận định về kết quả các hàm sau:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_dc_50_a",
+          "text": "Công thức =SUM(B2:B5) báo lỗi vì trong vùng dữ liệu có chứa ô văn bản \"Nghỉ thi\".",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_dc_50_b",
+          "text": "Công thức =AVERAGE(B2:B5) trả về kết quả là 8.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_50_c",
+          "text": "Công thức =COUNT(B2:B5) trả về kết quả là 3.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_dc_50_d",
+          "text": "Nếu sửa ô B3 từ 7 thành 10 thì kết quả của công thức =MAX(B2:B5) sẽ tự động cập nhật từ 9 thành 10.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_cuong_cuoi_ki_1",
+        "dung_sai_chum",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_1",
+      "type": "single_choice",
+      "prompt": "Thiết bị nào sau đây vừa là thiết bị vào vừa là thiết bị ra?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_1_a",
+          "text": "Máy chiếu gắn trần.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_1_b",
+          "text": "Loa vi tính thường.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_1_c",
+          "text": "Màn hình cảm ứng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_1_d",
+          "text": "Bàn phím máy tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_2",
+      "type": "single_choice",
+      "prompt": "Phần mềm nào sau đây là hệ điều hành?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_2_a",
+          "text": "Microsoft Excel.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_2_b",
+          "text": "Windows 10.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_2_c",
+          "text": "Microsoft PowerPoint.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_2_d",
+          "text": "Google Chrome.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_3",
+      "type": "single_choice",
+      "prompt": "Trong Windows, tệp chương trình máy tính thường có phần mở rộng nào?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_3_a",
+          "text": ".docx, .doc, .txt, .rtf",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_3_b",
+          "text": ".mp3, .mp4, .avi, .wav",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_3_c",
+          "text": ".exe, .com, .bat, .msi",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_3_d",
+          "text": ".jpg, .png, .bmp, .gif",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_4",
+      "type": "single_choice",
+      "prompt": "Mạng xã hội là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_4_a",
+          "text": "Thiết bị phần cứng trung gian giúp nối nhiều máy tính với máy in.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_4_b",
+          "text": "Cộng đồng trực tuyến để mọi người tương tác và chia sẻ thông tin.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_4_c",
+          "text": "Hệ thống dây cáp quang nối các phòng máy tính trong cùng tòa nhà.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_4_d",
+          "text": "Phần mềm hệ thống dùng để quản lí tệp tin lưu trên ổ đĩa cứng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_5",
+      "type": "single_choice",
+      "prompt": "Website mạng xã hội nào có mục đích chính là chia sẻ và xem video?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_5_a",
+          "text": "Microsoft Word.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_5_b",
+          "text": "Windows Defender.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_5_c",
+          "text": "YouTube.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_5_d",
+          "text": "File Explorer.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_6",
+      "type": "single_choice",
+      "prompt": "Việc làm nào thể hiện ứng xử CÓ VĂN HÓA khi giao tiếp qua mạng?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_6_a",
+          "text": "Tự ý đăng tải hình ảnh riêng tư của bạn lên mạng để trêu đùa.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_6_b",
+          "text": "Dùng ngôn ngữ lịch sự, tôn trọng người khác khi trao đổi.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_6_c",
+          "text": "Dùng lời lẽ chê bai ngoại hình bạn bè dưới các bài đăng ảnh.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_6_d",
+          "text": "Sử dụng ngôn từ thô tục khi tranh luận trong các nhóm học tập.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_7",
+      "type": "single_choice",
+      "prompt": "Hành vi nào sau đây là truy cập KHÔNG hợp lệ vào nguồn thông tin?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_7_a",
+          "text": "Đọc tin tức giáo dục và khoa học trên các trang báo chính thống.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_7_b",
+          "text": "Tìm kiếm tư liệu lịch sử trên thư viện điện tử mở công cộng.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_7_c",
+          "text": "Đăng nhập trang học trực tuyến bằng tài khoản của chính mình.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_7_d",
+          "text": "Tự ý đăng nhập vào hộp thư điện tử của bạn cùng lớp.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_8",
+      "type": "single_choice",
+      "prompt": "Dấu hiệu nào sau đây cảnh báo tình trạng nghiện Internet ở học sinh?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_8_a",
+          "text": "Lên mạng quá mức, bỏ bê học tập và cáu gắt khi bị ngắt mạng.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_8_b",
+          "text": "Dùng máy tính một giờ mỗi ngày để tra cứu tư liệu làm bài tập.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_8_c",
+          "text": "Tham gia đầy đủ các buổi học trực tuyến theo lịch nhà trường.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_8_d",
+          "text": "Chủ động tắt máy tính đúng giờ để chơi thể thao cùng bạn bè.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_9",
+      "type": "single_choice",
+      "prompt": "Trên trang tính, một ô tính (Cell) được tạo thành từ đâu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_9_a",
+          "text": "Giao của hai cột đặt liền kề nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_9_b",
+          "text": "Giao của hai trang tính khác nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_9_c",
+          "text": "Giao của hai hàng nằm sát nhau.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_9_d",
+          "text": "Giao của một cột và một hàng.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_10",
+      "type": "single_choice",
+      "prompt": "Địa chỉ của ô nằm ở cột D và hàng 7 trên trang tính viết như thế nào?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_10_a",
+          "text": "D7",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_10_b",
+          "text": "D:7",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_10_c",
+          "text": "7D",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_10_d",
+          "text": "7:D",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_11",
+      "type": "single_choice",
+      "prompt": "Cách viết địa chỉ vùng dữ liệu (khối ô) từ ô B2 đến ô E6 trên trang tính là:",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_11_a",
+          "text": "B2;E6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_11_b",
+          "text": "B2..E6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_11_c",
+          "text": "B2-E6",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_11_d",
+          "text": "B2:E6",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_12",
+      "type": "single_choice",
+      "prompt": "Khi nhập dữ liệu kiểu SỐ vào ô tính (chưa định dạng), bảng tính mặc định căn lề sang đâu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_12_a",
+          "text": "Căn chính giữa.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_12_b",
+          "text": "Căn lề phải.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_12_c",
+          "text": "Căn lề trái.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_12_d",
+          "text": "Căn đều hai bên.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_13",
+      "type": "single_choice",
+      "prompt": "Kí tự ĐẦU TIÊN bắt buộc phải gõ khi nhập một công thức vào ô tính là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_13_a",
+          "text": "Dấu mở ngoặc \"(\".",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_13_b",
+          "text": "Dấu cộng (+).",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_13_c",
+          "text": "Dấu bằng (=).",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_13_d",
+          "text": "Dấu hai chấm (:).",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_14",
+      "type": "single_choice",
+      "prompt": "Trong Excel, các kí hiệu dùng cho phép nhân, phép chia và phép lũy thừa lần lượt là:",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_14_a",
+          "text": "x, :, ^",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_14_b",
+          "text": "x, /, **",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_14_c",
+          "text": "*, /, ^",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_14_d",
+          "text": "*, :, **",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_15",
+      "type": "single_choice",
+      "prompt": "Hàm nào trong phần mềm bảng tính dùng để tính TỔNG các giá trị số?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_15_a",
+          "text": "SUM",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_15_b",
+          "text": "COUNT",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_15_c",
+          "text": "AVERAGE",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_15_d",
+          "text": "MAX",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_16",
+      "type": "single_choice",
+      "prompt": "Hàm nào trong phần mềm bảng tính dùng để tìm giá trị LỚN NHẤT trong vùng số liệu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_16_a",
+          "text": "SUM",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_16_b",
+          "text": "COUNT",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_16_c",
+          "text": "MIN",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_16_d",
+          "text": "MAX",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_17",
+      "type": "single_choice",
+      "prompt": "Chức năng nào sau đây KHÔNG phải là chức năng cơ bản của hệ điều hành?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_17_a",
+          "text": "Quản lí các thiết bị phần cứng và tệp dữ liệu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_17_b",
+          "text": "Chỉnh sửa hiệu ứng cho một bức ảnh nghệ thuật.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_17_c",
+          "text": "Cung cấp giao diện trao đổi giữa người và máy.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_17_d",
+          "text": "Tạo môi trường để chạy các phần mềm ứng dụng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_18",
+      "type": "single_choice",
+      "prompt": "Trong File Explorer, thao tác nào dùng để tạo một bản sao của tệp tin tại thư mục mới mà vẫn giữ tệp gốc?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_18_a",
+          "text": "Thực hiện lệnh Delete rồi nhấn Enter.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_18_b",
+          "text": "Thực hiện cặp lệnh Copy và Paste.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_18_c",
+          "text": "Thực hiện lệnh Rename rồi gõ tên mới.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_18_d",
+          "text": "Thực hiện cặp lệnh Cut và Paste.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_19",
+      "type": "single_choice",
+      "prompt": "Phát biểu nào sau đây ĐÚNG khi nói về mạng xã hội?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_19_a",
+          "text": "Mạng xã hội chỉ có mặt tốt, không tồn tại thông tin giả.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_19_b",
+          "text": "Mọi website đọc báo trên Internet đều là mạng xã hội.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_19_c",
+          "text": "Người dùng nên công khai mật khẩu để kết nối nhiều bạn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_19_d",
+          "text": "Nhiều mạng xã hội quy định độ tuổi tối thiểu từ 13 tuổi.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd2_mang_xa_hoi_trao_doi"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_20",
+      "type": "single_choice",
+      "prompt": "Khi bị tài khoản lạ nhắn tin đe dọa hoặc bắt nạt trên mạng, cách xử lí đúng nhất là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_20_a",
+          "text": "Lưu bằng chứng, chặn tài khoản và báo bố mẹ, thầy cô.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_20_b",
+          "text": "Lập tài khoản ẩn danh khác để nhắn tin đe dọa ngược lại.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_20_c",
+          "text": "Làm theo toàn bộ yêu cầu của kẻ xấu để được yên thân.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_20_d",
+          "text": "Giấu kín sự việc hoàn toàn vì sợ bị người lớn trách mắng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_21",
+      "type": "single_choice",
+      "prompt": "Tác hại nghiêm trọng của việc lạm dụng Internet (nghiện Internet) đối với học sinh là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_21_a",
+          "text": "Giúp cải thiện thị lực và ngủ sâu hơn vào mỗi buổi tối.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_21_b",
+          "text": "Chỉ làm tốn thêm tiền điện mà không ảnh hưởng sức khỏe.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_21_c",
+          "text": "Suy giảm sức khỏe, sa sút học tập và ngại giao tiếp thực.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_21_d",
+          "text": "Không để lại hậu quả gì nếu chỉ dùng điện thoại ban đêm.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_22",
+      "type": "single_choice",
+      "prompt": "Khi vô tình bấm vào đường link mở ra trang web chứa nội dung bạo lực, em cần làm gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_22_a",
+          "text": "Đóng ngay trang web, không tải tệp và báo người lớn.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_22_b",
+          "text": "Sao chép đường link gửi vào nhóm lớp cho bạn xem thử.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_22_c",
+          "text": "Tải phần mềm quảng cáo trên trang để lọc nội dung xấu.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_22_d",
+          "text": "Bình luận tranh cãi gay gắt dưới bài viết trên trang đó.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_23",
+      "type": "single_choice",
+      "prompt": "Trên cửa sổ bảng tính, Hộp tên (Name Box) dùng để hiển thị thông tin gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_23_a",
+          "text": "Địa chỉ của ô tính đang được chọn.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_23_b",
+          "text": "Nội dung công thức của ô đang chọn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_23_c",
+          "text": "Tên tệp bảng tính đang mở hiện tại.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_23_d",
+          "text": "Tổng số hàng và cột của trang tính.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_24",
+      "type": "single_choice",
+      "prompt": "Lợi ích quan trọng nhất của việc dùng ĐỊA CHỈ Ô trong công thức thay vì nhập trực tiếp con số là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_24_a",
+          "text": "Người dùng không cần phải gõ dấu bằng ở đầu công thức nữa.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_24_b",
+          "text": "Bảng tính tự động tô màu tiêu đề và vẽ sẵn biểu đồ cột.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_24_c",
+          "text": "Ngăn chặn hoàn toàn việc mất tệp khi máy tính mất điện.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_24_d",
+          "text": "Kết quả tự động cập nhật khi dữ liệu ô tham chiếu thay đổi.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_25",
+      "type": "single_choice",
+      "prompt": "Công thức nào viết ĐÚNG cú pháp Excel cho biểu thức toán học (15 + 5) × 4² : 2?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_25_a",
+          "text": "=(15+5)x4^2:2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_25_b",
+          "text": "(15+5)*4^2/2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_25_c",
+          "text": "=15+5*4^2/2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_25_d",
+          "text": "=(15+5)*4^2/2",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_26",
+      "type": "single_choice",
+      "prompt": "Khi ô tính hiển thị dãy kí hiệu “#####” sau khi nhập số, nguyên nhân phổ biến nhất là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_26_a",
+          "text": "Ô tính đang chứa dữ liệu kiểu văn bản ngắn.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_26_b",
+          "text": "Tên hàm trong công thức bị gõ sai chính tả.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_26_c",
+          "text": "Độ rộng cột quá hẹp so với dữ liệu số.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_26_d",
+          "text": "Tệp bảng tính đã bị nhiễm virus làm hỏng.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_27",
+      "type": "single_choice",
+      "prompt": "Chức năng của hàm COUNT(A1:A10) trong Excel là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_27_a",
+          "text": "Đếm mọi ô có cả chữ và số trong vùng A1:A10.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_27_b",
+          "text": "Đếm số lượng ô đang trống trong vùng A1:A10.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_27_c",
+          "text": "Đếm số ô chứa dữ liệu số trong vùng A1:A10.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_27_d",
+          "text": "Tính tổng các giá trị số trong vùng A1:A10.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_28",
+      "type": "single_choice",
+      "prompt": "Trong phần mềm bảng tính Excel, cách viết hàm nào sau đây ĐÚNG cú pháp?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_28_a",
+          "text": "=AVERAGE(C2:C8)",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_28_b",
+          "text": "AVERAGE=(C2:C8)",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_28_c",
+          "text": "=AVERAGE(C2-C8)",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_28_d",
+          "text": "=AVERAGE[C2:C8]",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_29",
+      "type": "single_choice",
+      "prompt": "Mật khẩu nào sau đây đạt tiêu chuẩn mật khẩu MẠNH nhất để bảo vệ tài khoản máy tính?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_29_a",
+          "text": "TruongPascal",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_29_b",
+          "text": "12345678901",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_29_c",
+          "text": "nguyenvanan",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_29_d",
+          "text": "T!nH0c#7A26",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd1_may_tinh_va_cong_dong"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_30",
+      "type": "single_choice",
+      "prompt": "Tại ô D2 có công thức =B2*C2. Khi sao chép công thức từ ô D2 xuống ô D5, công thức tại ô D5 là gì?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_30_a",
+          "text": "=B3*C3",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_30_b",
+          "text": "=B5*C5",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_30_c",
+          "text": "=B2*C2",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_30_d",
+          "text": "=D2*D5",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_31",
+      "type": "single_choice",
+      "prompt": "Cho các ô A1 = 6, A2 = 8, A3 = 10, A4 = 4. Kết quả của công thức =MAX(A1:A4) + MIN(A1:A4) là bao nhiêu?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_31_a",
+          "text": "14",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_31_b",
+          "text": "28",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_31_c",
+          "text": "16",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_31_d",
+          "text": "10",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_32",
+      "type": "single_choice",
+      "prompt": "Vùng dữ liệu B3:E6 trên trang tính bao gồm tất cả bao nhiêu ô tính?",
+      "options": [
+        {
+          "id": "opt_t7_ck1_kt_32_a",
+          "text": "9 ô.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_32_b",
+          "text": "16 ô.",
+          "is_correct": true
+        },
+        {
+          "id": "opt_t7_ck1_kt_32_c",
+          "text": "12 ô.",
+          "is_correct": false
+        },
+        {
+          "id": "opt_t7_ck1_kt_32_d",
+          "text": "20 ô.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_tf_1",
+      "type": "true_false",
+      "prompt": "Tình huống về “Ứng xử trên mạng”: Bạn Hà tham gia một nhóm học tập trực tuyến. Gần đây, một tài khoản lạ liên tục nhắn tin chế giễu ngoại hình của Hà và dọa sẽ ghép ảnh xấu đăng lên mạng nếu Hà không làm theo yêu cầu. Đánh giá các nhận định sau:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_kt_1_a",
+          "text": "Bạn Hà nên giữ bí mật, không báo với cha mẹ hay thầy cô để tránh gây rắc rối.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_kt_1_b",
+          "text": "Bạn Hà nên chụp lại màn hình tin nhắn làm bằng chứng, chặn tài khoản đó và báo ngay cho cha mẹ, thầy cô.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_kt_1_c",
+          "text": "Bạn Hà nên lập một tài khoản ẩn danh khác để nhắn tin đe dọa và công kích lại tài khoản lạ kia.",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_kt_1_d",
+          "text": "Học sinh nên hạn chế chia sẻ công khai thông tin, hình ảnh cá nhân cho người lạ để giảm thiểu rủi ro trên mạng.",
+          "is_correct": true
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "dung_sai_chum",
+        "cd3_ung_xu_tren_mang"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
+    },
+    {
+      "id": "q_tin7_ck1_kt_tf_2",
+      "type": "true_false",
+      "prompt": "Cho bảng thống kê số quyển sách quyên góp của 4 tổ lớp 7A nhập tại vùng B2:B5 như sau: B2 = 12, B3 = 8, B4 = \"Chưa nộp\", B5 = 10. Ô B6 chứa công thức =SUM(B2:B5), ô B7 chứa công thức =AVERAGE(B2:B5). Xét các nhận định sau:",
+      "items": [
+        {
+          "id": "sub_t7_ck1_kt_2_a",
+          "text": "Công thức tại ô B6 báo lỗi #VALUE! vì ô B4 chứa dữ liệu kiểu văn bản \"Chưa nộp\".",
+          "is_correct": false
+        },
+        {
+          "id": "sub_t7_ck1_kt_2_b",
+          "text": "Công thức =COUNT(B2:B5) trả về kết quả là 3 vì hàm COUNT bỏ qua ô chứa văn bản.",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_kt_2_c",
+          "text": "Giá trị hiển thị tại ô B7 là 10 (tính trung bình trên 3 tổ đã nhập số liệu).",
+          "is_correct": true
+        },
+        {
+          "id": "sub_t7_ck1_kt_2_d",
+          "text": "Nếu muốn tính trung bình số sách trên cả 4 tổ (tính tổ chưa nộp là 0 quyển), chỉ cần dùng công thức =AVERAGE(B2:B5) là ra đúng 7,5.",
+          "is_correct": false
+        }
+      ],
+      "tags": [
+        "tin_hoc_7",
+        "cuoi_ki_1",
+        "de_thi_mau_cuoi_ki_1",
+        "ma_de_201",
+        "dung_sai_chum",
+        "cd4_phan_mem_bang_tinh"
+      ],
+      "grade": "Lớp 7",
+      "subject": "Tin học",
+      "term": "Cuối kì I"
     }
   ],
   "config": {

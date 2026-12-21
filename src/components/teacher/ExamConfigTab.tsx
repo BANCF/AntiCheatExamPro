@@ -64,6 +64,12 @@ function parseAnswerKeyString(input: string, total: number): Record<string, stri
   return result;
 }
 
+const SOURCE_TAG_LABELS: Record<string, string> = {
+  de_cuong_cuoi_ki_1: 'Đề cương ôn tập Cuối kì I',
+  de_thi_mau_cuoi_ki_1: 'Đề thi mẫu Cuối kì I',
+  de_thi_giua_ki_1: 'Đề thi Giữa kì I'
+};
+
 export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
   config,
   bank,
@@ -90,8 +96,8 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
   });
   const [pdfQuestionCount, setPdfQuestionCount] = useState<number>(config.pdf_total_questions || 40);
 
-  // Filter question pool for active config based on target scope
-  const activePool = useMemo(() => {
+  // Base pool filtered by grade, subject, and term (used to compute available source tags)
+  const termPool = useMemo(() => {
     let pool = bank;
     if (formData.target_grade && formData.target_grade !== 'all') {
       const matched = pool.filter((q) => getQuestionClassification(q).grade === formData.target_grade);
@@ -107,6 +113,34 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
     }
     return pool;
   }, [bank, formData.target_grade, formData.target_subject, formData.target_term]);
+
+  const availableSourceTags = useMemo(() => {
+    const counts = new Map<string, number>();
+    termPool.forEach((q) => {
+      if (!Array.isArray(q.tags)) return;
+      Object.keys(SOURCE_TAG_LABELS).forEach((tag) => {
+        if (q.tags.includes(tag)) {
+          counts.set(tag, (counts.get(tag) || 0) + 1);
+        }
+      });
+    });
+    return Object.keys(SOURCE_TAG_LABELS)
+      .filter((tag) => counts.has(tag))
+      .map((tag) => ({
+        tag,
+        label: SOURCE_TAG_LABELS[tag],
+        count: counts.get(tag) || 0
+      }));
+  }, [termPool]);
+
+  // Filter question pool for active config based on target scope + source tag
+  const activePool = useMemo(() => {
+    if (formData.target_tag && formData.target_tag !== 'all') {
+      const matched = termPool.filter((q) => Array.isArray(q.tags) && q.tags.includes(formData.target_tag!));
+      if (matched.length > 0) return matched;
+    }
+    return termPool;
+  }, [termPool, formData.target_tag]);
 
   const singleChoiceBankCount = activePool.filter((q) => q.type === 'single_choice').length;
   const trueFalseBankCount = activePool.filter((q) => q.type === 'true_false').length;
@@ -192,6 +226,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
 
     const updated: ExamConfig = {
       ...formData,
+      target_tag: examMode === 'bank' && formData.target_tag && formData.target_tag !== 'all' ? formData.target_tag : undefined,
       exam_mode: examMode,
       total_questions_to_pick: totalCalculated,
       pdf_total_questions: examMode === 'pdf' ? pdfQuestionCount : undefined,
@@ -202,6 +237,9 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
       delete (updated as any).pdf_answer_key;
       delete (updated as any).pdf_url;
       delete (updated as any).pdf_filename;
+    }
+    if (!updated.target_tag) {
+      delete (updated as any).target_tag;
     }
 
     onSaveConfig(updated);
@@ -423,7 +461,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Bộ môn thi</label>
                   <select
                     value={formData.target_subject || 'Tin học'}
-                    onChange={(e) => setFormData({ ...formData, target_subject: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, target_subject: e.target.value, target_tag: 'all' })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-medium focus:outline-none focus:border-indigo-600"
                   >
                     {KNOWN_SUBJECTS.map((s) => (
@@ -438,7 +476,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Khối lớp</label>
                   <select
                     value={formData.target_grade || 'Lớp 7'}
-                    onChange={(e) => setFormData({ ...formData, target_grade: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, target_grade: e.target.value, target_tag: 'all' })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-medium focus:outline-none focus:border-indigo-600"
                   >
                     {KNOWN_GRADES.map((g) => (
@@ -453,7 +491,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Học kỳ / Đợt thi</label>
                   <select
                     value={formData.target_term || 'Giữa kì I'}
-                    onChange={(e) => setFormData({ ...formData, target_term: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, target_term: e.target.value, target_tag: 'all' })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-medium focus:outline-none focus:border-indigo-600"
                   >
                     {KNOWN_TERMS.map((t) => (
@@ -464,6 +502,26 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
                   </select>
                 </div>
               </div>
+
+              {examMode === 'bank' && availableSourceTags.length > 0 && (
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Bộ đề / Nguồn câu hỏi
+                  </label>
+                  <select
+                    value={formData.target_tag && availableSourceTags.some((t) => t.tag === formData.target_tag) ? formData.target_tag : 'all'}
+                    onChange={(e) => setFormData({ ...formData, target_tag: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs text-indigo-950 font-semibold focus:outline-none focus:border-indigo-600 cursor-pointer"
+                  >
+                    <option value="all">Tất cả câu hỏi trong đợt thi ({termPool.length} câu)</option>
+                    {availableSourceTags.map((t) => (
+                      <option key={t.tag} value={t.tag}>
+                        {t.label} ({t.count} câu)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               {/* PDF MODE SPECIFIC SECTION */}
               {examMode === 'pdf' ? (

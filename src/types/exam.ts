@@ -99,6 +99,7 @@ export interface ExamConfig {
   target_grade?: string; // Lọc theo lớp cụ thể
   target_subject?: string; // Lọc theo môn cụ thể
   target_term?: string; // Lọc theo kì cụ thể (Giữa kì I / Cuối kì I)
+  target_tag?: string; // Lọc theo bộ đề / nguồn câu hỏi (VD: de_cuong_cuoi_ki_1, de_thi_mau_cuoi_ki_1)
   // PDF Exam Mode
   exam_mode?: ExamMode;
   pdf_url?: string; // base64 or URL

@@ -67,6 +67,12 @@ function parseAnswerKeyString(input: string, total: number): Record<string, stri
   return result;
 }
 
+const SOURCE_TAG_LABELS: Record<string, string> = {
+  de_cuong_cuoi_ki_1: 'Đề cương ôn tập Cuối kì I',
+  de_thi_mau_cuoi_ki_1: 'Đề thi mẫu Cuối kì I',
+  de_thi_giua_ki_1: 'Đề thi Giữa kì I'
+};
+
 export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
   classes,
   config,
@@ -111,6 +117,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
   const [examFormSingleChoicePoints, setExamFormSingleChoicePoints] = useState<number>(7.0);
   const [examFormTrueFalsePoints, setExamFormTrueFalsePoints] = useState<number>(3.0);
   const [examFormTerm, setExamFormTerm] = useState('Ôn tập thường xuyên');
+  const [examFormTag, setExamFormTag] = useState('all');
   const [examFormPinCode, setExamFormPinCode] = useState('');
   const [pdfTotalPoints, setPdfTotalPoints] = useState<number>(10.0);
 
@@ -189,6 +196,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
     setExamFormTrueFalsePoints(tfPoints);
     setPdfTotalPoints(existingCfg.pdf_total_points || 10.0);
     setExamFormTerm(existingCfg.target_term || 'Ôn tập thường xuyên');
+    setExamFormTag(existingCfg.target_tag || 'all');
     setExamFormPinCode(c.pinCode);
 
     // Mode determination
@@ -308,6 +316,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
         target_grade: targetClassForExam.grade,
         target_subject: targetClassForExam.subject,
         target_term: examFormTerm,
+        target_tag: examFormTag === 'all' ? undefined : examFormTag,
         duration_minutes: Number(examFormDuration) || 15,
         total_questions_to_pick: totalQ,
         distribution: {
@@ -317,6 +326,9 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
           true_false_points: examFormTrueFalsePoints
         }
       };
+      if (!updatedConfig.target_tag) {
+        delete (updatedConfig as any).target_tag;
+      }
       delete (updatedConfig as any).pdf_answer_key;
       delete (updatedConfig as any).pdf_url;
       delete (updatedConfig as any).pdf_filename;
@@ -425,8 +437,8 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
     }
   };
 
-  // Count available questions in bank for the target class
-  const availableBankQuestionsForTarget = useMemo(() => {
+  // Base questions filtered by class grade, subject, and term
+  const termBankQuestionsForTarget = useMemo(() => {
     if (!targetClassForExam) return [];
     return bank.filter((q) => {
       const info = getQuestionClassification(q);
@@ -436,6 +448,36 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
       return matchGrade && matchSubject && matchTerm;
     });
   }, [bank, targetClassForExam, examFormTerm]);
+
+  const availableSourceTagsForTarget = useMemo(() => {
+    const counts = new Map<string, number>();
+    termBankQuestionsForTarget.forEach((q) => {
+      if (!Array.isArray(q.tags)) return;
+      Object.keys(SOURCE_TAG_LABELS).forEach((tag) => {
+        if (q.tags.includes(tag)) {
+          counts.set(tag, (counts.get(tag) || 0) + 1);
+        }
+      });
+    });
+    return Object.keys(SOURCE_TAG_LABELS)
+      .filter((tag) => counts.has(tag))
+      .map((tag) => ({
+        tag,
+        label: SOURCE_TAG_LABELS[tag],
+        count: counts.get(tag) || 0
+      }));
+  }, [termBankQuestionsForTarget]);
+
+  // Count available questions in bank for the target class (including optional source tag)
+  const availableBankQuestionsForTarget = useMemo(() => {
+    if (examFormTag && examFormTag !== 'all') {
+      const matched = termBankQuestionsForTarget.filter(
+        (q) => Array.isArray(q.tags) && q.tags.includes(examFormTag)
+      );
+      if (matched.length > 0) return matched;
+    }
+    return termBankQuestionsForTarget;
+  }, [termBankQuestionsForTarget, examFormTag]);
 
   const availableSingleChoiceQuestions = useMemo(() => {
     return availableBankQuestionsForTarget.filter((q) => q.type === 'single_choice');
@@ -1045,7 +1087,10 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                       </label>
                       <select
                         value={examFormTerm}
-                        onChange={(e) => setExamFormTerm(e.target.value)}
+                        onChange={(e) => {
+                          setExamFormTerm(e.target.value);
+                          setExamFormTag('all');
+                        }}
                         className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:border-indigo-600 cursor-pointer text-xs"
                       >
                         <option value="all">Tất cả đợt thi</option>
@@ -1077,6 +1122,33 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                       </span>
                     </div>
                   </div>
+
+                  {availableSourceTagsForTarget.length > 0 && (
+                    <div>
+                      <label className="block font-semibold text-slate-700 mb-1">
+                        Bộ đề / Nguồn câu hỏi
+                      </label>
+                      <select
+                        value={
+                          examFormTag !== 'all' && availableSourceTagsForTarget.some((t) => t.tag === examFormTag)
+                            ? examFormTag
+                            : 'all'
+                        }
+                        onChange={(e) => setExamFormTag(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-950 font-semibold focus:outline-none focus:border-indigo-600 cursor-pointer text-xs"
+                      >
+                        <option value="all">Tất cả câu hỏi trong đợt thi ({termBankQuestionsForTarget.length} câu)</option>
+                        {availableSourceTagsForTarget.map((t) => (
+                          <option key={t.tag} value={t.tag}>
+                            {t.label} ({t.count} câu)
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-[10px] text-slate-500 mt-0.5 block">
+                        Chọn riêng Đề cương hoặc Đề thi mẫu để tránh bốc trùng câu hỏi giống nhau
+                      </span>
+                    </div>
+                  )}
 
                   {/* Dòng 2: Cơ cấu bốc 2 dạng câu hỏi (Trắc nghiệm đơn & Đúng/Sai) kèm Thiết lập Điểm */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
