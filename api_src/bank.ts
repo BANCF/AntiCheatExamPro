@@ -1,9 +1,15 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getQuestionBank, saveQuestionBank, parseJsonBody, sendJson, handleCors } from './_storage';
+import { getQuestionBank, saveQuestionBank, parseJsonBody, sendJson, sendApiError, handleCors } from './_storage';
+import { getTeacherAuth } from './_auth';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
     if (handleCors(req, res)) return;
+
+    const auth = getTeacherAuth(req);
+    if (!auth) {
+      return sendJson(res, 401, { error: 'Chưa đăng nhập hoặc phiên giáo viên đã hết hạn.' });
+    }
 
     const method = (req.method || 'GET').toUpperCase();
 
@@ -22,8 +28,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
 
     return sendJson(res, 405, { error: 'Method Not Allowed' });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('API Error in /api/bank:', err);
-    return sendJson(res, 500, { error: err?.message || 'Internal Server Error' });
+    return sendApiError(res, err);
   }
 }

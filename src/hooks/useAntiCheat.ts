@@ -4,16 +4,18 @@ import { ViolationLog, ViolationType } from '../types/exam';
 interface UseAntiCheatOptions {
   enabled: boolean;
   maxViolationsAllowed: number;
+  initialViolationsLog?: ViolationLog[];
   onForceSubmit: (finalLogs: ViolationLog[]) => void;
 }
 
 export function useAntiCheat({
   enabled,
   maxViolationsAllowed,
+  initialViolationsLog = [],
   onForceSubmit
 }: UseAntiCheatOptions) {
-  const [violationCount, setViolationCount] = useState<number>(0);
-  const [violationsLog, setViolationsLog] = useState<ViolationLog[]>([]);
+  const [violationCount, setViolationCount] = useState<number>(() => initialViolationsLog.length);
+  const [violationsLog, setViolationsLog] = useState<ViolationLog[]>(() => initialViolationsLog);
 
   // Warning toast/modal state
   const [isWarningModalOpen, setIsWarningModalOpen] = useState<boolean>(false);
@@ -30,8 +32,8 @@ export function useAntiCheat({
   // Refs for tracking timestamps and preventing duplicate triggers
   const hiddenStartTimeRef = useRef<number | null>(null);
   const lastViolationTimeRef = useRef<number>(0);
-  const violationCountRef = useRef<number>(0);
-  const violationsLogRef = useRef<ViolationLog[]>([]);
+  const violationCountRef = useRef<number>(initialViolationsLog.length);
+  const violationsLogRef = useRef<ViolationLog[]>(initialViolationsLog);
   const hasForceSubmittedRef = useRef<boolean>(false);
 
   // Sync refs

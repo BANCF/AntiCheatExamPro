@@ -31,8 +31,8 @@ interface ClassManagementTabProps {
   config: ExamConfig;
   bank: Question[];
   currentTeacher?: TeacherAccount | null;
-  onSaveClass: (classItem: ClassRoom) => void;
-  onDeleteClass: (classId: string, classCode?: string) => void;
+  onSaveClass: (classItem: ClassRoom) => Promise<boolean> | void;
+  onDeleteClass: (classId: string, classCode?: string) => Promise<boolean> | void;
   onLaunchClassExam: (classItem: ClassRoom) => void;
   onViewClassSubmissions?: (classCode: string) => void;
 }
@@ -156,7 +156,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
     setFormGrade(c.grade || 'Lớp 7');
     setFormSubject(c.subject || 'Tin học');
     setFormTeacherName(c.teacherName || currentTeacher?.fullName || '');
-    setFormPinCode(c.pinCode);
+    setFormPinCode(c.pinCode || '');
     setFormIsActive(c.isActive);
     setFormDescription(c.description || '');
     setIsClassModalOpen(true);
@@ -197,7 +197,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
     setPdfTotalPoints(existingCfg.pdf_total_points || 10.0);
     setExamFormTerm(existingCfg.target_term || 'Ôn tập thường xuyên');
     setExamFormTag(existingCfg.target_tag || 'all');
-    setExamFormPinCode(c.pinCode);
+    setExamFormPinCode(c.pinCode || '');
 
     // Mode determination
     if (existingCfg.exam_mode === 'pdf') {
@@ -227,7 +227,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
   };
 
   // Save Class basic info
-  const handleSubmitClassForm = (e: React.FormEvent) => {
+  const handleSubmitClassForm = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanCode = formCode.trim().toUpperCase();
     if (!cleanCode) {
@@ -270,13 +270,17 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
       createdAt: editingClass ? editingClass.createdAt : new Date().toISOString()
     };
 
-    onSaveClass(updatedItem);
+    const saved = await onSaveClass(updatedItem);
+    if (saved === false) {
+      showToast('error', `Lưu lớp "${updatedItem.code}" lên máy chủ thất bại!`);
+      return;
+    }
     setIsClassModalOpen(false);
     showToast('success', `Đã lưu lớp học: ${updatedItem.code} (${updatedItem.name})`);
   };
 
   // Save Exam Configuration for a Class
-  const handleSaveExamConfigForClass = (e: React.FormEvent) => {
+  const handleSaveExamConfigForClass = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!targetClassForExam) return;
 
@@ -347,21 +351,33 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
       examConfig: updatedConfig
     };
 
-    onSaveClass(updatedClass);
+    const saved = await onSaveClass(updatedClass);
+    if (saved === false) {
+      showToast('error', `Lưu cấu hình đề thi cho lớp ${updatedClass.code} lên máy chủ thất bại!`);
+      return;
+    }
     setIsExamConfigModalOpen(false);
     const totalCount = examFormSingleChoiceCount + examFormTrueFalseCount;
     showToast('success', `Đã ra đề thành công cho Lớp ${updatedClass.code} (${examFormMode === 'pdf' ? 'Đề PDF ' + pdfTotalQ + ' câu' : 'Ngân hàng ' + totalCount + ' câu (' + examFormSingleChoiceCount + ' TN + ' + examFormTrueFalseCount + ' Đúng/Sai)'})!`);
   };
 
-  const handleToggleActive = (c: ClassRoom) => {
+  const handleToggleActive = async (c: ClassRoom) => {
     const updated: ClassRoom = { ...c, isActive: !c.isActive };
-    onSaveClass(updated);
+    const saved = await onSaveClass(updated);
+    if (saved === false) {
+      showToast('error', `Không thể cập nhật trạng thái lớp ${c.code} trên máy chủ!`);
+      return;
+    }
     showToast('success', `${updated.isActive ? 'Đã MỞ phòng thi' : 'Đã ĐÓNG phòng thi'} cho lớp ${c.code}`);
   };
 
-  const handleDelete = (c: ClassRoom) => {
+  const handleDelete = async (c: ClassRoom) => {
     if (window.confirm(`Bạn có chắc muốn xóa lớp học "${c.code} - ${c.name}"?`)) {
-      onDeleteClass(c.id, c.code);
+      const deleted = await onDeleteClass(c.id, c.code);
+      if (deleted === false) {
+        showToast('error', `Xóa lớp ${c.code} trên máy chủ thất bại!`);
+        return;
+      }
       showToast('success', `Đã xóa lớp: ${c.code}`);
     }
   };

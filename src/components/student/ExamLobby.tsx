@@ -1,14 +1,16 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { ExamConfig, ClassRoom } from '../../types/exam';
 import { fetchClassesApi } from '../../services/api';
 import { getStoredClasses } from '../../utils/storage';
-import { ShieldAlert, Clock, HelpCircle, CheckCircle2, Lock, Sparkles, ArrowRight, AlertTriangle, School, Check, BookOpen, KeyRound } from 'lucide-react';
+import { ShieldAlert, Clock, HelpCircle, CheckCircle2, Sparkles, ArrowRight, AlertTriangle, School, Check, KeyRound, Loader2 } from 'lucide-react';
+
+type ClassRoomWithMeta = ClassRoom & { hasPin?: boolean };
 
 interface ExamLobbyProps {
   config: ExamConfig;
-  classes?: ClassRoom[];
+  classes?: ClassRoomWithMeta[];
   initialClassCode?: string;
-  onStartExam: (studentName: string, studentClass: string, pin: string, matchedClass?: ClassRoom) => void;
+  onStartExam: (studentName: string, studentClass: string, pin: string, matchedClass?: ClassRoom) => Promise<string | null | void> | string | null | void;
 }
 
 export const ExamLobby: React.FC<ExamLobbyProps> = ({
@@ -21,6 +23,8 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
   const [studentClass, setStudentClass] = useState(initialClassCode);
   const [pinInput, setPinInput] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isStarting, setIsStarting] = useState(false);
+  const submitLockRef = useRef(false);
 
   // Set initial class code from prop or URL if provided
   useEffect(() => {
@@ -43,6 +47,8 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitLockRef.current) return;
+
     const cleanName = studentName.trim();
     const cleanClass = studentClass.trim().toUpperCase();
     const cleanPin = pinInput.trim();
@@ -56,48 +62,56 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
       return;
     }
 
-    // Try finding class from props, then localStorage, then backend server
-    let targetClass = matchedClass;
-    if (!targetClass) {
-      const stored = getStoredClasses();
-      targetClass = stored.find((c) => c.code.trim().toUpperCase() === cleanClass) || null;
-    }
-    if (!targetClass) {
-      try {
-        const remoteClasses = await fetchClassesApi();
-        if (remoteClasses && Array.isArray(remoteClasses)) {
-          targetClass = remoteClasses.find((c) => c.code.trim().toUpperCase() === cleanClass) || null;
-        }
-      } catch {}
-    }
-
-    // Class validation
-    if (classes.length > 0 || targetClass) {
-      if (!targetClass) {
-        const availableCodes = classes.map((c) => c.code).join(', ');
-        setError(`Mã lớp "${cleanClass}" không tồn tại trên hệ thống! Vui lòng nhập đúng mã lớp đã tạo${availableCodes ? ` (Gợi ý các lớp đang mở: ${availableCodes})` : ''}.`);
-        return;
-      }
-
-      if (!targetClass.isActive) {
-        setError(`Phòng thi của lớp ${targetClass.code} (${targetClass.name}) hiện đang ĐÓNG. Vui lòng chờ thầy cô mở phòng thi!`);
-        return;
-      }
-
-      if (targetClass.pinCode && cleanPin !== targetClass.pinCode.trim()) {
-        setError(`Mã PIN bài thi không chính xác cho lớp ${targetClass.code}! Vui lòng hỏi lại giáo viên bộ môn.`);
-        return;
-      }
-    } else {
-      // Legacy global PIN check
-      if (config.access_pin && cleanPin !== config.access_pin.trim()) {
-        setError('Mã PIN phòng thi không chính xác! Vui lòng hỏi giáo viên.');
-        return;
-      }
-    }
-
+    submitLockRef.current = true;
+    setIsStarting(true);
     setError(null);
-    onStartExam(cleanName, cleanClass, cleanPin, targetClass || undefined);
+
+    try {
+      // Always prefer fresh class data so a room opened/edited after this page loaded is recognised; fall back to cached copies
+      let targetClass: ClassRoomWithMeta | null = null;
+      try {
+        const remoteClasses = (await fetchClassesApi()) as ClassRoomWithMeta[] | null;
+        targetClass = remoteClasses?.find((c) => c.code.trim().toUpperCase() === cleanClass) || null;
+      } catch {}
+      if (!targetClass) targetClass = matchedClass;
+      if (!targetClass) {
+        const stored = getStoredClasses() as ClassRoomWithMeta[];
+        targetClass = stored.find((c) => c.code.trim().toUpperCase() === cleanClass) || null;
+      }
+
+      // Class validation (only check PIN locally when pinCode is actually present; otherwise let server verify)
+      if (classes.length > 0 || targetClass) {
+        if (!targetClass) {
+          const availableCodes = classes.map((c) => c.code).join(', ');
+          setError(`Mã lớp "${cleanClass}" không tồn tại trên hệ thống! Vui lòng nhập đúng mã lớp đã tạo${availableCodes ? ` (Gợi ý các lớp đang mở: ${availableCodes})` : ''}.`);
+          return;
+        }
+
+        if (!targetClass.isActive) {
+          setError(`Phòng thi của lớp ${targetClass.code} (${targetClass.name}) hiện đang ĐÓNG. Vui lòng chờ thầy cô mở phòng thi!`);
+          return;
+        }
+
+        if (typeof targetClass.pinCode === 'string' && targetClass.pinCode.trim().length > 0 && cleanPin !== targetClass.pinCode.trim()) {
+          setError(`Mã PIN bài thi không chính xác cho lớp ${targetClass.code}! Vui lòng hỏi lại giáo viên bộ môn.`);
+          return;
+        }
+      } else {
+        // Legacy global PIN check only when access_pin is present
+        if (typeof config.access_pin === 'string' && config.access_pin.trim().length > 0 && cleanPin !== config.access_pin.trim()) {
+          setError('Mã PIN phòng thi không chính xác! Vui lòng hỏi giáo viên.');
+          return;
+        }
+      }
+
+      const startError = await onStartExam(cleanName, cleanClass, cleanPin, targetClass || undefined);
+      if (typeof startError === 'string' && startError.trim()) {
+        setError(startError);
+      }
+    } finally {
+      submitLockRef.current = false;
+      setIsStarting(false);
+    }
   };
 
   return (
@@ -329,7 +343,12 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
                     <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                     <input
                       type="password"
-                      required
+                      required={
+                        matchedClass
+                          ? matchedClass.hasPin !== false &&
+                            (matchedClass.pinCode === undefined || matchedClass.pinCode.trim().length > 0)
+                          : Boolean(config.access_pin)
+                      }
                       value={pinInput}
                       onChange={(e) => {
                         setPinInput(e.target.value);
@@ -339,7 +358,7 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
                       className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm font-mono tracking-wider focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600"
                     />
                   </div>
-                  {matchedClass && pinInput && (
+                  {matchedClass && typeof matchedClass.pinCode === 'string' && matchedClass.pinCode.trim().length > 0 && pinInput && (
                     <p className="text-[11px] mt-1 font-medium">
                       {pinInput.trim() === matchedClass.pinCode.trim() ? (
                         <span className="text-emerald-600 flex items-center gap-1">
@@ -357,10 +376,20 @@ export const ExamLobby: React.FC<ExamLobbyProps> = ({
             <div className="mt-6 pt-4 border-t border-slate-100">
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 group cursor-pointer active:scale-[0.98]"
+                disabled={isStarting}
+                className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 group cursor-pointer active:scale-[0.98]"
               >
-                <span>Bắt đầu làm bài thi</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                {isStarting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Đang khởi tạo phòng thi...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Bắt đầu làm bài thi</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </button>
               <p className="text-center text-[11px] text-slate-500 mt-2">
                 Trình duyệt sẽ tự động kích hoạt chế độ toàn màn hình khi bắt đầu.

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { ExamConfig, Question, ClassRoom } from '../../types/exam';
 import {
   Sliders,
@@ -28,8 +28,8 @@ interface ExamConfigTabProps {
   config: ExamConfig;
   bank: Question[];
   classes?: ClassRoom[];
-  onSaveClass?: (classItem: ClassRoom) => void;
-  onSaveConfig: (config: ExamConfig) => void;
+  onSaveClass?: (classItem: ClassRoom) => Promise<boolean> | void;
+  onSaveConfig: (config: ExamConfig) => Promise<boolean> | void;
   onLaunchExamMode: () => void;
 }
 
@@ -82,6 +82,7 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
   const [applyToClassOption, setApplyToClassOption] = useState<string>('all');
   const [copiedLink, setCopiedLink] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   // PDF Exam States
   const [pdfAnswerText, setPdfAnswerText] = useState<string>(() => {
@@ -94,6 +95,23 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
     return '';
   });
   const [pdfQuestionCount, setPdfQuestionCount] = useState<number>(config.pdf_total_questions || 40);
+
+  // Sync form when full config reloads after teacher authentication
+  useEffect(() => {
+    setFormData(config);
+    setExamMode(config.exam_mode || 'bank');
+    if (config.pdf_answer_key) {
+      setPdfAnswerText(
+        Object.entries(config.pdf_answer_key)
+          .sort((a, b) => Number(a[0]) - Number(b[0]))
+          .map(([k, v]) => `${k}${v}`)
+          .join(' ')
+      );
+    }
+    if (config.pdf_total_questions) {
+      setPdfQuestionCount(config.pdf_total_questions);
+    }
+  }, [config]);
 
   // Base pool filtered by grade, subject, and term (used to compute available source tags)
   const termPool = useMemo(() => {
@@ -206,8 +224,9 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
     });
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaveError(null);
 
     if (examMode === 'pdf') {
       if (!formData.pdf_url) {
@@ -234,26 +253,34 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
       delete (updated as any).target_tag;
     }
 
-    onSaveConfig(updated);
+    const configSaved = await onSaveConfig(updated);
+    if (configSaved === false) {
+      setSaveError('Lưu cấu hình đề thi lên máy chủ thất bại! Vui lòng kiểm tra kết nối và thử lại.');
+      return;
+    }
 
+    let classSaveFailed = false;
     if (onSaveClass && classes && classes.length > 0) {
       if (applyToClassOption === 'all') {
-        classes.forEach((c) => {
-          onSaveClass({
-            ...c,
-            examTitle: `${updated.title} (${c.code})`,
-            examConfig: {
-              ...c.examConfig,
-              ...updated,
-              target_grade: c.grade || updated.target_grade,
-              target_subject: c.subject || updated.target_subject
-            }
-          });
-        });
+        const results = await Promise.all(
+          classes.map((c) =>
+            onSaveClass({
+              ...c,
+              examTitle: `${updated.title} (${c.code})`,
+              examConfig: {
+                ...c.examConfig,
+                ...updated,
+                target_grade: c.grade || updated.target_grade,
+                target_subject: c.subject || updated.target_subject
+              }
+            })
+          )
+        );
+        if (results.some((r) => r === false)) classSaveFailed = true;
       } else if (applyToClassOption !== 'global_only') {
         const target = classes.find((c) => c.code === applyToClassOption);
         if (target) {
-          onSaveClass({
+          const res = await onSaveClass({
             ...target,
             examTitle: `${updated.title} (${target.code})`,
             examConfig: {
@@ -263,8 +290,14 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
               target_subject: target.subject || updated.target_subject
             }
           });
+          if (res === false) classSaveFailed = true;
         }
       }
+    }
+
+    if (classSaveFailed) {
+      setSaveError('Đã lưu cấu hình chung nhưng đồng bộ sang lớp học thất bại!');
+      return;
     }
 
     setSaveSuccess(true);
@@ -930,6 +963,11 @@ export const ExamConfigTab: React.FC<ExamConfigTabProps> = ({
 
               {/* Submit Buttons */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                {saveError && (
+                  <span className="text-xs font-bold text-rose-600 animate-fadeIn">
+                    {saveError}
+                  </span>
+                )}
                 {saveSuccess && (
                   <span className="text-xs font-bold text-emerald-600 flex items-center gap-1 animate-fadeIn">
                     <Check className="w-4 h-4" /> Đã lưu cấu hình bài thi thành công!

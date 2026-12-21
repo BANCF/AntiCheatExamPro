@@ -1,16 +1,17 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import {
-  addSubmission,
-  getClasses,
-  getQuestionBank,
-  getExamConfig,
+  addSubmissionIfAbsent,
+  getExamAttemptStrict,
+  getClassesStrict,
+  getQuestionBankStrict,
+  getExamConfigStrict,
   deleteActiveStudentSession,
-  isStoragePersistent,
   parseJsonBody,
   sendJson,
+  sendApiError,
   handleCors
 } from '../_storage';
-import type { ClassRoom, SubmissionRecord, ExamConfig } from '../../src/types/exam';
+import type { ExamConfig, Question, StudentAnswers, SubmissionRecord, ViolationLog } from '../../src/types/exam';
 import { calculateExamScore } from '../../src/utils/randomEngine';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -30,147 +31,149 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       answers,
       status,
       violations_log,
-      submission_record,
-      submissionRecord,
-      record,
-      class_override
+      question_ids
     } = body;
 
-    const incomingRecord: SubmissionRecord | undefined = submission_record || submissionRecord || record;
-
-    if (!attempt_id && !incomingRecord?.attempt_id && !incomingRecord?.submission_id) {
-      return sendJson(res, 400, { error: 'Thiếu attempt_id hoặc submission record' });
+    const attemptId = typeof attempt_id === 'string' ? attempt_id.trim() : '';
+    if (!attemptId) {
+      return sendJson(res, 400, { error: 'Thiếu attempt_id' });
     }
 
-    const targetStudentClass = (student_class || incomingRecord?.student_class || '').trim();
-    const targetStudentName = (student_name || incomingRecord?.student_name || 'Học sinh').trim();
-    const targetAssignedCode = assigned_code || incomingRecord?.assigned_code || '101';
-    const targetAnswers = answers || incomingRecord?.student_answers || {};
+    const submissionId = `sub_${attemptId}`;
+    const safeAnswers: StudentAnswers =
+      answers && typeof answers === 'object' && !Array.isArray(answers) ? answers : {};
+    const safeViolations: ViolationLog[] = Array.isArray(violations_log) ? violations_log : [];
+    const bodyQuestionIds: string[] = Array.isArray(question_ids)
+      ? question_ids.map((id: unknown) => String(id)).filter(Boolean)
+      : [];
 
-    const [bank, config, classes] = await Promise.all([
-      getQuestionBank(),
-      getExamConfig(),
-      getClasses()
+    // Strict reads via strictRedis (A2, A3): never trust client score, always grade on server
+    const [attempt, bank] = await Promise.all([
+      getExamAttemptStrict(attemptId),
+      getQuestionBankStrict()
     ]);
-    const persistent = isStoragePersistent();
-    res.setHeader('X-Storage-Persistent', String(persistent));
 
-    let matchedClass = classes.find(
-      (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
-    );
+    const submitTime = new Date().toISOString();
+    let effectiveConfig: ExamConfig;
+    let questionIds: string[];
+    let examId: string;
+    let examTitle: string;
+    let startTime: string;
+    let targetStudentName: string;
+    let targetStudentClass: string;
+    let targetAssignedCode: string;
 
-    if (
-      !matchedClass &&
-      !persistent &&
-      class_override &&
-      typeof class_override === 'object' &&
-      String(class_override.code || '').trim().toUpperCase() === targetStudentClass.toUpperCase()
-    ) {
-      matchedClass = class_override as ClassRoom;
-    }
-
-    const effectiveConfig: ExamConfig = matchedClass?.examConfig
-      ? {
-          ...config,
-          ...matchedClass.examConfig,
-          title: matchedClass.examTitle || config.title,
-          duration_minutes: matchedClass.examConfig.duration_minutes || config.duration_minutes
-        }
-      : {
-          ...config,
-          title: matchedClass?.examTitle || config.title
-        };
-
-    const examId = matchedClass?.id || config.exam_id;
-    const examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
-
-    let finalRecord: SubmissionRecord;
-
-    if (
-      incomingRecord &&
-      incomingRecord.submission_id &&
-      typeof incomingRecord.calculated_score === 'number' &&
-      incomingRecord.calculated_score > 0 &&
-      effectiveConfig.exam_mode !== 'pdf'
-    ) {
-      // Client has already computed accurate score based on picked randomized variant
-      finalRecord = {
-        ...incomingRecord,
-        exam_id: incomingRecord.exam_id || examId,
-        exam_title: incomingRecord.exam_title || examTitle,
-        correct_answers_count: incomingRecord.correct_answers_count ?? incomingRecord.correct_points_earned,
-        per_question_scores: incomingRecord.per_question_scores || {},
-        per_question_max_points: incomingRecord.per_question_max_points || {}
-      };
+    if (attempt) {
+      effectiveConfig = attempt.config;
+      questionIds =
+        Array.isArray(attempt.questionIds) && attempt.questionIds.length > 0
+          ? attempt.questionIds.map(String)
+          : bodyQuestionIds;
+      examId = attempt.examId;
+      examTitle = attempt.examTitle;
+      startTime = attempt.startTime || submitTime;
+      targetStudentName = (attempt.studentName || student_name || 'Học sinh').trim();
+      targetStudentClass = (attempt.studentClass || student_class || 'Lớp').trim();
+      targetAssignedCode = attempt.assignedCode || assigned_code || '101';
     } else {
-      // Calculate / validate score on server using effectiveConfig (handles class PDF answer key & Bank)
-      const scoreRes = calculateExamScore(targetAnswers, bank, effectiveConfig);
-      const calculatedScore = scoreRes.calculatedScore;
-      const earnedPoints = scoreRes.earnedPoints;
-      const totalPossiblePoints = scoreRes.totalPossiblePoints;
-      const totalQ = scoreRes.totalQuestions || (incomingRecord?.total_questions) || Object.keys(targetAnswers).length || 10;
+      const [config, classes] = await Promise.all([
+        getExamConfigStrict(),
+        getClassesStrict()
+      ]);
 
-      const submitTime = incomingRecord?.submit_time || new Date().toISOString();
-      const startTime = incomingRecord?.start_time || submitTime;
+      targetStudentClass = (student_class || '').trim();
+      targetStudentName = (student_name || 'Học sinh').trim();
+      targetAssignedCode = assigned_code || '101';
 
-      if (incomingRecord && incomingRecord.submission_id) {
-        finalRecord = {
-          ...incomingRecord,
-          exam_id: examId,
-          exam_title: examTitle,
-          calculated_score: calculatedScore,
-          correct_points_earned: earnedPoints,
-          max_possible_points: totalPossiblePoints,
-          total_questions: totalQ,
-          correct_answers_count: scoreRes.correctAnswersCount,
-          per_question_scores: scoreRes.perQuestionScores,
-          per_question_max_points: scoreRes.perQuestionMaxPoints
-        };
-      } else {
-        finalRecord = {
-          submission_id: `sub_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
-          exam_id: examId,
-          exam_title: examTitle,
-          student_name: targetStudentName,
-          student_class: targetStudentClass || 'Lớp',
-          assigned_code: targetAssignedCode,
-          start_time: startTime,
-          submit_time: submitTime,
-          status: status === 'FORCE_SUBMITTED' || incomingRecord?.status === 'FORCE_SUBMITTED' ? 'FORCE_SUBMITTED' : 'SUBMITTED',
-          violation_count: (violations_log || incomingRecord?.violations_log || []).length,
-          violations_log: violations_log || incomingRecord?.violations_log || [],
-          student_answers: targetAnswers,
-          calculated_score: calculatedScore,
-          total_questions: totalQ,
-          correct_points_earned: earnedPoints,
-          max_possible_points: totalPossiblePoints,
-          correct_answers_count: scoreRes.correctAnswersCount,
-          per_question_scores: scoreRes.perQuestionScores,
-          per_question_max_points: scoreRes.perQuestionMaxPoints
-        };
+      const matchedClass = classes.find(
+        (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
+      );
+      const classCfg = matchedClass?.examConfig || {};
+      const effectiveTotal = classCfg.total_questions_to_pick ?? config.total_questions_to_pick ?? 10;
+
+      let effectiveDist = classCfg.distribution;
+      if (!effectiveDist && effectiveTotal) {
+        const tf = Math.max(0, Math.min(6, Math.round(effectiveTotal * 0.2)));
+        const sc = effectiveTotal - tf;
+        effectiveDist = { single_choice: sc, true_false: tf };
       }
+
+      effectiveConfig = {
+        ...config,
+        ...classCfg,
+        title: matchedClass?.examTitle || config.title,
+        duration_minutes: classCfg.duration_minutes || config.duration_minutes,
+        total_questions_to_pick: effectiveTotal,
+        distribution: effectiveDist || config.distribution
+      };
+
+      questionIds = bodyQuestionIds;
+      examId = matchedClass?.id || config.exam_id || 'exam_default';
+      examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
+      startTime = submitTime;
     }
 
-    // Persist to Upstash Redis / Memory
-    await addSubmission(finalRecord);
+    // Grade strictly on server using original questions from bank or PDF answer key (A3)
+    let questionsForGrading: Question[] = [];
+    if (effectiveConfig.exam_mode !== 'pdf') {
+      const bankMap = new Map(bank.map((q) => [q.id, q]));
+      const resolvedQuestions = questionIds
+        .map((id) => bankMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+      questionsForGrading = resolvedQuestions.length > 0 ? resolvedQuestions : bank;
+    }
 
-    // Clean up active session for this student
-    if (finalRecord.student_class && finalRecord.student_name) {
-      await deleteActiveStudentSession(finalRecord.student_class, finalRecord.student_name);
+    const scoreRes = calculateExamScore(safeAnswers, questionsForGrading, effectiveConfig);
+
+    const finalRecord: SubmissionRecord = {
+      submission_id: submissionId,
+      attempt_id: attemptId,
+      ...(questionIds.length > 0 ? { question_ids: questionIds } : {}),
+      exam_id: examId,
+      exam_title: examTitle,
+      student_name: targetStudentName,
+      student_class: targetStudentClass || 'Lớp',
+      assigned_code: targetAssignedCode,
+      start_time: startTime,
+      submit_time: submitTime,
+      status: status === 'FORCE_SUBMITTED' ? 'FORCE_SUBMITTED' : 'SUBMITTED',
+      violation_count: safeViolations.length,
+      violations_log: safeViolations,
+      student_answers: safeAnswers,
+      calculated_score: scoreRes.calculatedScore,
+      total_questions: scoreRes.totalQuestions,
+      correct_points_earned: scoreRes.earnedPoints,
+      max_possible_points: scoreRes.totalPossiblePoints,
+      correct_answers_count: scoreRes.correctAnswersCount,
+      per_question_scores: scoreRes.perQuestionScores,
+      per_question_max_points: scoreRes.perQuestionMaxPoints
+    };
+
+    // Atomic idempotent write via HSETNX on exam:submissions:h (A1, A2) - first submission wins
+    const { submission: savedRecord } = await addSubmissionIfAbsent(finalRecord);
+    res.setHeader('X-Storage-Persistent', 'true');
+
+    // Best-effort cleanup of active session after durable write succeeded
+    if (savedRecord.student_class && savedRecord.student_name) {
+      try {
+        await deleteActiveStudentSession(savedRecord.student_class, savedRecord.student_name);
+      } catch {
+        // Non-fatal: submission is already durably stored
+      }
     }
 
     // Return receipt without answers/score for student privacy
     return sendJson(res, 200, {
       success: true,
-      submission_id: finalRecord.submission_id,
-      student_name: finalRecord.student_name,
-      student_class: finalRecord.student_class,
-      assigned_code: finalRecord.assigned_code,
-      submit_time: finalRecord.submit_time,
-      status: finalRecord.status
+      submission_id: savedRecord.submission_id,
+      student_name: savedRecord.student_name,
+      student_class: savedRecord.student_class,
+      assigned_code: savedRecord.assigned_code,
+      submit_time: savedRecord.submit_time,
+      status: savedRecord.status
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error submitting exam on Vercel Function:', err);
-    return sendJson(res, 500, { error: 'Lỗi máy chủ khi nộp bài: ' + (err?.message || err) });
+    return sendApiError(res, err, 'Lỗi máy chủ khi nộp bài');
   }
 }

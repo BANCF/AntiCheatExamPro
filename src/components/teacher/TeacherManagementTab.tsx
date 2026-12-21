@@ -51,11 +51,21 @@ export const TeacherManagementTab: React.FC<TeacherManagementTabProps> = ({
   const [formSubject, setFormSubject] = useState('Toán học');
   const [formClasses, setFormClasses] = useState('10A1, 10A2');
 
+  const showToast = (type: 'success' | 'error', message: string) => {
+    setNotification({ type, message });
+    setTimeout(() => setNotification(null), 4000);
+  };
+
   const loadTeachers = async () => {
     setIsLoading(true);
     const data = await fetchTeachersApi();
     if (data) {
       setTeachers(data);
+      saveStoredTeachers(data);
+    } else {
+      const cached = getStoredTeachers();
+      setTeachers(cached);
+      showToast('error', 'Không thể tải danh sách giáo viên từ máy chủ.');
     }
     setIsLoading(false);
   };
@@ -63,11 +73,6 @@ export const TeacherManagementTab: React.FC<TeacherManagementTabProps> = ({
   useEffect(() => {
     loadTeachers();
   }, []);
-
-  const showToast = (type: 'success' | 'error', message: string) => {
-    setNotification({ type, message });
-    setTimeout(() => setNotification(null), 4000);
-  };
 
   const handleOpenAdd = () => {
     setEditingTeacher(null);
@@ -111,26 +116,11 @@ export const TeacherManagementTab: React.FC<TeacherManagementTabProps> = ({
         .filter(Boolean)
     };
 
-    const ok = await saveTeacherApi(payload);
-    
-    // Always sync with localStorage
-    const localList = getStoredTeachers();
-    const existingIdx = localList.findIndex((t) => (payload.id && t.id === payload.id) || t.username.toLowerCase() === payload.username!.toLowerCase());
-    const fullTeacher: TeacherAccount = {
-      id: payload.id || (existingIdx >= 0 ? localList[existingIdx].id : `tc_${Date.now()}`),
-      username: payload.username!,
-      password: payload.password!,
-      fullName: payload.fullName!,
-      role: payload.role as any,
-      subject: payload.subject!,
-      assignedClasses: payload.assignedClasses
-    };
-    if (existingIdx >= 0) {
-      localList[existingIdx] = fullTeacher;
-    } else {
-      localList.push(fullTeacher);
+    const res = await saveTeacherApi(payload);
+    if (!res.ok) {
+      showToast('error', res.error || 'Lưu tài khoản giáo viên lên máy chủ thất bại!');
+      return;
     }
-    saveStoredTeachers(localList);
 
     showToast('success', `Đã lưu tài khoản giáo viên: ${payload.fullName}`);
     setIsAddModalOpen(false);
@@ -141,9 +131,11 @@ export const TeacherManagementTab: React.FC<TeacherManagementTabProps> = ({
     if (!window.confirm(`Bạn có chắc muốn xóa tài khoản của giáo viên "${name}"?`)) {
       return;
     }
-    await deleteTeacherApi(id);
-    const localList = getStoredTeachers().filter((t) => t.id !== id);
-    saveStoredTeachers(localList);
+    const res = await deleteTeacherApi(id);
+    if (!res.ok) {
+      showToast('error', res.error || 'Xóa tài khoản giáo viên thất bại!');
+      return;
+    }
 
     showToast('success', `Đã xóa tài khoản: ${name}`);
     loadTeachers();

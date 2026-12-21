@@ -1,16 +1,19 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import {
-  getClasses,
-  getQuestionBank,
-  getExamConfig,
-  getActiveStudentSession,
+  getClassesStrict,
+  getQuestionBankStrict,
+  getExamConfigStrict,
+  getActiveStudentSessionStrict,
   saveActiveStudentSession,
+  getExamAttemptStrict,
+  saveExamAttempt,
   isStoragePersistent,
   parseJsonBody,
   sendJson,
+  sendApiError,
   handleCors
 } from '../_storage';
-import type { ClassRoom, ExamConfig, SanitizedQuestion } from '../../src/types/exam';
+import type { ExamConfig, SanitizedQuestion } from '../../src/types/exam';
 import { generateAllExamVariants } from '../../src/utils/randomEngine';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -22,7 +25,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   try {
     const body = await parseJsonBody(req);
-    const { student_name, student_class, pin, forceNew, class_override } = body;
+    const { student_name, student_class, pin, forceNew } = body;
 
     if (!student_name?.trim() || !student_class?.trim()) {
       return sendJson(res, 400, { error: 'Vui lòng cung cấp Họ tên và Mã lớp học' });
@@ -30,28 +33,19 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const normClass = student_class.trim().toUpperCase();
     const normName = student_name.trim();
+
+    // Strict reads (A2): if Redis is unavailable, fail fast with 503 STORAGE_DOWN
     const [classes, config, bank] = await Promise.all([
-      getClasses(),
-      getExamConfig(),
-      getQuestionBank()
+      getClassesStrict(),
+      getExamConfigStrict(),
+      getQuestionBankStrict()
     ]);
     const persistent = isStoragePersistent();
     res.setHeader('X-Storage-Persistent', String(persistent));
 
-    let matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
+    const matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
 
-    // Fallback ONLY when Redis is unavailable/non-persistent: trust client's class_override for the same class code
-    if (
-      !matchedClass &&
-      !persistent &&
-      class_override &&
-      typeof class_override === 'object' &&
-      String(class_override.code || '').trim().toUpperCase() === normClass
-    ) {
-      matchedClass = class_override as ClassRoom;
-    }
-
-    if (classes.length > 0 || matchedClass) {
+    if (classes.length > 0) {
       if (!matchedClass) {
         return sendJson(res, 404, {
           error: `Mã lớp "${student_class}" không tồn tại trên hệ thống! Vui lòng nhập đúng mã lớp đã được giáo viên tạo.`,
@@ -79,7 +73,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     const classCfg = matchedClass?.examConfig || {};
     const effectiveTotal = classCfg.total_questions_to_pick ?? config.total_questions_to_pick ?? 10;
-    
+
     let effectiveDist = classCfg.distribution;
     if (!effectiveDist && effectiveTotal) {
       const tf = Math.max(0, Math.min(6, Math.round(effectiveTotal * 0.2)));
@@ -96,16 +90,39 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       distribution: effectiveDist || config.distribution
     };
 
+    const examId = matchedClass?.id || config.exam_id || 'exam_default';
+    const examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
+
     const expectedQCount = effectiveConfig.exam_mode === 'pdf'
       ? (effectiveConfig.pdf_total_questions || (effectiveConfig.pdf_answer_key ? Object.keys(effectiveConfig.pdf_answer_key).length : 40))
       : effectiveTotal;
 
     // Check for existing active session for reconnect (if not forceNew)
     if (!forceNew) {
-      const existingSession = await getActiveStudentSession(normClass, normName);
+      const existingSession = await getActiveStudentSessionStrict(normClass, normName);
       if (existingSession) {
         const elapsedSec = Math.floor((Date.now() - new Date(existingSession.startTime).getTime()) / 1000);
         if (elapsedSec < existingSession.durationSeconds + 300 && existingSession.totalQuestions === expectedQCount) {
+          // Ensure attempt record exists for server-side grading (A3)
+          const existingAttempt = await getExamAttemptStrict(existingSession.attemptId);
+          if (!existingAttempt) {
+            const questionIds = Array.isArray(existingSession.sanitizedQuestions)
+              ? existingSession.sanitizedQuestions.map((q: any) => String(q.id))
+              : [];
+            await saveExamAttempt({
+              attemptId: existingSession.attemptId,
+              studentName: existingSession.studentName,
+              studentClass: existingSession.studentClass,
+              assignedCode: existingSession.assignedCode,
+              questionIds,
+              config: effectiveConfig,
+              examId,
+              examTitle,
+              startTime: existingSession.startTime,
+              durationSeconds: existingSession.durationSeconds
+            });
+          }
+
           const remainingSeconds = Math.max(10, existingSession.durationSeconds - elapsedSec);
           return sendJson(res, 200, {
             attemptId: existingSession.attemptId,
@@ -115,6 +132,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
             remainingSeconds,
             startTime: existingSession.startTime,
             isReconnected: true,
+            persistent,
             classInfo: matchedClass
               ? {
                   code: matchedClass.code,
@@ -135,6 +153,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     let assignedCode = '101';
     let seed = 2026;
     let sanitizedQuestions: SanitizedQuestion[] = [];
+    let questionIds: string[] = [];
 
     if (effectiveConfig.exam_mode === 'pdf') {
       const totalQ = expectedQCount;
@@ -151,15 +170,30 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           { id: 'D', text: 'D' }
         ]
       }));
+      questionIds = sanitizedQuestions.map((q) => q.id);
     } else {
       const variants = generateAllExamVariants(bank, effectiveConfig);
       const pickedVariant = variants[Math.floor(Math.random() * variants.length)];
       assignedCode = pickedVariant.assignedCode;
       sanitizedQuestions = pickedVariant.sanitizedQuestions;
       seed = pickedVariant.seed;
+      questionIds = pickedVariant.pickedOriginalQuestions.map((q) => q.id);
     }
 
-    // Persist active session in Redis/Memory for seamless reconnect
+    // Persist attempt record (TTL 7 days, pdf_url stripped) and active session via strictRedis (A2, A3)
+    await saveExamAttempt({
+      attemptId,
+      studentName: normName,
+      studentClass: normClass,
+      assignedCode,
+      questionIds,
+      config: effectiveConfig,
+      examId,
+      examTitle,
+      startTime,
+      durationSeconds
+    });
+
     await saveActiveStudentSession({
       attemptId,
       studentName: normName,
@@ -180,7 +214,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       remainingSeconds: durationSeconds,
       startTime,
       isReconnected: false,
-      persistent,
+      persistent: true,
       classInfo: matchedClass
         ? {
             code: matchedClass.code,
@@ -190,8 +224,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           }
         : undefined
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error starting exam on Vercel Function:', err);
-    return sendJson(res, 500, { error: 'Lỗi máy chủ khi bắt đầu bài thi: ' + (err?.message || err) });
+    return sendApiError(res, err, 'Lỗi máy chủ khi bắt đầu bài thi');
   }
 }

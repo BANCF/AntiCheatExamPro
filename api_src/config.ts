@@ -1,5 +1,15 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getExamConfig, saveExamConfig, parseJsonBody, sendJson, handleCors } from './_storage';
+import {
+  getExamConfig,
+  getExamConfigStrict,
+  saveExamConfig,
+  parseJsonBody,
+  sendJson,
+  sendApiError,
+  handleCors
+} from './_storage';
+import { getTeacherAuth, sanitizePublicConfig } from './_auth';
+import type { ExamConfig } from '../src/types/exam';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   try {
@@ -9,21 +19,42 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
     if (method === 'GET') {
       const config = await getExamConfig();
-      return sendJson(res, 200, config);
+      const auth = getTeacherAuth(req);
+      if (auth) {
+        return sendJson(res, 200, config);
+      }
+      return sendJson(res, 200, sanitizePublicConfig(config));
     }
 
     if (method === 'POST') {
-      const body = await parseJsonBody(req);
-      if (body && body.title) {
-        await saveExamConfig(body);
-        return sendJson(res, 200, { success: true, config: body });
+      const auth = getTeacherAuth(req);
+      if (!auth) {
+        return sendJson(res, 401, { error: 'Chưa đăng nhập hoặc phiên giáo viên đã hết hạn.' });
       }
-      return sendJson(res, 400, { error: 'Invalid config payload' });
+
+      const body = await parseJsonBody(req);
+      if (!body || !body.title) {
+        return sendJson(res, 400, { error: 'Invalid config payload' });
+      }
+
+      // Strict read before write + preserve secret fields when undefined in body (A2, A6)
+      const existing = await getExamConfigStrict();
+      const mergedConfig: ExamConfig = {
+        ...body,
+        teacher_password:
+          body.teacher_password !== undefined ? body.teacher_password : existing.teacher_password,
+        access_pin: body.access_pin !== undefined ? body.access_pin : existing.access_pin,
+        pdf_answer_key:
+          body.pdf_answer_key !== undefined ? body.pdf_answer_key : existing.pdf_answer_key
+      };
+
+      await saveExamConfig(mergedConfig);
+      return sendJson(res, 200, { success: true, config: mergedConfig });
     }
 
     return sendJson(res, 405, { error: 'Method Not Allowed' });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('API Error in /api/config:', err);
-    return sendJson(res, 500, { error: err?.message || 'Internal Server Error' });
+    return sendApiError(res, err);
   }
 }

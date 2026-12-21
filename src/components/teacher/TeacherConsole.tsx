@@ -35,10 +35,10 @@ interface TeacherConsoleProps {
   submissions: SubmissionRecord[];
   classes: ClassRoom[];
   currentTeacher?: TeacherAccount | null;
-  onUpdateBank: (bank: Question[]) => void;
-  onUpdateConfig: (config: ExamConfig) => void;
-  onSaveClass: (classItem: ClassRoom) => void;
-  onDeleteClass: (classId: string, classCode?: string) => void;
+  onUpdateBank: (bank: Question[]) => Promise<boolean> | void;
+  onUpdateConfig: (config: ExamConfig) => Promise<boolean> | void;
+  onSaveClass: (classItem: ClassRoom) => Promise<boolean> | void;
+  onDeleteClass: (classId: string, classCode?: string) => Promise<boolean> | void;
   onClearSubmissions: () => void;
   onDeleteSubmission?: (id: string) => void;
   onDeduplicateSubmissions?: () => void;
@@ -74,7 +74,11 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
     let active = true;
     fetchHealthApi().then((h) => {
       if (!active || !h) return;
-      setCloudStatus({ connected: Boolean(h.redis_connected), error: h.redis_error });
+      if (typeof h.redis_connected === 'boolean') {
+        setCloudStatus({ connected: h.redis_connected, error: h.redis_error });
+      } else {
+        setCloudStatus(null);
+      }
     });
     return () => {
       active = false;
@@ -135,17 +139,17 @@ export const TeacherConsole: React.FC<TeacherConsoleProps> = ({
         </div>
       </div>
 
-      {/* Cloud Redis Warning Banner (shown only when Redis is actually disconnected) */}
+      {/* Cloud Redis Warning Banner (shown only when health reports redis_connected === false) */}
       {cloudStatus && !cloudStatus.connected && (
-        <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-start gap-2.5 shadow-2xs">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <div className="space-y-0.5">
-            <div className="font-bold">
-              Cảnh báo: Chưa kết nối được Cloud Redis trên máy chủ (đang chạy tạm trên trình duyệt này)
+        <div role="alert" className="p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-rose-950 text-xs flex items-start gap-3 shadow-sm">
+          <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <div className="font-black text-sm text-rose-700">
+              KHÔNG ĐƯỢC TỔ CHỨC THI: bài nộp sẽ không lưu được
             </div>
-            <div className="text-amber-900/90">
-              Thay đổi lớp học/điểm hiện chỉ lưu cục bộ trên máy này và có thể chưa đồng bộ sang máy học sinh khác.
-              {cloudStatus.error ? ` Chi tiết: ${cloudStatus.error}` : ''} — Vui lòng kiểm tra biến môi trường Upstash Redis trên Vercel.
+            <div className="text-rose-900/90">
+              Máy chủ chưa kết nối được Cloud Redis. Học sinh sẽ không thể lưu bài làm an toàn lên hệ thống.
+              {cloudStatus.error ? ` Chi tiết: ${cloudStatus.error}` : ''} — Vui lòng kiểm tra cấu hình Upstash Redis trên máy chủ trước khi tổ chức thi.
             </div>
           </div>
         </div>

@@ -1,18 +1,140 @@
-import { Question, ExamConfig, SubmissionRecord, SanitizedQuestion, StudentAnswers, ViolationLog, SubmissionStatus, TeacherAccount, ClassRoom } from '../types/exam';
-import { getStoredTeachers, getStoredExamConfig } from '../utils/storage';
+import {
+  Question,
+  ExamConfig,
+  SubmissionRecord,
+  SanitizedQuestion,
+  StudentAnswers,
+  ViolationLog,
+  SubmissionStatus,
+  TeacherAccount,
+  ClassRoom
+} from '../types/exam';
 
 const API_BASE =
   import.meta.env.VITE_API_URL
     ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api`
     : '/api';
 
-async function safeJsonFetch<T>(url: string, options?: RequestInit): Promise<T | null> {
+const DEFAULT_TIMEOUT_MS = 15000;
+export const TEACHER_TOKEN_KEY = 'anticheat_teacher_token';
+
+export interface ApiMutationResult {
+  ok: boolean;
+  status?: number;
+  error?: string;
+  unauthorized?: boolean;
+}
+
+export interface SubmitExamApiResult {
+  ok: boolean;
+  status: number;
+  fatal?: boolean;
+  error?: string;
+  code?: string;
+  data?: {
+    success: boolean;
+    submission_id: string;
+    student_name?: string;
+    student_class?: string;
+    assigned_code?: string;
+    submit_time?: string;
+    status?: SubmissionStatus;
+  };
+}
+
+let onUnauthorizedHandler: (() => void) | null = null;
+
+export function setOnUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorizedHandler = handler;
+}
+
+export function getTeacherToken(): string | null {
   try {
-    const res = await fetch(url, { cache: 'no-store', ...options });
+    return sessionStorage.getItem(TEACHER_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setTeacherToken(token: string): void {
+  try {
+    sessionStorage.setItem(TEACHER_TOKEN_KEY, token);
+  } catch {}
+}
+
+export function clearTeacherToken(): void {
+  try {
+    sessionStorage.removeItem(TEACHER_TOKEN_KEY);
+  } catch {}
+}
+
+function authHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const token = getTeacherToken();
+  if (token) {
+    return {
+      ...extra,
+      Authorization: `Bearer ${token}`
+    };
+  }
+  return { ...extra };
+}
+
+function handleUnauthorizedResponse(res: Response): boolean {
+  if (res.status === 401) {
+    clearTeacherToken();
+    if (onUnauthorizedHandler) {
+      onUnauthorizedHandler();
+    }
+    return true;
+  }
+  return false;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit = {},
+  timeoutMs: number = DEFAULT_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      cache: 'no-store',
+      ...options,
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function parseErrorFromResponse(res: Response, fallback: string): Promise<string> {
+  try {
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const data = await res.json();
+      if (data && typeof data.error === 'string' && data.error.trim()) {
+        return data.error;
+      }
+    }
+  } catch {}
+  return fallback;
+}
+
+async function safeJsonFetch<T>(
+  url: string,
+  options?: RequestInit,
+  requireAuth: boolean = false
+): Promise<T | null> {
+  try {
+    const headers = authHeaders((options?.headers as Record<string, string>) || {});
+    const res = await fetchWithTimeout(url, { ...options, headers });
+    if (requireAuth && handleUnauthorizedResponse(res)) {
+      return null;
+    }
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) {
-      // Vercel SPA rewrite returns index.html (text/html) instead of API response
       return null;
     }
     return await res.json();
@@ -22,86 +144,153 @@ async function safeJsonFetch<T>(url: string, options?: RequestInit): Promise<T |
 }
 
 export async function fetchQuestionBank(): Promise<Question[] | null> {
-  return safeJsonFetch<Question[]>(`${API_BASE}/bank`);
+  return safeJsonFetch<Question[]>(`${API_BASE}/bank`, undefined, true);
 }
 
-export async function saveQuestionBankApi(bank: Question[]): Promise<boolean> {
+export async function saveQuestionBankApi(bank: Question[]): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/bank`, {
+    const res = await fetchWithTimeout(`${API_BASE}/bank`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(bank)
     });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Lưu ngân hàng câu hỏi thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
     console.warn('API saveQuestionBankApi failed:', err);
-    return false;
+    return { ok: false, error: 'Không thể kết nối máy chủ để lưu ngân hàng câu hỏi.' };
   }
 }
 
 export async function fetchExamConfig(): Promise<ExamConfig | null> {
-  return safeJsonFetch<ExamConfig>(`${API_BASE}/config`);
+  return safeJsonFetch<ExamConfig>(`${API_BASE}/config`, undefined, false);
 }
 
-export async function saveExamConfigApi(config: ExamConfig): Promise<boolean> {
+export async function saveExamConfigApi(config: ExamConfig): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/config`, {
+    const res = await fetchWithTimeout(`${API_BASE}/config`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(config)
     });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Lưu cấu hình đề thi thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
     console.warn('API saveExamConfigApi failed:', err);
-    return false;
+    return { ok: false, error: 'Không thể kết nối máy chủ để lưu cấu hình đề thi.' };
   }
 }
 
 export async function fetchSubmissionsApi(): Promise<SubmissionRecord[] | null> {
-  return safeJsonFetch<SubmissionRecord[]>(`${API_BASE}/submissions`);
+  return safeJsonFetch<SubmissionRecord[]>(`${API_BASE}/submissions`, undefined, true);
 }
 
-export async function clearSubmissionsApi(): Promise<boolean> {
+export async function saveSubmissionRecordApi(record: SubmissionRecord): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/submissions`, { method: 'DELETE' });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    const res = await fetchWithTimeout(`${API_BASE}/submissions`, {
+      method: 'POST',
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(record)
+    });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Cập nhật bài nộp thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
+  } catch (err) {
+    console.warn('API saveSubmissionRecordApi failed:', err);
+    return { ok: false, error: 'Không thể kết nối máy chủ để lưu bài chấm lại.' };
+  }
+}
+
+export async function clearSubmissionsApi(): Promise<ApiMutationResult> {
+  try {
+    const res = await fetchWithTimeout(`${API_BASE}/submissions`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Xóa bảng điểm thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
     console.warn('API clearSubmissionsApi failed:', err);
-    return false;
+    return { ok: false, error: 'Không thể kết nối máy chủ để xóa bảng điểm.' };
   }
 }
 
-export async function deleteSubmissionApi(id: string): Promise<boolean> {
+export async function deleteSubmissionApi(id: string): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/submissions/${id}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
-    return res.ok;
+    const res = await fetchWithTimeout(`${API_BASE}/submissions/${encodeURIComponent(id)}?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    if (!res.ok) {
+      const error = await parseErrorFromResponse(res, `Xóa bài nộp thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
     console.warn('API deleteSubmissionApi failed:', err);
-    return false;
+    return { ok: false, error: 'Không thể kết nối máy chủ để xóa bài nộp.' };
   }
 }
 
-export async function deduplicateSubmissionsApi(): Promise<number> {
+export async function deduplicateSubmissionsApi(): Promise<{ ok: boolean; removedCount: number; error?: string }> {
   try {
-    const res = await fetch(`${API_BASE}/submissions/deduplicate`, { method: 'POST' });
+    const res = await fetchWithTimeout(`${API_BASE}/submissions/deduplicate`, {
+      method: 'POST',
+      headers: authHeaders()
+    });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, removedCount: 0, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
     if (res.ok) {
       const data = await res.json();
-      return data?.removedCount || 0;
+      return { ok: true, removedCount: data?.removedCount || 0 };
     }
+    const error = await parseErrorFromResponse(res, `Lọc bài trùng thất bại (HTTP ${res.status})`);
+    return { ok: false, removedCount: 0, error };
   } catch (err) {
     console.warn('API deduplicateSubmissionsApi failed:', err);
+    return { ok: false, removedCount: 0, error: 'Không thể kết nối máy chủ để lọc bài trùng.' };
   }
-  return 0;
 }
 
 export async function fetchHealthApi(): Promise<{
   status: string;
-  redis_connected: boolean;
+  redis_connected?: boolean;
   redis_env_present?: boolean;
   redis_error?: string | null;
   redis_latency_ms?: number;
 } | null> {
-  return safeJsonFetch(`${API_BASE}/health`);
+  return safeJsonFetch(`${API_BASE}/health`, undefined, false);
 }
 
 export async function startStudentExamApi(params: {
@@ -109,35 +298,39 @@ export async function startStudentExamApi(params: {
   studentClass: string;
   pin?: string;
   forceNew?: boolean;
-  classOverride?: ClassRoom;
 }): Promise<{
-  attemptId: string;
-  assignedCode: string;
+  attemptId?: string;
+  assignedCode?: string;
   seed?: number;
-  sanitizedQuestions: SanitizedQuestion[];
-  durationSeconds: number;
+  sanitizedQuestions?: SanitizedQuestion[];
+  durationSeconds?: number;
   remainingSeconds?: number;
-  startTime: string;
+  startTime?: string;
   isReconnected?: boolean;
   persistent?: boolean;
   classInfo?: { code: string; name: string; subject: string; examTitle?: string };
   error?: string;
-} | null> {
+  code?: string;
+  status?: number;
+}> {
   try {
-    const res = await fetch(`${API_BASE}/exam/start`, {
+    const res = await fetchWithTimeout(`${API_BASE}/exam/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store',
       body: JSON.stringify({
         student_name: params.studentName,
         student_class: params.studentClass,
         pin: params.pin,
-        forceNew: params.forceNew,
-        class_override: params.classOverride
+        forceNew: params.forceNew
       })
     });
     const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) return null;
+    if (!contentType.includes('application/json')) {
+      return {
+        error: 'Máy chủ phòng thi không phản hồi hợp lệ. Vui lòng thử lại sau giây lát.',
+        status: res.status
+      };
+    }
     const data = await res.json();
     const headerPersistent = res.headers.get('x-storage-persistent');
     const persistent =
@@ -146,14 +339,27 @@ export async function startStudentExamApi(params: {
         : headerPersistent !== null
           ? headerPersistent !== 'false'
           : undefined;
+
     if (!res.ok) {
-      return { error: data?.error || 'Không thể bắt đầu bài thi', persistent } as any;
+      return {
+        error:
+          data?.error ||
+          (res.status === 503
+            ? 'Hệ thống lưu trữ đang bận hoặc gặp sự cố. Vui lòng báo giáo viên và thử lại.'
+            : 'Không thể bắt đầu bài thi. Vui lòng kiểm tra thông tin và thử lại.'),
+        code: data?.code,
+        status: res.status,
+        persistent
+      };
     }
-    return { ...data, persistent };
+    return { ...data, persistent, status: res.status };
   } catch (err) {
-    console.warn('API startStudentExamApi failed, will fallback to local:', err);
+    console.warn('API startStudentExamApi failed:', err);
+    return {
+      error: 'Không thể kết nối đến máy chủ phòng thi (hết thời gian chờ hoặc mất mạng). Vui lòng kiểm tra kết nối và thử lại.',
+      status: 0
+    };
   }
-  return null;
 }
 
 export async function submitStudentExamApi(params: {
@@ -164,22 +370,12 @@ export async function submitStudentExamApi(params: {
   answers: StudentAnswers;
   status: SubmissionStatus;
   violationsLog: ViolationLog[];
-  submissionRecord?: SubmissionRecord;
-  classOverride?: ClassRoom;
-}): Promise<{
-  success: boolean;
-  submission_id: string;
-  student_name: string;
-  student_class: string;
-  assigned_code: string;
-  submit_time: string;
-  status: SubmissionStatus;
-} | null> {
+  questionIds: string[];
+}): Promise<SubmitExamApiResult> {
   try {
-    const res = await fetch(`${API_BASE}/exam/submit`, {
+    const res = await fetchWithTimeout(`${API_BASE}/exam/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store',
       body: JSON.stringify({
         attempt_id: params.attemptId,
         student_name: params.studentName,
@@ -188,28 +384,55 @@ export async function submitStudentExamApi(params: {
         answers: params.answers,
         status: params.status,
         violations_log: params.violationsLog,
-        submission_id: params.submissionRecord?.submission_id,
-        submission_record: params.submissionRecord,
-        class_override: params.classOverride
+        question_ids: params.questionIds
       })
     });
     const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) return null;
-    if (res.ok) {
-      return await res.json();
+    if (!contentType.includes('application/json')) {
+      return {
+        ok: false,
+        status: res.status,
+        fatal: res.status >= 400 && res.status < 500,
+        error: `Máy chủ phản hồi không hợp lệ (HTTP ${res.status}).`
+      };
     }
+    const data = await res.json();
+    if (res.ok && data?.success === true) {
+      return {
+        ok: true,
+        status: res.status,
+        data
+      };
+    }
+    const isClientError = res.status >= 400 && res.status < 500;
+    return {
+      ok: false,
+      status: res.status,
+      fatal: isClientError,
+      code: data?.code,
+      error:
+        data?.error ||
+        (isClientError
+          ? `Máy chủ từ chối bài nộp (HTTP ${res.status}). Vui lòng báo giáo viên ngay.`
+          : `Máy chủ chưa lưu được bài nộp (HTTP ${res.status}). Đang thử gửi lại...`)
+    };
   } catch (err) {
     console.warn('API submitStudentExamApi failed:', err);
+    return {
+      ok: false,
+      status: 0,
+      fatal: false,
+      error: 'Mất kết nối hoặc quá thời gian phản hồi khi gửi bài. Đang tự động thử gửi lại...'
+    };
   }
-  return null;
 }
 
 export async function verifyTeacherLoginApi(credentials: {
   username?: string;
   password: string;
-}): Promise<{ success: boolean; teacher?: TeacherAccount; error?: string }> {
+}): Promise<{ success: boolean; teacher?: TeacherAccount; token?: string; error?: string }> {
   try {
-    const res = await fetch(`${API_BASE}/auth/teacher`, {
+    const res = await fetchWithTimeout(`${API_BASE}/auth/teacher`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials)
@@ -217,84 +440,91 @@ export async function verifyTeacherLoginApi(credentials: {
     const contentType = res.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
       const data = await res.json();
-      if (res.ok && data?.success) {
-        return data;
+      if (res.ok && data?.success && data?.teacher && data?.token) {
+        setTeacherToken(String(data.token));
+        return {
+          success: true,
+          teacher: data.teacher,
+          token: String(data.token)
+        };
       }
-      if (!res.ok && data?.error) {
-        return { success: false, error: data.error };
+      if (!res.ok) {
+        return {
+          success: false,
+          error: data?.error || 'Tên đăng nhập hoặc mật khẩu không chính xác!'
+        };
       }
+      return {
+        success: false,
+        error: 'Máy chủ xác thực không cấp mã phiên hợp lệ. Vui lòng thử lại.'
+      };
     }
-  } catch (err) {
-    console.warn('API verifyTeacherLoginApi network failed, trying offline local fallback:', err);
-  }
-
-  // Robust Local Fallback (for offline or standalone front-end mode)
-  const storedTeachers = getStoredTeachers();
-  const cleanPass = credentials.password.trim();
-  const cleanUser = (credentials.username || '').trim().toLowerCase();
-
-  const found = storedTeachers.find(
-    (t) => (!cleanUser || t.username.toLowerCase() === cleanUser) && t.password?.trim() === cleanPass
-  );
-
-  if (found) {
-    const { password: _, ...safeTeacher } = found;
-    return { success: true, teacher: safeTeacher };
-  }
-
-  if (cleanPass === 'admin2026' || cleanPass === (getStoredExamConfig().teacher_password || 'admin2026').trim()) {
-    const admin = storedTeachers[0] || {
-      id: 'tc_admin',
-      username: 'admin',
-      fullName: 'Quản Trị Viên (Admin Trường)',
-      role: 'admin',
-      subject: 'Tất cả'
+    return {
+      success: false,
+      error: 'Máy chủ xác thực không phản hồi đúng định dạng JSON.'
     };
-    const { password: _, ...safeTeacher } = admin as any;
-    return { success: true, teacher: safeTeacher };
+  } catch (err) {
+    console.warn('API verifyTeacherLoginApi failed:', err);
+    return {
+      success: false,
+      error: 'Không thể kết nối đến máy chủ xác thực. Vui lòng kiểm tra kết nối mạng và thử lại.'
+    };
   }
-
-  return { success: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác!' };
-}
-
-export async function verifyTeacherPasswordApi(password: string): Promise<boolean> {
-  const result = await verifyTeacherLoginApi({ password });
-  return result?.success ?? (password === 'admin2026');
 }
 
 export async function fetchTeachersApi(): Promise<TeacherAccount[] | null> {
-  const data = await safeJsonFetch<TeacherAccount[]>(`${API_BASE}/teachers`);
-  return data || getStoredTeachers();
+  return safeJsonFetch<TeacherAccount[]>(`${API_BASE}/teachers`, undefined, true);
 }
 
-export async function saveTeacherApi(teacher: Partial<TeacherAccount>): Promise<boolean> {
+export async function saveTeacherApi(teacher: Partial<TeacherAccount>): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/teachers`, {
+    const res = await fetchWithTimeout(`${API_BASE}/teachers`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(teacher)
     });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Lưu tài khoản giáo viên thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
-    console.warn('API saveTeacherApi failed, fallback to local:', err);
-    return false;
+    console.warn('API saveTeacherApi failed:', err);
+    return { ok: false, error: 'Không thể kết nối máy chủ để lưu tài khoản giáo viên.' };
   }
 }
 
-export async function deleteTeacherApi(id: string): Promise<boolean> {
+export async function deleteTeacherApi(id: string): Promise<ApiMutationResult> {
   try {
-    const res = await fetch(`${API_BASE}/teachers/${id}`, { method: 'DELETE' });
-    return res.ok && (res.headers.get('content-type')?.includes('application/json') ?? false);
+    const res = await fetchWithTimeout(`${API_BASE}/teachers/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: authHeaders()
+    });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, unauthorized: true, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      const error = await parseErrorFromResponse(res, `Xóa tài khoản giáo viên thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
+    }
+    return { ok: true, status: res.status };
   } catch (err) {
     console.warn('API deleteTeacherApi failed:', err);
-    return false;
+    return { ok: false, error: 'Không thể kết nối máy chủ để xóa tài khoản giáo viên.' };
   }
 }
 
 // ---------------- Class Rooms APIs ----------------
 export async function fetchClassesWithMetaApi(): Promise<{ classes: ClassRoom[]; persistent: boolean } | null> {
   try {
-    const res = await fetch(`${API_BASE}/classes`, { cache: 'no-store' });
+    const res = await fetchWithTimeout(`${API_BASE}/classes`, {
+      headers: authHeaders()
+    });
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;
@@ -314,17 +544,20 @@ export async function fetchClassesApi(): Promise<ClassRoom[] | null> {
 
 export async function saveClassApi(
   classItem: Partial<ClassRoom>
-): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean }> {
+): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean; error?: string; status?: number }> {
   try {
-    const res = await fetch(`${API_BASE}/classes`, {
+    const res = await fetchWithTimeout(`${API_BASE}/classes`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store',
+      headers: authHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(classItem)
     });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
     const contentType = res.headers.get('content-type') || '';
     if (!res.ok || !contentType.includes('application/json')) {
-      return { ok: false };
+      const error = await parseErrorFromResponse(res, `Lưu thông tin lớp học thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
     }
     const data = await res.json();
     const headerPersistent = res.headers.get('x-storage-persistent');
@@ -335,29 +568,34 @@ export async function saveClassApi(
     return {
       ok: Boolean(data?.success ?? true),
       classes: Array.isArray(data?.classes) ? data.classes : undefined,
-      persistent
+      persistent,
+      status: res.status
     };
   } catch (err) {
     console.warn('API saveClassApi failed:', err);
-    return { ok: false };
+    return { ok: false, error: 'Không thể kết nối máy chủ để lưu thông tin lớp học.' };
   }
 }
 
 export async function deleteClassApi(
   id: string,
   code?: string
-): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean }> {
+): Promise<{ ok: boolean; classes?: ClassRoom[]; persistent?: boolean; error?: string; status?: number }> {
   try {
     const params = new URLSearchParams();
     if (id) params.set('id', id);
     if (code) params.set('code', code);
-    const res = await fetch(`${API_BASE}/classes?${params.toString()}`, {
+    const res = await fetchWithTimeout(`${API_BASE}/classes?${params.toString()}`, {
       method: 'DELETE',
-      cache: 'no-store'
+      headers: authHeaders()
     });
+    if (handleUnauthorizedResponse(res)) {
+      return { ok: false, status: 401, error: 'Phiên đăng nhập giáo viên đã hết hạn.' };
+    }
     const contentType = res.headers.get('content-type') || '';
     if (!res.ok || !contentType.includes('application/json')) {
-      return { ok: false };
+      const error = await parseErrorFromResponse(res, `Xóa lớp học thất bại (HTTP ${res.status})`);
+      return { ok: false, status: res.status, error };
     }
     const data = await res.json();
     const headerPersistent = res.headers.get('x-storage-persistent');
@@ -368,10 +606,11 @@ export async function deleteClassApi(
     return {
       ok: Boolean(data?.success ?? true),
       classes: Array.isArray(data?.classes) ? data.classes : undefined,
-      persistent
+      persistent,
+      status: res.status
     };
   } catch (err) {
     console.warn('API deleteClassApi failed:', err);
-    return { ok: false };
+    return { ok: false, error: 'Không thể kết nối máy chủ để xóa lớp học.' };
   }
 }

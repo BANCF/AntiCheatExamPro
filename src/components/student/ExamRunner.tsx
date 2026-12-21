@@ -37,11 +37,19 @@ interface ExamRunnerProps {
   assignedCode: string;
   questions: SanitizedQuestion[];
   initialAnswers?: StudentAnswers;
+  initialViolationsLog?: ViolationLog[];
   durationSeconds: number;
   initialRemainingSeconds?: number;
+  deadlineMs: number;
   startTime: string;
   onSubmit: (answers: StudentAnswers, status: SubmissionStatus, logs: ViolationLog[]) => void;
-  onSaveProgress: (answers: StudentAnswers, remainingSeconds: number, logs: ViolationLog[], violationsCount: number) => void;
+  onSaveProgress: (
+    answers: StudentAnswers,
+    remainingSeconds: number,
+    logs: ViolationLog[],
+    violationsCount: number,
+    deadlineMs: number
+  ) => void;
 }
 
 export const ExamRunner: React.FC<ExamRunnerProps> = ({
@@ -52,15 +60,22 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
   assignedCode,
   questions,
   initialAnswers = {},
+  initialViolationsLog = [],
   durationSeconds,
   initialRemainingSeconds,
+  deadlineMs,
   onSubmit,
   onSaveProgress
 }) => {
   const [answers, setAnswers] = useState<StudentAnswers>(initialAnswers);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [remainingSeconds, setRemainingSeconds] = useState<number>(
-    initialRemainingSeconds !== undefined ? initialRemainingSeconds : durationSeconds
+  const deadlineMsRef = useRef<number>(
+    Number.isFinite(deadlineMs)
+      ? deadlineMs
+      : Date.now() + (initialRemainingSeconds !== undefined ? initialRemainingSeconds : durationSeconds) * 1000
+  );
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(() =>
+    Math.max(0, Math.ceil((deadlineMsRef.current - Date.now()) / 1000))
   );
   const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState<boolean>(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState<boolean>(false);
@@ -69,54 +84,76 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
 
   const [broadcastNotice, setBroadcastNotice] = useState<string | null>(null);
 
-  // Auto Force Submit handler from anti-cheat hook
+  // Refs to prevent duplicate submits and stale closures
   const answersRef = useRef(answers);
   answersRef.current = answers;
 
-  const violationsLogRef = useRef<ViolationLog[]>([]);
+  const violationsLogRef = useRef<ViolationLog[]>(initialViolationsLog);
+  const violationCountRef = useRef<number>(initialViolationsLog.length);
   const remainingSecondsRef = useRef(remainingSeconds);
   remainingSecondsRef.current = remainingSeconds;
+  const hasSubmittedRef = useRef<boolean>(false);
+  const onSubmitRef = useRef(onSubmit);
+  onSubmitRef.current = onSubmit;
+  const onSaveProgressRef = useRef(onSaveProgress);
+  onSaveProgressRef.current = onSaveProgress;
+
+  const triggerSubmit = useCallback(
+    (finalAnswers: StudentAnswers, status: SubmissionStatus, finalLogs: ViolationLog[]) => {
+      if (hasSubmittedRef.current) return;
+      hasSubmittedRef.current = true;
+      onSubmitRef.current(finalAnswers, status, finalLogs);
+    },
+    []
+  );
 
   const handleForceSubmit = useCallback(
     (finalLogs: ViolationLog[]) => {
-      onSubmit(answersRef.current, 'FORCE_SUBMITTED', finalLogs);
+      triggerSubmit(answersRef.current, 'FORCE_SUBMITTED', finalLogs);
     },
-    [onSubmit]
+    [triggerSubmit]
   );
 
-  // Anti-cheat engine integration
+  // Anti-cheat engine integration (preserves initial violations across F5 reload)
   const {
     violationCount,
     violationsLog,
     isWarningModalOpen,
     currentWarning,
-    dismissWarning,
-    isFullscreen,
-    requestFullscreen
+    dismissWarning
   } = useAntiCheat({
     enabled: true,
     maxViolationsAllowed: config.max_violations_allowed,
+    initialViolationsLog,
     onForceSubmit: handleForceSubmit
   });
 
   violationsLogRef.current = violationsLog;
+  violationCountRef.current = violationCount;
 
-  // Countdown timer effect - stable interval, does not recreate when answers change
+  // Deadline-based countdown timer - recomputes from Date.now(), never calls onSubmit inside setState
   useEffect(() => {
-    const timer = setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          // Auto submit when time runs out
-          onSubmit(answersRef.current, 'SUBMITTED', violationsLogRef.current);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    let timerId: ReturnType<typeof setInterval> | null = null;
 
-    return () => clearInterval(timer);
-  }, [onSubmit]);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((deadlineMsRef.current - Date.now()) / 1000));
+      setRemainingSeconds(left);
+      if (left <= 0 && !hasSubmittedRef.current) {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        triggerSubmit(answersRef.current, 'SUBMITTED', violationsLogRef.current);
+      }
+    };
+
+    tick();
+    timerId = setInterval(tick, 500);
+
+    return () => {
+      if (timerId !== null) clearInterval(timerId);
+    };
+  }, [triggerSubmit]);
 
   // Connect to Socket.IO and register student session (mounted once)
   useEffect(() => {
@@ -137,14 +174,24 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
     });
 
     socket.on('teacher:time_added', ({ extraSeconds }: { extraSeconds: number }) => {
-      setRemainingSeconds((prev) => prev + extraSeconds);
+      const addMs = Math.max(0, Number(extraSeconds) || 0) * 1000;
+      deadlineMsRef.current = Math.max(Date.now(), deadlineMsRef.current) + addMs;
+      const nextLeft = Math.max(0, Math.ceil((deadlineMsRef.current - Date.now()) / 1000));
+      setRemainingSeconds(nextLeft);
+      onSaveProgressRef.current(
+        answersRef.current,
+        nextLeft,
+        violationsLogRef.current,
+        violationCountRef.current,
+        deadlineMsRef.current
+      );
       setTimeBonusNotice(`Giám thị vừa cộng thêm ${Math.round(extraSeconds / 60)} phút vào bài thi của bạn!`);
       setTimeout(() => setTimeBonusNotice(null), 5000);
     });
 
     socket.on('teacher:force_terminate', ({ reason }: { reason: string }) => {
       alert(`BÀI THI BỊ ĐÌNH CHỈ: ${reason}`);
-      onSubmit(answersRef.current, 'FORCE_SUBMITTED', violationsLogRef.current);
+      triggerSubmit(answersRef.current, 'FORCE_SUBMITTED', violationsLogRef.current);
     });
 
     return () => {
@@ -153,7 +200,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
       socket.off('teacher:time_added');
       socket.off('teacher:force_terminate');
     };
-  }, [attemptId, studentName, studentClass, assignedCode, onSubmit]);
+  }, [attemptId, studentName, studentClass, assignedCode, triggerSubmit]);
 
   // Check if a question is answered
   const isQuestionAnswered = useCallback(
@@ -210,7 +257,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
   }, [currentIndex, answeredCount, attemptId]);
 
   // Real-time violation emit to teacher
-  const lastEmittedViolationRef = useRef(0);
+  const lastEmittedViolationRef = useRef(initialViolationsLog.length);
   useEffect(() => {
     if (violationsLog.length > lastEmittedViolationRef.current) {
       const latest = violationsLog[violationsLog.length - 1];
@@ -225,16 +272,22 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
 
   // Save progress immediately on answers change or violations change (without blocking on timer ticks)
   useEffect(() => {
-    onSaveProgress(answers, remainingSecondsRef.current, violationsLog, violationCount);
+    onSaveProgress(answers, remainingSecondsRef.current, violationsLog, violationCount, deadlineMsRef.current);
   }, [answers, violationsLog, violationCount, onSaveProgress]);
 
   // Periodic backup of remaining time (every 20s) to avoid heavy localStorage writes every single second
   useEffect(() => {
     const interval = setInterval(() => {
-      onSaveProgress(answersRef.current, remainingSecondsRef.current, violationsLogRef.current, violationCount);
+      onSaveProgress(
+        answersRef.current,
+        remainingSecondsRef.current,
+        violationsLogRef.current,
+        violationCountRef.current,
+        deadlineMsRef.current
+      );
     }, 20000);
     return () => clearInterval(interval);
-  }, [onSaveProgress, violationCount]);
+  }, [onSaveProgress]);
 
   // Format time MM:SS
   const formattedTime = useMemo(() => {
@@ -807,7 +860,7 @@ export const ExamRunner: React.FC<ExamRunnerProps> = ({
                 type="button"
                 onClick={() => {
                   setIsSubmitConfirmOpen(false);
-                  onSubmit(answers, 'SUBMITTED', violationsLog);
+                  triggerSubmit(answers, 'SUBMITTED', violationsLog);
                 }}
                 className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer transition-colors"
               >

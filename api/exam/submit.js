@@ -11194,6 +11194,8 @@ var DEFAULT_CLASSES = [
 ];
 
 // api_src/_storage.ts
+var SUBMISSIONS_HASH_KEY = "exam:submissions:h";
+var ATTEMPT_TTL_SECONDS = 7 * 24 * 60 * 60;
 var redisInstance = null;
 var redisInitialized = false;
 var redisEnvPresent = false;
@@ -11201,11 +11203,20 @@ var redisCircuitOpenUntil = 0;
 var lastRedisError = null;
 var lastRedisCallSucceeded = false;
 var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
-var memorySubmissions = [];
 var memoryBank = DEFAULT_QUESTION_BANK;
 var memoryConfig = DEFAULT_EXAM_CONFIG;
 var memoryClasses = [];
 var memoryClassesInitialized = false;
+var StorageUnavailableError = class extends Error {
+  code = "STORAGE_DOWN";
+  constructor(message = "H\u1EC7 th\u1ED1ng l\u01B0u tr\u1EEF t\u1EA1m th\u1EDDi kh\xF4ng kh\u1EA3 d\u1EE5ng. Vui l\xF2ng th\u1EED l\u1EA1i sau \xEDt gi\xE2y!") {
+    super(message);
+    this.name = "StorageUnavailableError";
+  }
+};
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
@@ -11238,7 +11249,7 @@ function getRedis() {
   } else {
     lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
     lastRedisCallSucceeded = false;
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected.");
     redisInstance = null;
   }
   redisInitialized = true;
@@ -11262,8 +11273,34 @@ async function withRedis(op) {
     return { ok: false };
   }
 }
-function isStoragePersistent() {
-  return getRedis() !== null && lastRedisCallSucceeded;
+async function strictRedis(op) {
+  const redis = getRedis();
+  if (!redis) {
+    lastRedisCallSucceeded = false;
+    throw new StorageUnavailableError("Ch\u01B0a c\u1EA5u h\xECnh k\u1EBFt n\u1ED1i c\u01A1 s\u1EDF d\u1EEF li\u1EC7u (Redis).");
+  }
+  const delays = [200, 500];
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const value = await op(redis);
+      lastRedisCallSucceeded = true;
+      lastRedisError = null;
+      redisCircuitOpenUntil = 0;
+      return value;
+    } catch (err) {
+      lastErr = err;
+      lastRedisCallSucceeded = false;
+      lastRedisError = sanitizeRedisError(err);
+      console.error(`strictRedis attempt ${attempt + 1}/3 failed:`, lastRedisError);
+      if (attempt < delays.length) {
+        await sleep(delays[attempt]);
+      }
+    }
+  }
+  throw new StorageUnavailableError(
+    `Kh\xF4ng th\u1EC3 k\u1EBFt n\u1ED1i c\u01A1 s\u1EDF d\u1EEF li\u1EC7u l\u01B0u tr\u1EEF: ${sanitizeRedisError(lastErr)}`
+  );
 }
 function handleCors(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -11335,96 +11372,122 @@ function sendJson(res, status, data) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
-async function addSubmission(sub) {
-  const res = await withRedis(async (redis) => {
-    let list = await redis.get("exam:submissions");
-    if (typeof list === "string") {
-      try {
-        list = JSON.parse(list);
-      } catch {
-        list = [];
-      }
-    }
-    const currentList = Array.isArray(list) ? list : [];
-    const filtered = currentList.filter((s) => s.submission_id !== sub.submission_id);
-    const updated = [sub, ...filtered].slice(0, 2e3);
-    await redis.set("exam:submissions", updated);
-    return updated;
-  });
-  if (res.ok) {
-    memorySubmissions = res.value;
-    return;
+function sendApiError(res, err, fallbackMessage = "Internal Server Error") {
+  if (err instanceof StorageUnavailableError) {
+    res.setHeader("X-Storage-Persistent", "false");
+    return sendJson(res, 503, { error: err.message, code: "STORAGE_DOWN" });
   }
-  memorySubmissions = [sub, ...memorySubmissions.filter((s) => s.submission_id !== sub.submission_id)];
+  return sendJson(res, 500, { error: err?.message || fallbackMessage });
 }
-async function getQuestionBank() {
-  const res = await withRedis(async (redis) => {
-    let bank = await redis.get("exam:bank");
-    if (typeof bank === "string") {
-      try {
-        bank = JSON.parse(bank);
-      } catch {
-        bank = null;
-      }
+function parseJsonValue(raw) {
+  if (raw === null || raw === void 0) return null;
+  if (typeof raw === "string") {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
     }
-    if (Array.isArray(bank) && bank.length > 0) {
-      const existingIds = new Set(bank.map((q) => q.id));
-      const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
-      if (missing.length > 0) {
-        const merged = [...bank, ...missing];
-        await redis.set("exam:bank", merged);
-        return merged;
-      }
-      return bank;
+  }
+  if (typeof raw === "object") {
+    return raw;
+  }
+  return null;
+}
+function parseSubmission(raw) {
+  const parsed = parseJsonValue(raw);
+  if (parsed && typeof parsed.submission_id === "string" && parsed.submission_id) {
+    return parsed;
+  }
+  return null;
+}
+async function addSubmissionIfAbsent(sub) {
+  return strictRedis(async (redis) => {
+    const inserted = await redis.hsetnx(SUBMISSIONS_HASH_KEY, sub.submission_id, sub);
+    if (inserted === 1) {
+      return { inserted: true, submission: sub };
     }
-    return DEFAULT_QUESTION_BANK;
+    const existingRaw = await redis.hget(SUBMISSIONS_HASH_KEY, sub.submission_id);
+    const existing = parseSubmission(existingRaw);
+    return { inserted: false, submission: existing || sub };
   });
-  if (res.ok) return res.value;
-  return memoryBank.length > 0 ? memoryBank : DEFAULT_QUESTION_BANK;
 }
-async function getExamConfig() {
-  const res = await withRedis(async (redis) => {
-    let config = await redis.get("exam:config");
-    if (typeof config === "string") {
-      try {
-        config = JSON.parse(config);
-      } catch {
-        config = null;
-      }
-    }
-    if (config && config.title) return config;
-    return DEFAULT_EXAM_CONFIG;
+function getAttemptKey(attemptId) {
+  return `exam:attempt:${attemptId}`;
+}
+async function getExamAttemptStrict(attemptId) {
+  return strictRedis(async (redis) => {
+    const raw = await redis.get(getAttemptKey(attemptId));
+    const parsed = parseJsonValue(raw);
+    return parsed && parsed.attemptId ? parsed : null;
   });
-  if (res.ok) return res.value;
-  return memoryConfig;
 }
-async function getClasses() {
-  const res = await withRedis(async (redis) => {
-    let classes = await redis.get("exam:classes");
-    if (typeof classes === "string") {
-      try {
-        classes = JSON.parse(classes);
-      } catch {
-        classes = null;
-      }
+async function readBankFromRedis(redis) {
+  let bank = await redis.get("exam:bank");
+  if (typeof bank === "string") {
+    try {
+      bank = JSON.parse(bank);
+    } catch {
+      bank = null;
     }
-    if (classes === null || classes === void 0) {
-      await redis.set("exam:classes", DEFAULT_CLASSES);
-      return [...DEFAULT_CLASSES];
+  }
+  if (Array.isArray(bank) && bank.length > 0) {
+    const existingIds = new Set(bank.map((q) => q.id));
+    const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
+    if (missing.length > 0) {
+      const merged = [...bank, ...missing];
+      await redis.set("exam:bank", merged);
+      return merged;
     }
-    if (Array.isArray(classes)) {
-      return classes;
+    return bank;
+  }
+  return DEFAULT_QUESTION_BANK;
+}
+async function getQuestionBankStrict() {
+  const bank = await strictRedis(readBankFromRedis);
+  memoryBank = bank;
+  return bank;
+}
+async function readConfigFromRedis(redis) {
+  let config = await redis.get("exam:config");
+  if (typeof config === "string") {
+    try {
+      config = JSON.parse(config);
+    } catch {
+      config = null;
     }
+  }
+  if (config && config.title) return config;
+  return DEFAULT_EXAM_CONFIG;
+}
+async function getExamConfigStrict() {
+  const config = await strictRedis(readConfigFromRedis);
+  memoryConfig = config;
+  return config;
+}
+async function readClassesFromRedis(redis) {
+  let classes = await redis.get("exam:classes");
+  if (typeof classes === "string") {
+    try {
+      classes = JSON.parse(classes);
+    } catch {
+      classes = null;
+    }
+  }
+  if (classes === null || classes === void 0) {
+    await redis.set("exam:classes", DEFAULT_CLASSES);
     return [...DEFAULT_CLASSES];
-  });
-  if (res.ok) return res.value;
-  if (!memoryClassesInitialized) {
-    memoryClasses = [...DEFAULT_CLASSES];
-    memoryClassesInitialized = true;
   }
-  return memoryClasses;
+  if (Array.isArray(classes)) {
+    return classes;
+  }
+  return [...DEFAULT_CLASSES];
 }
-var memorySessions = /* @__PURE__ */ new Map();
+async function getClassesStrict() {
+  const classes = await strictRedis(readClassesFromRedis);
+  memoryClasses = classes;
+  memoryClassesInitialized = true;
+  return classes;
+}
 function getSessionKey(studentClass, studentName) {
   return `exam:session:${studentClass.trim().toUpperCase()}:${studentName.trim().toUpperCase()}`;
 }
@@ -11433,7 +11496,6 @@ async function deleteActiveStudentSession(studentClass, studentName) {
   await withRedis(async (redis) => {
     await redis.del(key);
   });
-  memorySessions.delete(key);
 }
 
 // src/utils/randomEngine.ts
@@ -11449,11 +11511,12 @@ function calculateExamScore(studentAnswers, originalQuestions, configOrKey) {
     let answerKey = {};
     let totalQ = 40;
     let totalPoints = 10;
-    if (configOrKey && "pdf_answer_key" in configOrKey && configOrKey.pdf_answer_key) {
-      answerKey = typeof configOrKey.pdf_answer_key === "object" ? configOrKey.pdf_answer_key : {};
-      totalQ = Number(configOrKey.pdf_total_questions) || Object.keys(answerKey).length || originalQuestions.length || 40;
-      totalPoints = Number(configOrKey.pdf_total_points) || 10;
-    } else if (configOrKey && !("exam_mode" in configOrKey)) {
+    if (configOrKey && !isRawKeyMap) {
+      const pdfCfg = configOrKey;
+      answerKey = pdfCfg.pdf_answer_key && typeof pdfCfg.pdf_answer_key === "object" ? pdfCfg.pdf_answer_key : {};
+      totalQ = Number(pdfCfg.pdf_total_questions) || Object.keys(answerKey).length || originalQuestions.length || 40;
+      totalPoints = Number(pdfCfg.pdf_total_points) || 10;
+    } else if (configOrKey && isRawKeyMap) {
       answerKey = configOrKey;
       totalQ = Object.keys(answerKey).length || originalQuestions.length || 40;
       totalPoints = 10;
@@ -11489,10 +11552,10 @@ function calculateExamScore(studentAnswers, originalQuestions, configOrKey) {
   let questionsToScore = originalQuestions;
   const answeredKeys = Object.keys(studentAnswers);
   const expectedTotalQuestions = Number(config.total_questions_to_pick) || 0;
-  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length) {
-    const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
-    if (matchedOnly.length > 0) {
-      if (expectedTotalQuestions > 0 && expectedTotalQuestions < originalQuestions.length) {
+  if (expectedTotalQuestions > 0 && originalQuestions.length > expectedTotalQuestions) {
+    if (answeredKeys.length > 0) {
+      const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
+      if (matchedOnly.length > 0) {
         if (matchedOnly.length >= expectedTotalQuestions) {
           questionsToScore = matchedOnly.slice(0, expectedTotalQuestions);
         } else {
@@ -11500,9 +11563,11 @@ function calculateExamScore(studentAnswers, originalQuestions, configOrKey) {
           const remainingPool = originalQuestions.filter((q) => !matchedIds.has(q.id));
           questionsToScore = [...matchedOnly, ...remainingPool.slice(0, expectedTotalQuestions - matchedOnly.length)];
         }
-      } else if (originalQuestions.length > 30 && matchedOnly.length <= 40) {
-        questionsToScore = matchedOnly;
+      } else {
+        questionsToScore = originalQuestions.slice(0, expectedTotalQuestions);
       }
+    } else {
+      questionsToScore = originalQuestions.slice(0, expectedTotalQuestions);
     }
   }
   const scQuestions = questionsToScore.filter((q) => q.type === "single_choice");
@@ -11610,114 +11675,120 @@ async function handler(req, res) {
       answers,
       status,
       violations_log,
-      submission_record,
-      submissionRecord,
-      record,
-      class_override
+      question_ids
     } = body;
-    const incomingRecord = submission_record || submissionRecord || record;
-    if (!attempt_id && !incomingRecord?.attempt_id && !incomingRecord?.submission_id) {
-      return sendJson(res, 400, { error: "Thi\u1EBFu attempt_id ho\u1EB7c submission record" });
+    const attemptId = typeof attempt_id === "string" ? attempt_id.trim() : "";
+    if (!attemptId) {
+      return sendJson(res, 400, { error: "Thi\u1EBFu attempt_id" });
     }
-    const targetStudentClass = (student_class || incomingRecord?.student_class || "").trim();
-    const targetStudentName = (student_name || incomingRecord?.student_name || "H\u1ECDc sinh").trim();
-    const targetAssignedCode = assigned_code || incomingRecord?.assigned_code || "101";
-    const targetAnswers = answers || incomingRecord?.student_answers || {};
-    const [bank, config, classes] = await Promise.all([
-      getQuestionBank(),
-      getExamConfig(),
-      getClasses()
+    const submissionId = `sub_${attemptId}`;
+    const safeAnswers = answers && typeof answers === "object" && !Array.isArray(answers) ? answers : {};
+    const safeViolations = Array.isArray(violations_log) ? violations_log : [];
+    const bodyQuestionIds = Array.isArray(question_ids) ? question_ids.map((id) => String(id)).filter(Boolean) : [];
+    const [attempt, bank] = await Promise.all([
+      getExamAttemptStrict(attemptId),
+      getQuestionBankStrict()
     ]);
-    const persistent = isStoragePersistent();
-    res.setHeader("X-Storage-Persistent", String(persistent));
-    let matchedClass = classes.find(
-      (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
-    );
-    if (!matchedClass && !persistent && class_override && typeof class_override === "object" && String(class_override.code || "").trim().toUpperCase() === targetStudentClass.toUpperCase()) {
-      matchedClass = class_override;
-    }
-    const effectiveConfig = matchedClass?.examConfig ? {
-      ...config,
-      ...matchedClass.examConfig,
-      title: matchedClass.examTitle || config.title,
-      duration_minutes: matchedClass.examConfig.duration_minutes || config.duration_minutes
-    } : {
-      ...config,
-      title: matchedClass?.examTitle || config.title
-    };
-    const examId = matchedClass?.id || config.exam_id;
-    const examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
-    let finalRecord;
-    if (incomingRecord && incomingRecord.submission_id && typeof incomingRecord.calculated_score === "number" && incomingRecord.calculated_score > 0 && effectiveConfig.exam_mode !== "pdf") {
-      finalRecord = {
-        ...incomingRecord,
-        exam_id: incomingRecord.exam_id || examId,
-        exam_title: incomingRecord.exam_title || examTitle,
-        correct_answers_count: incomingRecord.correct_answers_count ?? incomingRecord.correct_points_earned,
-        per_question_scores: incomingRecord.per_question_scores || {},
-        per_question_max_points: incomingRecord.per_question_max_points || {}
-      };
+    const submitTime = (/* @__PURE__ */ new Date()).toISOString();
+    let effectiveConfig;
+    let questionIds;
+    let examId;
+    let examTitle;
+    let startTime;
+    let targetStudentName;
+    let targetStudentClass;
+    let targetAssignedCode;
+    if (attempt) {
+      effectiveConfig = attempt.config;
+      questionIds = Array.isArray(attempt.questionIds) && attempt.questionIds.length > 0 ? attempt.questionIds.map(String) : bodyQuestionIds;
+      examId = attempt.examId;
+      examTitle = attempt.examTitle;
+      startTime = attempt.startTime || submitTime;
+      targetStudentName = (attempt.studentName || student_name || "H\u1ECDc sinh").trim();
+      targetStudentClass = (attempt.studentClass || student_class || "L\u1EDBp").trim();
+      targetAssignedCode = attempt.assignedCode || assigned_code || "101";
     } else {
-      const scoreRes = calculateExamScore(targetAnswers, bank, effectiveConfig);
-      const calculatedScore = scoreRes.calculatedScore;
-      const earnedPoints = scoreRes.earnedPoints;
-      const totalPossiblePoints = scoreRes.totalPossiblePoints;
-      const totalQ = scoreRes.totalQuestions || incomingRecord?.total_questions || Object.keys(targetAnswers).length || 10;
-      const submitTime = incomingRecord?.submit_time || (/* @__PURE__ */ new Date()).toISOString();
-      const startTime = incomingRecord?.start_time || submitTime;
-      if (incomingRecord && incomingRecord.submission_id) {
-        finalRecord = {
-          ...incomingRecord,
-          exam_id: examId,
-          exam_title: examTitle,
-          calculated_score: calculatedScore,
-          correct_points_earned: earnedPoints,
-          max_possible_points: totalPossiblePoints,
-          total_questions: totalQ,
-          correct_answers_count: scoreRes.correctAnswersCount,
-          per_question_scores: scoreRes.perQuestionScores,
-          per_question_max_points: scoreRes.perQuestionMaxPoints
-        };
-      } else {
-        finalRecord = {
-          submission_id: `sub_${Date.now()}_${Math.floor(Math.random() * 1e4)}`,
-          exam_id: examId,
-          exam_title: examTitle,
-          student_name: targetStudentName,
-          student_class: targetStudentClass || "L\u1EDBp",
-          assigned_code: targetAssignedCode,
-          start_time: startTime,
-          submit_time: submitTime,
-          status: status === "FORCE_SUBMITTED" || incomingRecord?.status === "FORCE_SUBMITTED" ? "FORCE_SUBMITTED" : "SUBMITTED",
-          violation_count: (violations_log || incomingRecord?.violations_log || []).length,
-          violations_log: violations_log || incomingRecord?.violations_log || [],
-          student_answers: targetAnswers,
-          calculated_score: calculatedScore,
-          total_questions: totalQ,
-          correct_points_earned: earnedPoints,
-          max_possible_points: totalPossiblePoints,
-          correct_answers_count: scoreRes.correctAnswersCount,
-          per_question_scores: scoreRes.perQuestionScores,
-          per_question_max_points: scoreRes.perQuestionMaxPoints
-        };
+      const [config, classes] = await Promise.all([
+        getExamConfigStrict(),
+        getClassesStrict()
+      ]);
+      targetStudentClass = (student_class || "").trim();
+      targetStudentName = (student_name || "H\u1ECDc sinh").trim();
+      targetAssignedCode = assigned_code || "101";
+      const matchedClass = classes.find(
+        (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
+      );
+      const classCfg = matchedClass?.examConfig || {};
+      const effectiveTotal = classCfg.total_questions_to_pick ?? config.total_questions_to_pick ?? 10;
+      let effectiveDist = classCfg.distribution;
+      if (!effectiveDist && effectiveTotal) {
+        const tf = Math.max(0, Math.min(6, Math.round(effectiveTotal * 0.2)));
+        const sc = effectiveTotal - tf;
+        effectiveDist = { single_choice: sc, true_false: tf };
       }
+      effectiveConfig = {
+        ...config,
+        ...classCfg,
+        title: matchedClass?.examTitle || config.title,
+        duration_minutes: classCfg.duration_minutes || config.duration_minutes,
+        total_questions_to_pick: effectiveTotal,
+        distribution: effectiveDist || config.distribution
+      };
+      questionIds = bodyQuestionIds;
+      examId = matchedClass?.id || config.exam_id || "exam_default";
+      examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
+      startTime = submitTime;
     }
-    await addSubmission(finalRecord);
-    if (finalRecord.student_class && finalRecord.student_name) {
-      await deleteActiveStudentSession(finalRecord.student_class, finalRecord.student_name);
+    let questionsForGrading = [];
+    if (effectiveConfig.exam_mode !== "pdf") {
+      const bankMap = new Map(bank.map((q) => [q.id, q]));
+      const resolvedQuestions = questionIds.map((id) => bankMap.get(id)).filter((q) => Boolean(q));
+      questionsForGrading = resolvedQuestions.length > 0 ? resolvedQuestions : bank;
+    }
+    const scoreRes = calculateExamScore(safeAnswers, questionsForGrading, effectiveConfig);
+    const finalRecord = {
+      submission_id: submissionId,
+      attempt_id: attemptId,
+      ...questionIds.length > 0 ? { question_ids: questionIds } : {},
+      exam_id: examId,
+      exam_title: examTitle,
+      student_name: targetStudentName,
+      student_class: targetStudentClass || "L\u1EDBp",
+      assigned_code: targetAssignedCode,
+      start_time: startTime,
+      submit_time: submitTime,
+      status: status === "FORCE_SUBMITTED" ? "FORCE_SUBMITTED" : "SUBMITTED",
+      violation_count: safeViolations.length,
+      violations_log: safeViolations,
+      student_answers: safeAnswers,
+      calculated_score: scoreRes.calculatedScore,
+      total_questions: scoreRes.totalQuestions,
+      correct_points_earned: scoreRes.earnedPoints,
+      max_possible_points: scoreRes.totalPossiblePoints,
+      correct_answers_count: scoreRes.correctAnswersCount,
+      per_question_scores: scoreRes.perQuestionScores,
+      per_question_max_points: scoreRes.perQuestionMaxPoints
+    };
+    const { submission: savedRecord } = await addSubmissionIfAbsent(finalRecord);
+    res.setHeader("X-Storage-Persistent", "true");
+    if (savedRecord.student_class && savedRecord.student_name) {
+      try {
+        await deleteActiveStudentSession(savedRecord.student_class, savedRecord.student_name);
+      } catch {
+      }
     }
     return sendJson(res, 200, {
       success: true,
-      submission_id: finalRecord.submission_id,
-      student_name: finalRecord.student_name,
-      student_class: finalRecord.student_class,
-      assigned_code: finalRecord.assigned_code,
-      submit_time: finalRecord.submit_time,
-      status: finalRecord.status
+      submission_id: savedRecord.submission_id,
+      student_name: savedRecord.student_name,
+      student_class: savedRecord.student_class,
+      assigned_code: savedRecord.assigned_code,
+      submit_time: savedRecord.submit_time,
+      status: savedRecord.status
     });
   } catch (err) {
     console.error("Error submitting exam on Vercel Function:", err);
-    return sendJson(res, 500, { error: "L\u1ED7i m\xE1y ch\u1EE7 khi n\u1ED9p b\xE0i: " + (err?.message || err) });
+    return sendApiError(res, err, "L\u1ED7i m\xE1y ch\u1EE7 khi n\u1ED9p b\xE0i");
   }
 }
 export {

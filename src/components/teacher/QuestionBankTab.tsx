@@ -7,7 +7,7 @@ import {
   downloadSampleExcelTemplate,
   downloadSampleJsonTemplate
 } from '../../utils/excelHelper';
-import { DEFAULT_QUESTION_BANK } from '../../data/defaultQuestionBank';
+import { loadDefaultQuestionBank } from '../../utils/bankStorage';
 import {
   getQuestionClassification,
   KNOWN_GRADES,
@@ -36,7 +36,7 @@ import { MathRenderer } from '../common/MathRenderer';
 
 interface QuestionBankTabProps {
   questions: Question[];
-  onUpdateQuestions: (questions: Question[]) => void;
+  onUpdateQuestions: (questions: Question[]) => Promise<boolean> | void;
 }
 
 interface QuestionBankCardProps {
@@ -338,8 +338,12 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
 
       // Append to existing bank
       const updated = [...questions, ...imported];
-      onUpdateQuestions(updated);
-      setUploadSuccess(`Đã nạp thành công ${imported.length} câu hỏi mới vào ngân hàng!`);
+      const saved = await onUpdateQuestions(updated);
+      if (saved === false) {
+        setUploadError('Lưu ngân hàng câu hỏi lên máy chủ thất bại! Vui lòng thử lại.');
+      } else {
+        setUploadSuccess(`Đã nạp thành công ${imported.length} câu hỏi mới vào ngân hàng!`);
+      }
     } catch (err: any) {
       setUploadError(err.message || 'Lỗi khi nạp file');
     } finally {
@@ -356,11 +360,16 @@ export const QuestionBankTab: React.FC<QuestionBankTabProps> = ({
     }
   };
 
-  // Reset to default
-  const handleResetToDefault = () => {
+  // Reset to default (loaded dynamically so default bank stays out of student bundle)
+  const handleResetToDefault = async () => {
     if (confirm('Khôi phục ngân hàng câu hỏi gốc mặc định?')) {
-      onUpdateQuestions(DEFAULT_QUESTION_BANK);
-      setUploadSuccess('Đã khôi phục ngân hàng câu hỏi mặc định!');
+      const defaultBank = await loadDefaultQuestionBank();
+      const saved = await onUpdateQuestions(defaultBank);
+      if (saved === false) {
+        setUploadError('Lưu ngân hàng mặc định lên máy chủ thất bại! Vui lòng thử lại.');
+      } else {
+        setUploadSuccess('Đã khôi phục ngân hàng câu hỏi mặc định!');
+      }
     }
   };
 

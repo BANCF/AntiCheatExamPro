@@ -78,6 +78,7 @@ var DEFAULT_TEACHERS = [
 ];
 
 // api_src/_storage.ts
+var ATTEMPT_TTL_SECONDS = 7 * 24 * 60 * 60;
 var redisInstance = null;
 var redisInitialized = false;
 var redisEnvPresent = false;
@@ -119,7 +120,7 @@ function getRedis() {
   } else {
     lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
     lastRedisCallSucceeded = false;
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected.");
     redisInstance = null;
   }
   redisInitialized = true;
@@ -213,37 +214,68 @@ function sendJson(res, status, data) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
-async function getExamConfig() {
-  const res = await withRedis(async (redis) => {
-    let config = await redis.get("exam:config");
-    if (typeof config === "string") {
-      try {
-        config = JSON.parse(config);
-      } catch {
-        config = null;
-      }
+async function readConfigFromRedis(redis) {
+  let config = await redis.get("exam:config");
+  if (typeof config === "string") {
+    try {
+      config = JSON.parse(config);
+    } catch {
+      config = null;
     }
-    if (config && config.title) return config;
-    return DEFAULT_EXAM_CONFIG;
-  });
+  }
+  if (config && config.title) return config;
+  return DEFAULT_EXAM_CONFIG;
+}
+async function getExamConfig() {
+  const res = await withRedis(readConfigFromRedis);
   if (res.ok) return res.value;
   return memoryConfig;
 }
-async function getTeachers() {
-  const res = await withRedis(async (redis) => {
-    let teachers = await redis.get("exam:teachers");
-    if (typeof teachers === "string") {
-      try {
-        teachers = JSON.parse(teachers);
-      } catch {
-        teachers = null;
-      }
+async function readTeachersFromRedis(redis) {
+  let teachers = await redis.get("exam:teachers");
+  if (typeof teachers === "string") {
+    try {
+      teachers = JSON.parse(teachers);
+    } catch {
+      teachers = null;
     }
-    if (Array.isArray(teachers) && teachers.length > 0) return teachers;
-    return DEFAULT_TEACHERS;
-  });
+  }
+  if (Array.isArray(teachers) && teachers.length > 0) return teachers;
+  return DEFAULT_TEACHERS;
+}
+async function getTeachers() {
+  const res = await withRedis(readTeachersFromRedis);
   if (res.ok) return res.value;
   return memoryTeachers;
+}
+
+// api_src/_auth.ts
+import crypto from "node:crypto";
+var TOKEN_TTL_SECONDS = 12 * 60 * 60;
+var runtimeFallbackSecret = null;
+function getAuthSecret() {
+  const envSecret = process.env.AUTH_SECRET?.trim();
+  if (envSecret) {
+    return envSecret;
+  }
+  const redisToken = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN || "").trim();
+  if (redisToken) {
+    return crypto.createHash("sha256").update(`exam-auth:${redisToken}`).digest("hex");
+  }
+  if (!runtimeFallbackSecret) {
+    runtimeFallbackSecret = crypto.randomBytes(32).toString("hex");
+  }
+  return runtimeFallbackSecret;
+}
+function signTeacherToken(input) {
+  const payload = {
+    id: input.id,
+    role: input.role === "admin" ? "admin" : "teacher",
+    exp: Math.floor(Date.now() / 1e3) + TOKEN_TTL_SECONDS
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sigB64 = crypto.createHmac("sha256", getAuthSecret()).update(payloadB64).digest("base64url");
+  return `${payloadB64}.${sigB64}`;
 }
 
 // api_src/auth/teacher.ts
@@ -263,19 +295,21 @@ async function handler(req, res) {
     const teachers = await getTeachers();
     const config = await getExamConfig();
     if (!cleanUser) {
-      const match = teachers.find((t) => t.password.trim() === cleanPass) || (cleanPass === (config.teacher_password || "admin2026").trim() ? teachers[0] : null);
+      const match = teachers.find((t) => (t.password || "").trim() === cleanPass) || (cleanPass === (config.teacher_password || "admin2026").trim() ? teachers[0] : null);
       if (match) {
         const { password: _, ...safe } = match;
-        return sendJson(res, 200, { success: true, teacher: safe });
+        const token = signTeacherToken({ id: safe.id, role: safe.role });
+        return sendJson(res, 200, { success: true, teacher: safe, token });
       }
       return sendJson(res, 401, { success: false, error: "M\u1EADt kh\u1EA9u gi\xE1o vi\xEAn kh\xF4ng ch\xEDnh x\xE1c!" });
     }
     const found = teachers.find(
-      (t) => t.username.toLowerCase() === cleanUser && t.password.trim() === cleanPass
+      (t) => t.username.toLowerCase() === cleanUser && (t.password || "").trim() === cleanPass
     );
     if (found) {
       const { password: _, ...safe } = found;
-      return sendJson(res, 200, { success: true, teacher: safe });
+      const token = signTeacherToken({ id: safe.id, role: safe.role });
+      return sendJson(res, 200, { success: true, teacher: safe, token });
     }
     if (cleanUser === "admin" && cleanPass === (config.teacher_password || "admin2026").trim()) {
       const adminTeacher = teachers[0] || {
@@ -286,7 +320,8 @@ async function handler(req, res) {
         subject: "T\u1EA5t c\u1EA3"
       };
       const { password: _, ...safe } = adminTeacher;
-      return sendJson(res, 200, { success: true, teacher: safe });
+      const token = signTeacherToken({ id: safe.id || "tc_admin", role: safe.role === "admin" ? "admin" : "teacher" });
+      return sendJson(res, 200, { success: true, teacher: safe, token });
     }
     return sendJson(res, 401, {
       success: false,

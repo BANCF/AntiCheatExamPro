@@ -11194,17 +11194,27 @@ var DEFAULT_CLASSES = [
 ];
 
 // api_src/_storage.ts
+var ATTEMPT_TTL_SECONDS = 7 * 24 * 60 * 60;
 var redisInstance = null;
 var redisInitialized = false;
 var redisEnvPresent = false;
 var redisCircuitOpenUntil = 0;
 var lastRedisError = null;
 var lastRedisCallSucceeded = false;
-var REDIS_CIRCUIT_COOLDOWN_MS = 3e4;
 var memoryBank = DEFAULT_QUESTION_BANK;
 var memoryConfig = DEFAULT_EXAM_CONFIG;
 var memoryClasses = [];
 var memoryClassesInitialized = false;
+var StorageUnavailableError = class extends Error {
+  code = "STORAGE_DOWN";
+  constructor(message = "H\u1EC7 th\u1ED1ng l\u01B0u tr\u1EEF t\u1EA1m th\u1EDDi kh\xF4ng kh\u1EA3 d\u1EE5ng. Vui l\xF2ng th\u1EED l\u1EA1i sau \xEDt gi\xE2y!") {
+    super(message);
+    this.name = "StorageUnavailableError";
+  }
+};
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 function getRedisEnv() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_KV_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_KV_TOKEN;
@@ -11237,29 +11247,40 @@ function getRedis() {
   } else {
     lastRedisError = "Missing UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN";
     lastRedisCallSucceeded = false;
-    console.warn("\u26A0\uFE0F No Upstash Redis env detected. Using in-memory fallback.");
+    console.warn("\u26A0\uFE0F No Upstash Redis env detected.");
     redisInstance = null;
   }
   redisInitialized = true;
   return redisInstance;
 }
-async function withRedis(op) {
+async function strictRedis(op) {
   const redis = getRedis();
-  if (!redis) return { ok: false };
-  if (Date.now() < redisCircuitOpenUntil) return { ok: false };
-  try {
-    const value = await op(redis);
-    lastRedisCallSucceeded = true;
-    lastRedisError = null;
-    redisCircuitOpenUntil = 0;
-    return { ok: true, value };
-  } catch (err) {
+  if (!redis) {
     lastRedisCallSucceeded = false;
-    lastRedisError = sanitizeRedisError(err);
-    redisCircuitOpenUntil = Date.now() + REDIS_CIRCUIT_COOLDOWN_MS;
-    console.error("Redis operation failed (circuit opened 30s):", lastRedisError);
-    return { ok: false };
+    throw new StorageUnavailableError("Ch\u01B0a c\u1EA5u h\xECnh k\u1EBFt n\u1ED1i c\u01A1 s\u1EDF d\u1EEF li\u1EC7u (Redis).");
   }
+  const delays = [200, 500];
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const value = await op(redis);
+      lastRedisCallSucceeded = true;
+      lastRedisError = null;
+      redisCircuitOpenUntil = 0;
+      return value;
+    } catch (err) {
+      lastErr = err;
+      lastRedisCallSucceeded = false;
+      lastRedisError = sanitizeRedisError(err);
+      console.error(`strictRedis attempt ${attempt + 1}/3 failed:`, lastRedisError);
+      if (attempt < delays.length) {
+        await sleep(delays[attempt]);
+      }
+    }
+  }
+  throw new StorageUnavailableError(
+    `Kh\xF4ng th\u1EC3 k\u1EBFt n\u1ED1i c\u01A1 s\u1EDF d\u1EEF li\u1EC7u l\u01B0u tr\u1EEF: ${sanitizeRedisError(lastErr)}`
+  );
 }
 function isStoragePersistent() {
   return getRedis() !== null && lastRedisCallSucceeded;
@@ -11334,93 +11355,131 @@ function sendJson(res, status, data) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.end(JSON.stringify(data));
 }
-async function getQuestionBank() {
-  const res = await withRedis(async (redis) => {
-    let bank = await redis.get("exam:bank");
-    if (typeof bank === "string") {
-      try {
-        bank = JSON.parse(bank);
-      } catch {
-        bank = null;
-      }
-    }
-    if (Array.isArray(bank) && bank.length > 0) {
-      const existingIds = new Set(bank.map((q) => q.id));
-      const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
-      if (missing.length > 0) {
-        const merged = [...bank, ...missing];
-        await redis.set("exam:bank", merged);
-        return merged;
-      }
-      return bank;
-    }
-    return DEFAULT_QUESTION_BANK;
-  });
-  if (res.ok) return res.value;
-  return memoryBank.length > 0 ? memoryBank : DEFAULT_QUESTION_BANK;
-}
-async function getExamConfig() {
-  const res = await withRedis(async (redis) => {
-    let config = await redis.get("exam:config");
-    if (typeof config === "string") {
-      try {
-        config = JSON.parse(config);
-      } catch {
-        config = null;
-      }
-    }
-    if (config && config.title) return config;
-    return DEFAULT_EXAM_CONFIG;
-  });
-  if (res.ok) return res.value;
-  return memoryConfig;
-}
-async function getClasses() {
-  const res = await withRedis(async (redis) => {
-    let classes = await redis.get("exam:classes");
-    if (typeof classes === "string") {
-      try {
-        classes = JSON.parse(classes);
-      } catch {
-        classes = null;
-      }
-    }
-    if (classes === null || classes === void 0) {
-      await redis.set("exam:classes", DEFAULT_CLASSES);
-      return [...DEFAULT_CLASSES];
-    }
-    if (Array.isArray(classes)) {
-      return classes;
-    }
-    return [...DEFAULT_CLASSES];
-  });
-  if (res.ok) return res.value;
-  if (!memoryClassesInitialized) {
-    memoryClasses = [...DEFAULT_CLASSES];
-    memoryClassesInitialized = true;
+function sendApiError(res, err, fallbackMessage = "Internal Server Error") {
+  if (err instanceof StorageUnavailableError) {
+    res.setHeader("X-Storage-Persistent", "false");
+    return sendJson(res, 503, { error: err.message, code: "STORAGE_DOWN" });
   }
-  return memoryClasses;
+  return sendJson(res, 500, { error: err?.message || fallbackMessage });
 }
-var memorySessions = /* @__PURE__ */ new Map();
+function parseJsonValue(raw) {
+  if (raw === null || raw === void 0) return null;
+  if (typeof raw === "string") {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+  if (typeof raw === "object") {
+    return raw;
+  }
+  return null;
+}
+function getAttemptKey(attemptId) {
+  return `exam:attempt:${attemptId}`;
+}
+async function saveExamAttempt(attempt) {
+  const { pdf_url: _omitPdfUrl, ...safeConfig } = attempt.config;
+  const payload = {
+    ...attempt,
+    config: safeConfig
+  };
+  await strictRedis(async (redis) => {
+    await redis.set(getAttemptKey(attempt.attemptId), payload, { ex: ATTEMPT_TTL_SECONDS });
+  });
+}
+async function getExamAttemptStrict(attemptId) {
+  return strictRedis(async (redis) => {
+    const raw = await redis.get(getAttemptKey(attemptId));
+    const parsed = parseJsonValue(raw);
+    return parsed && parsed.attemptId ? parsed : null;
+  });
+}
+async function readBankFromRedis(redis) {
+  let bank = await redis.get("exam:bank");
+  if (typeof bank === "string") {
+    try {
+      bank = JSON.parse(bank);
+    } catch {
+      bank = null;
+    }
+  }
+  if (Array.isArray(bank) && bank.length > 0) {
+    const existingIds = new Set(bank.map((q) => q.id));
+    const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
+    if (missing.length > 0) {
+      const merged = [...bank, ...missing];
+      await redis.set("exam:bank", merged);
+      return merged;
+    }
+    return bank;
+  }
+  return DEFAULT_QUESTION_BANK;
+}
+async function getQuestionBankStrict() {
+  const bank = await strictRedis(readBankFromRedis);
+  memoryBank = bank;
+  return bank;
+}
+async function readConfigFromRedis(redis) {
+  let config = await redis.get("exam:config");
+  if (typeof config === "string") {
+    try {
+      config = JSON.parse(config);
+    } catch {
+      config = null;
+    }
+  }
+  if (config && config.title) return config;
+  return DEFAULT_EXAM_CONFIG;
+}
+async function getExamConfigStrict() {
+  const config = await strictRedis(readConfigFromRedis);
+  memoryConfig = config;
+  return config;
+}
+async function readClassesFromRedis(redis) {
+  let classes = await redis.get("exam:classes");
+  if (typeof classes === "string") {
+    try {
+      classes = JSON.parse(classes);
+    } catch {
+      classes = null;
+    }
+  }
+  if (classes === null || classes === void 0) {
+    await redis.set("exam:classes", DEFAULT_CLASSES);
+    return [...DEFAULT_CLASSES];
+  }
+  if (Array.isArray(classes)) {
+    return classes;
+  }
+  return [...DEFAULT_CLASSES];
+}
+async function getClassesStrict() {
+  const classes = await strictRedis(readClassesFromRedis);
+  memoryClasses = classes;
+  memoryClassesInitialized = true;
+  return classes;
+}
 function getSessionKey(studentClass, studentName) {
   return `exam:session:${studentClass.trim().toUpperCase()}:${studentName.trim().toUpperCase()}`;
 }
-async function getActiveStudentSession(studentClass, studentName) {
+async function getActiveStudentSessionStrict(studentClass, studentName) {
   const key = getSessionKey(studentClass, studentName);
-  const res = await withRedis(async (redis) => {
-    const session = await redis.get(key);
+  return strictRedis(async (redis) => {
+    const raw = await redis.get(key);
+    const session = parseJsonValue(raw);
     return session && session.attemptId ? session : null;
   });
-  if (res.ok && res.value) return res.value;
-  return memorySessions.get(key) || null;
 }
 async function saveActiveStudentSession(session) {
   const key = getSessionKey(session.studentClass, session.studentName);
   const ttl = Math.max(300, (session.durationSeconds || 900) + 600);
-  await withRedis(async (redis) => {
+  await strictRedis(async (redis) => {
     await redis.set(key, session, { ex: ttl });
   });
-  memorySessions.set(key, session);
 }
 
 // src/utils/questionClassification.ts
@@ -11635,24 +11694,21 @@ async function handler(req, res) {
   }
   try {
     const body = await parseJsonBody(req);
-    const { student_name, student_class, pin, forceNew, class_override } = body;
+    const { student_name, student_class, pin, forceNew } = body;
     if (!student_name?.trim() || !student_class?.trim()) {
       return sendJson(res, 400, { error: "Vui l\xF2ng cung c\u1EA5p H\u1ECD t\xEAn v\xE0 M\xE3 l\u1EDBp h\u1ECDc" });
     }
     const normClass = student_class.trim().toUpperCase();
     const normName = student_name.trim();
     const [classes, config, bank] = await Promise.all([
-      getClasses(),
-      getExamConfig(),
-      getQuestionBank()
+      getClassesStrict(),
+      getExamConfigStrict(),
+      getQuestionBankStrict()
     ]);
     const persistent = isStoragePersistent();
     res.setHeader("X-Storage-Persistent", String(persistent));
-    let matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
-    if (!matchedClass && !persistent && class_override && typeof class_override === "object" && String(class_override.code || "").trim().toUpperCase() === normClass) {
-      matchedClass = class_override;
-    }
-    if (classes.length > 0 || matchedClass) {
+    const matchedClass = classes.find((c) => c.code.trim().toUpperCase() === normClass);
+    if (classes.length > 0) {
       if (!matchedClass) {
         return sendJson(res, 404, {
           error: `M\xE3 l\u1EDBp "${student_class}" kh\xF4ng t\u1ED3n t\u1EA1i tr\xEAn h\u1EC7 th\u1ED1ng! Vui l\xF2ng nh\u1EADp \u0111\xFAng m\xE3 l\u1EDBp \u0111\xE3 \u0111\u01B0\u1EE3c gi\xE1o vi\xEAn t\u1EA1o.`,
@@ -11691,12 +11747,30 @@ async function handler(req, res) {
       total_questions_to_pick: effectiveTotal,
       distribution: effectiveDist || config.distribution
     };
+    const examId = matchedClass?.id || config.exam_id || "exam_default";
+    const examTitle = matchedClass?.examTitle || effectiveConfig.title || config.title;
     const expectedQCount = effectiveConfig.exam_mode === "pdf" ? effectiveConfig.pdf_total_questions || (effectiveConfig.pdf_answer_key ? Object.keys(effectiveConfig.pdf_answer_key).length : 40) : effectiveTotal;
     if (!forceNew) {
-      const existingSession = await getActiveStudentSession(normClass, normName);
+      const existingSession = await getActiveStudentSessionStrict(normClass, normName);
       if (existingSession) {
         const elapsedSec = Math.floor((Date.now() - new Date(existingSession.startTime).getTime()) / 1e3);
         if (elapsedSec < existingSession.durationSeconds + 300 && existingSession.totalQuestions === expectedQCount) {
+          const existingAttempt = await getExamAttemptStrict(existingSession.attemptId);
+          if (!existingAttempt) {
+            const questionIds2 = Array.isArray(existingSession.sanitizedQuestions) ? existingSession.sanitizedQuestions.map((q) => String(q.id)) : [];
+            await saveExamAttempt({
+              attemptId: existingSession.attemptId,
+              studentName: existingSession.studentName,
+              studentClass: existingSession.studentClass,
+              assignedCode: existingSession.assignedCode,
+              questionIds: questionIds2,
+              config: effectiveConfig,
+              examId,
+              examTitle,
+              startTime: existingSession.startTime,
+              durationSeconds: existingSession.durationSeconds
+            });
+          }
           const remainingSeconds = Math.max(10, existingSession.durationSeconds - elapsedSec);
           return sendJson(res, 200, {
             attemptId: existingSession.attemptId,
@@ -11706,6 +11780,7 @@ async function handler(req, res) {
             remainingSeconds,
             startTime: existingSession.startTime,
             isReconnected: true,
+            persistent,
             classInfo: matchedClass ? {
               code: matchedClass.code,
               name: matchedClass.name,
@@ -11722,6 +11797,7 @@ async function handler(req, res) {
     let assignedCode = "101";
     let seed = 2026;
     let sanitizedQuestions = [];
+    let questionIds = [];
     if (effectiveConfig.exam_mode === "pdf") {
       const totalQ = expectedQCount;
       assignedCode = String(100 + Math.floor(Math.random() * 15));
@@ -11737,13 +11813,27 @@ async function handler(req, res) {
           { id: "D", text: "D" }
         ]
       }));
+      questionIds = sanitizedQuestions.map((q) => q.id);
     } else {
       const variants = generateAllExamVariants(bank, effectiveConfig);
       const pickedVariant = variants[Math.floor(Math.random() * variants.length)];
       assignedCode = pickedVariant.assignedCode;
       sanitizedQuestions = pickedVariant.sanitizedQuestions;
       seed = pickedVariant.seed;
+      questionIds = pickedVariant.pickedOriginalQuestions.map((q) => q.id);
     }
+    await saveExamAttempt({
+      attemptId,
+      studentName: normName,
+      studentClass: normClass,
+      assignedCode,
+      questionIds,
+      config: effectiveConfig,
+      examId,
+      examTitle,
+      startTime,
+      durationSeconds
+    });
     await saveActiveStudentSession({
       attemptId,
       studentName: normName,
@@ -11763,7 +11853,7 @@ async function handler(req, res) {
       remainingSeconds: durationSeconds,
       startTime,
       isReconnected: false,
-      persistent,
+      persistent: true,
       classInfo: matchedClass ? {
         code: matchedClass.code,
         name: matchedClass.name,
@@ -11773,7 +11863,7 @@ async function handler(req, res) {
     });
   } catch (err) {
     console.error("Error starting exam on Vercel Function:", err);
-    return sendJson(res, 500, { error: "L\u1ED7i m\xE1y ch\u1EE7 khi b\u1EAFt \u0111\u1EA7u b\xE0i thi: " + (err?.message || err) });
+    return sendApiError(res, err, "L\u1ED7i m\xE1y ch\u1EE7 khi b\u1EAFt \u0111\u1EA7u b\xE0i thi");
   }
 }
 export {

@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import { getTeachers, getExamConfig, parseJsonBody, sendJson, handleCors } from '../_storage';
+import { signTeacherToken } from '../_auth';
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (handleCors(req, res)) return;
@@ -24,23 +25,25 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     // Legacy password-only login
     if (!cleanUser) {
       const match =
-        teachers.find((t) => t.password.trim() === cleanPass) ||
+        teachers.find((t) => (t.password || '').trim() === cleanPass) ||
         (cleanPass === (config.teacher_password || 'admin2026').trim() ? teachers[0] : null);
       if (match) {
         const { password: _, ...safe } = match;
-        return sendJson(res, 200, { success: true, teacher: safe });
+        const token = signTeacherToken({ id: safe.id, role: safe.role });
+        return sendJson(res, 200, { success: true, teacher: safe, token });
       }
       return sendJson(res, 401, { success: false, error: 'Mật khẩu giáo viên không chính xác!' });
     }
 
     // Match username & password
     const found = teachers.find(
-      (t) => t.username.toLowerCase() === cleanUser && t.password.trim() === cleanPass
+      (t) => t.username.toLowerCase() === cleanUser && (t.password || '').trim() === cleanPass
     );
 
     if (found) {
       const { password: _, ...safe } = found;
-      return sendJson(res, 200, { success: true, teacher: safe });
+      const token = signTeacherToken({ id: safe.id, role: safe.role });
+      return sendJson(res, 200, { success: true, teacher: safe, token });
     }
 
     // Admin fallback
@@ -49,11 +52,12 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         id: 'tc_admin',
         username: 'admin',
         fullName: 'Quản Trị Viên (Admin Trường)',
-        role: 'admin',
+        role: 'admin' as const,
         subject: 'Tất cả'
       };
       const { password: _, ...safe } = adminTeacher as any;
-      return sendJson(res, 200, { success: true, teacher: safe });
+      const token = signTeacherToken({ id: safe.id || 'tc_admin', role: safe.role === 'admin' ? 'admin' : 'teacher' });
+      return sendJson(res, 200, { success: true, teacher: safe, token });
     }
 
     return sendJson(res, 401, {

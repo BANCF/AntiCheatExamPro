@@ -3,7 +3,7 @@ import path from 'path';
 import { Question, ExamConfig, SubmissionRecord, ViolationLog, StudentAnswers, TeacherAccount, ClassRoom } from '../src/types/exam';
 import { DEFAULT_QUESTION_BANK, DEFAULT_EXAM_CONFIG } from '../src/data/defaultQuestionBank';
 import { DEFAULT_CLASSES, DEFAULT_TEACHERS } from '../src/data/defaultClasses';
-import { generateAllExamVariants, generateStudentExam, calculateExamScore } from '../src/utils/randomEngine';
+import { generateAllExamVariants, calculateExamScore } from '../src/utils/randomEngine';
 
 export { DEFAULT_CLASSES, DEFAULT_TEACHERS };
 
@@ -25,6 +25,10 @@ export interface ActiveStudentState {
   status: 'IN_PROGRESS' | 'SUBMITTED' | 'FORCE_SUBMITTED' | 'DISCONNECTED';
   lastPing: number;
   pickedOriginalQuestions: Question[];
+  questionIds?: string[];
+  effectiveConfig?: ExamConfig;
+  examId?: string;
+  examTitle?: string;
 }
 
 const DATA_DIR = path.resolve(process.cwd(), 'server_data');
@@ -84,22 +88,69 @@ class ServerStore {
     }
   }
 
-  public persist() {
+  /**
+   * Atomic write of db.json (write to temp file in same directory, then rename).
+   * Throws on failure so callers can return 503 STORAGE_DOWN.
+   */
+  public persistOrThrow(): void {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const data: StoredData = {
+      bank: this.bank,
+      config: this.config,
+      submissions: this.submissions,
+      teachers: this.teachers,
+      classes: this.classes
+    };
+    const tmpFile = path.join(
+      DATA_DIR,
+      `db.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`
+    );
     try {
-      if (!fs.existsSync(DATA_DIR)) {
-        fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), 'utf-8');
+      fs.renameSync(tmpFile, DATA_FILE);
+    } catch (err) {
+      try {
+        if (fs.existsSync(tmpFile)) {
+          fs.unlinkSync(tmpFile);
+        }
+      } catch {
+        // Ignore cleanup failure
       }
-      const data: StoredData = {
-        bank: this.bank,
-        config: this.config,
-        submissions: this.submissions,
-        teachers: this.teachers,
-        classes: this.classes
-      };
-      fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
+      throw err;
+    }
+  }
+
+  public persist(): boolean {
+    try {
+      this.persistOrThrow();
+      return true;
     } catch (err) {
       console.error('Failed to persist store:', err);
+      return false;
     }
+  }
+
+  private buildEffectiveConfig(matchedClass?: ClassRoom): ExamConfig {
+    const classCfg = matchedClass?.examConfig || {};
+    const effectiveTotal = classCfg.total_questions_to_pick ?? this.config.total_questions_to_pick ?? 10;
+
+    let effectiveDist = classCfg.distribution;
+    if (!effectiveDist && effectiveTotal) {
+      const tf = Math.max(0, Math.min(6, Math.round(effectiveTotal * 0.2)));
+      const sc = effectiveTotal - tf;
+      effectiveDist = { single_choice: sc, true_false: tf };
+    }
+
+    return {
+      ...this.config,
+      ...classCfg,
+      title: matchedClass?.examTitle || this.config.title,
+      duration_minutes: classCfg.duration_minutes || this.config.duration_minutes,
+      total_questions_to_pick: effectiveTotal,
+      distribution: effectiveDist || this.config.distribution
+    };
   }
 
   public getOrCreateStudentExam(
@@ -152,6 +203,7 @@ class ServerStore {
           return {
             attemptId: student.attemptId,
             assignedCode: student.assignedCode,
+            seed: student.seed,
             sanitizedQuestions,
             durationSeconds: student.durationSeconds,
             remainingSeconds,
@@ -176,24 +228,10 @@ class ServerStore {
   }
 
   public startStudentExam(studentName: string, studentClass: string, classOverride?: ClassRoom) {
-    const classCfg = classOverride?.examConfig || {};
-    const effectiveTotal = classCfg.total_questions_to_pick ?? this.config.total_questions_to_pick ?? 10;
-    
-    let effectiveDist = classCfg.distribution;
-    if (!effectiveDist && effectiveTotal) {
-      const tf = Math.max(0, Math.min(6, Math.round(effectiveTotal * 0.2)));
-      const sc = effectiveTotal - tf;
-      effectiveDist = { single_choice: sc, true_false: tf };
-    }
-
-    const effectiveConfig: ExamConfig = {
-      ...this.config,
-      ...classCfg,
-      title: classOverride?.examTitle || this.config.title,
-      duration_minutes: classCfg.duration_minutes || this.config.duration_minutes,
-      total_questions_to_pick: effectiveTotal,
-      distribution: effectiveDist || this.config.distribution
-    };
+    const effectiveConfig = this.buildEffectiveConfig(classOverride);
+    const { pdf_url: _omitPdfUrl, ...attemptConfig } = effectiveConfig;
+    const examId = classOverride?.id || this.config.exam_id || 'exam_default';
+    const examTitle = classOverride?.examTitle || effectiveConfig.title || this.config.title;
 
     if (effectiveConfig.exam_mode === 'pdf') {
       const totalQ = effectiveConfig.pdf_total_questions || (effectiveConfig.pdf_answer_key ? Object.keys(effectiveConfig.pdf_answer_key).length : 40);
@@ -214,6 +252,7 @@ class ServerStore {
       const attemptId = `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       const durationSeconds = effectiveConfig.duration_minutes * 60;
       const startTime = new Date().toISOString();
+      const questionIds = sanitizedQuestions.map((q) => q.id);
 
       const studentState: ActiveStudentState = {
         attemptId,
@@ -231,7 +270,11 @@ class ServerStore {
         violationsLog: [],
         status: 'IN_PROGRESS',
         lastPing: Date.now(),
-        pickedOriginalQuestions: sanitizedQuestions
+        pickedOriginalQuestions: sanitizedQuestions,
+        questionIds,
+        effectiveConfig: attemptConfig as ExamConfig,
+        examId,
+        examTitle
       };
 
       this.activeStudents.set(attemptId, studentState);
@@ -239,6 +282,7 @@ class ServerStore {
       return {
         attemptId,
         assignedCode,
+        seed: 2026,
         sanitizedQuestions,
         durationSeconds,
         remainingSeconds: durationSeconds,
@@ -254,6 +298,7 @@ class ServerStore {
     const attemptId = `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const durationSeconds = effectiveConfig.duration_minutes * 60;
     const startTime = new Date().toISOString();
+    const questionIds = pickedOriginalQuestions.map((q) => q.id);
 
     const studentState: ActiveStudentState = {
       attemptId,
@@ -271,7 +316,11 @@ class ServerStore {
       violationsLog: [],
       status: 'IN_PROGRESS',
       lastPing: Date.now(),
-      pickedOriginalQuestions
+      pickedOriginalQuestions,
+      questionIds,
+      effectiveConfig: attemptConfig as ExamConfig,
+      examId,
+      examTitle
     };
 
     this.activeStudents.set(attemptId, studentState);
@@ -279,6 +328,7 @@ class ServerStore {
     return {
       attemptId,
       assignedCode,
+      seed,
       sanitizedQuestions,
       durationSeconds,
       remainingSeconds: durationSeconds,
@@ -288,24 +338,31 @@ class ServerStore {
   }
 
   public deleteSubmission(idOrAttempt: string): boolean {
-    const prevCount = this.submissions.length;
-    this.submissions = this.submissions.filter(
-      (s) => s.submission_id !== idOrAttempt && (s as any).attempt_id !== idOrAttempt
+    const prevSubmissions = this.submissions;
+    const nextSubmissions = this.submissions.filter(
+      (s) => s.submission_id !== idOrAttempt && s.attempt_id !== idOrAttempt
     );
-    if (this.submissions.length !== prevCount) {
-      this.persist();
+    if (nextSubmissions.length !== prevSubmissions.length) {
+      this.submissions = nextSubmissions;
+      try {
+        this.persistOrThrow();
+      } catch (err) {
+        this.submissions = prevSubmissions;
+        throw err;
+      }
       return true;
     }
     return false;
   }
 
   public deduplicateSubmissions(): number {
-    const initialCount = this.submissions.length;
+    const prevSubmissions = this.submissions;
+    const initialCount = prevSubmissions.length;
     const seen = new Set<string>();
     const unique: SubmissionRecord[] = [];
 
     // Sort by submit_time desc so the latest valid submission is kept
-    const sorted = [...this.submissions].sort(
+    const sorted = [...prevSubmissions].sort(
       (a, b) => new Date(b.submit_time).getTime() - new Date(a.submit_time).getTime()
     );
 
@@ -318,10 +375,22 @@ class ServerStore {
     }
 
     this.submissions = unique;
-    this.persist();
+    try {
+      this.persistOrThrow();
+    } catch (err) {
+      this.submissions = prevSubmissions;
+      throw err;
+    }
     return initialCount - unique.length;
   }
 
+  /**
+   * Server-side grading (A3 + A8):
+   * - Idempotent by attempt_id (submission_id = 'sub_' + attemptId); first submission wins
+   * - NEVER trusts client score
+   * - NEVER merges two different students with the same name
+   * - Atomic db.json persistence; throws on disk failure so handler returns 503
+   */
   public submitStudentExam(params: {
     attemptId: string;
     studentName: string;
@@ -330,105 +399,99 @@ class ServerStore {
     answers: StudentAnswers;
     status: 'SUBMITTED' | 'FORCE_SUBMITTED';
     violationsLog: ViolationLog[];
-    submissionId?: string;
-    incomingRecord?: SubmissionRecord;
+    questionIds?: string[];
   }): SubmissionRecord {
-    const existing = this.activeStudents.get(params.attemptId);
-    const originalQuestions = existing ? existing.pickedOriginalQuestions : this.bank;
+    const attemptId = params.attemptId.trim();
+    const targetId = `sub_${attemptId}`;
 
-    const matchedClass = this.classes.find(
-      (c) => c.code.trim().toUpperCase() === params.studentClass.trim().toUpperCase()
+    // Idempotent check: first submission wins
+    const alreadySaved = this.submissions.find(
+      (s) => s.submission_id === targetId || s.attempt_id === attemptId
     );
-
-    const effectiveConfig: ExamConfig = matchedClass?.examConfig
-      ? {
-          ...this.config,
-          ...matchedClass.examConfig,
-          title: matchedClass.examTitle || this.config.title,
-          duration_minutes: matchedClass.examConfig.duration_minutes || this.config.duration_minutes
-        }
-      : {
-          ...this.config,
-          title: matchedClass?.examTitle || this.config.title
-        };
-
-    const examId = matchedClass?.id || this.config.exam_id;
-    const examTitle = matchedClass?.examTitle || this.config.title;
-
-    let calculatedScore = 0;
-    let earnedPoints = 0;
-    let totalPossiblePoints = 0;
-    let correctAnswersCount = 0;
-    let perQuestionScores: Record<string, number> = {};
-    let perQuestionMaxPoints: Record<string, number> = {};
-
-    if (params.incomingRecord && typeof params.incomingRecord.calculated_score === 'number' && effectiveConfig.exam_mode !== 'pdf') {
-      calculatedScore = params.incomingRecord.calculated_score;
-      earnedPoints = params.incomingRecord.correct_points_earned ?? calculatedScore;
-      totalPossiblePoints = params.incomingRecord.max_possible_points ?? (effectiveConfig.total_questions_to_pick || originalQuestions.length);
-      correctAnswersCount = params.incomingRecord.correct_answers_count ?? 0;
-      perQuestionScores = params.incomingRecord.per_question_scores ?? {};
-      perQuestionMaxPoints = params.incomingRecord.per_question_max_points ?? {};
-    } else {
-      const res = calculateExamScore(params.answers, originalQuestions, effectiveConfig);
-      calculatedScore = res.calculatedScore;
-      earnedPoints = res.earnedPoints;
-      totalPossiblePoints = res.totalPossiblePoints;
-      correctAnswersCount = res.correctAnswersCount;
-      perQuestionScores = res.perQuestionScores;
-      perQuestionMaxPoints = res.perQuestionMaxPoints;
+    if (alreadySaved) {
+      return alreadySaved;
     }
 
+    const existing = this.activeStudents.get(attemptId);
     const submitTime = new Date().toISOString();
-    // Prefer client's existing submission ID or reuse duplicate attempt
-    const targetId =
-      params.submissionId ||
-      params.incomingRecord?.submission_id ||
-      `sub_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+
+    const targetStudentName = (existing?.studentName || params.studentName || 'Học sinh').trim();
+    const targetStudentClass = (existing?.studentClass || params.studentClass || 'Lớp').trim();
+    const targetAssignedCode = existing?.assignedCode || params.assignedCode || '101';
+
+    const matchedClass = this.classes.find(
+      (c) => c.code.trim().toUpperCase() === targetStudentClass.toUpperCase()
+    );
+
+    const effectiveConfig: ExamConfig = existing?.effectiveConfig
+      ? existing.effectiveConfig
+      : this.buildEffectiveConfig(matchedClass);
+
+    const examId = existing?.examId || matchedClass?.id || this.config.exam_id || 'exam_default';
+    const examTitle = existing?.examTitle || matchedClass?.examTitle || effectiveConfig.title || this.config.title;
+    const startTime = existing?.startTime || submitTime;
+
+    const bodyQuestionIds = Array.isArray(params.questionIds)
+      ? params.questionIds.map((id) => String(id)).filter(Boolean)
+      : [];
+    const questionIds =
+      existing?.questionIds && existing.questionIds.length > 0
+        ? existing.questionIds
+        : existing && existing.pickedOriginalQuestions.length > 0
+          ? existing.pickedOriginalQuestions.map((q) => q.id)
+          : bodyQuestionIds;
+
+    // Resolve original questions from bank using questionIds (handles server restart via body question_ids)
+    let questionsForGrading: Question[] = [];
+    if (effectiveConfig.exam_mode !== 'pdf') {
+      const bankMap = new Map(this.bank.map((q) => [q.id, q]));
+      const resolvedFromBank = questionIds
+        .map((id) => bankMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+
+      if (resolvedFromBank.length > 0) {
+        questionsForGrading = resolvedFromBank;
+      } else if (existing && existing.pickedOriginalQuestions.length > 0) {
+        questionsForGrading = existing.pickedOriginalQuestions;
+      } else {
+        questionsForGrading = this.bank;
+      }
+    }
+
+    const scoreRes = calculateExamScore(params.answers, questionsForGrading, effectiveConfig);
 
     const submission: SubmissionRecord = {
       submission_id: targetId,
+      attempt_id: attemptId,
+      ...(questionIds.length > 0 ? { question_ids: questionIds } : {}),
       exam_id: examId,
       exam_title: examTitle,
-      student_name: params.studentName.trim(),
-      student_class: params.studentClass.trim(),
-      assigned_code: params.assignedCode,
-      start_time: existing ? existing.startTime : submitTime,
+      student_name: targetStudentName,
+      student_class: targetStudentClass,
+      assigned_code: targetAssignedCode,
+      start_time: startTime,
       submit_time: submitTime,
       status: params.status,
       violation_count: params.violationsLog.length,
       violations_log: params.violationsLog,
       student_answers: params.answers,
-      calculated_score: calculatedScore,
-      total_questions: params.incomingRecord?.total_questions ?? (effectiveConfig.exam_mode === 'pdf' ? totalPossiblePoints : (effectiveConfig.total_questions_to_pick || originalQuestions.length)),
-      correct_points_earned: earnedPoints,
-      max_possible_points: params.incomingRecord?.max_possible_points ?? totalPossiblePoints,
-      correct_answers_count: correctAnswersCount,
-      per_question_scores: perQuestionScores,
-      per_question_max_points: perQuestionMaxPoints
+      calculated_score: scoreRes.calculatedScore,
+      total_questions: scoreRes.totalQuestions,
+      correct_points_earned: scoreRes.earnedPoints,
+      max_possible_points: scoreRes.totalPossiblePoints,
+      correct_answers_count: scoreRes.correctAnswersCount,
+      per_question_scores: scoreRes.perQuestionScores,
+      per_question_max_points: scoreRes.perQuestionMaxPoints
     };
 
-    // Deduplicate: replace any existing record with same submission_id or same student + class + assigned_code
-    const normName = params.studentName.trim().toLowerCase();
-    const normClass = params.studentClass.trim().toLowerCase();
-
-    this.submissions = [
-      submission,
-      ...this.submissions.filter((s) => {
-        if (s.submission_id === targetId) return false;
-        if (
-          s.student_name.trim().toLowerCase() === normName &&
-          s.student_class.trim().toLowerCase() === normClass &&
-          s.assigned_code === params.assignedCode &&
-          (s.exam_id === examId || !s.exam_id)
-        ) {
-          return false;
-        }
-        return true;
-      })
-    ];
-
-    this.persist();
+    const prevSubmissions = this.submissions;
+    this.submissions = [submission, ...prevSubmissions];
+    try {
+      this.persistOrThrow();
+    } catch (err) {
+      this.submissions = prevSubmissions;
+      throw err;
+    }
 
     if (existing) {
       existing.status = params.status;

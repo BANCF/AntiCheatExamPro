@@ -274,11 +274,12 @@ export function calculateExamScore(
     let totalQ = 40;
     let totalPoints = 10.0;
 
-    if (configOrKey && 'pdf_answer_key' in configOrKey && configOrKey.pdf_answer_key) {
-      answerKey = (typeof configOrKey.pdf_answer_key === 'object' ? configOrKey.pdf_answer_key : {}) as Record<string, string>;
-      totalQ = Number(configOrKey.pdf_total_questions) || Object.keys(answerKey).length || originalQuestions.length || 40;
-      totalPoints = Number(configOrKey.pdf_total_points) || 10.0;
-    } else if (configOrKey && !('exam_mode' in configOrKey)) {
+    if (configOrKey && !isRawKeyMap) {
+      const pdfCfg = configOrKey as Partial<ExamConfig>;
+      answerKey = (pdfCfg.pdf_answer_key && typeof pdfCfg.pdf_answer_key === 'object' ? pdfCfg.pdf_answer_key : {}) as Record<string, string>;
+      totalQ = Number(pdfCfg.pdf_total_questions) || Object.keys(answerKey).length || originalQuestions.length || 40;
+      totalPoints = Number(pdfCfg.pdf_total_points) || 10.0;
+    } else if (configOrKey && isRawKeyMap) {
       answerKey = configOrKey as Record<string, string>;
       totalQ = Object.keys(answerKey).length || originalQuestions.length || 40;
       totalPoints = 10.0;
@@ -323,16 +324,18 @@ export function calculateExamScore(
   // --- BANK EXAM MODE: PHÂN BỔ ĐIỂM THEO TỪNG PHẦN ---
   const config = (configOrKey && typeof configOrKey === 'object' && !isRawKeyMap ? configOrKey : {}) as Partial<ExamConfig>;
 
-  // Defensive filtering: If originalQuestions was accidentally passed full bank (e.g. 105 items),
-  // filter down to only the questions that belong to this student's exam
+  // Defensive filtering: ONLY filter if originalQuestions has MORE items than total_questions_to_pick
+  // (e.g. full bank was accidentally passed instead of the student's picked exam questions).
+  // When originalQuestions.length <= total_questions_to_pick (or total_questions_to_pick is not set),
+  // NEVER filter: unanswered questions score 0 and MUST remain in the denominator.
   let questionsToScore = originalQuestions;
   const answeredKeys = Object.keys(studentAnswers);
   const expectedTotalQuestions = Number(config.total_questions_to_pick) || 0;
 
-  if (answeredKeys.length > 0 && originalQuestions.length > answeredKeys.length) {
-    const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
-    if (matchedOnly.length > 0) {
-      if (expectedTotalQuestions > 0 && expectedTotalQuestions < originalQuestions.length) {
+  if (expectedTotalQuestions > 0 && originalQuestions.length > expectedTotalQuestions) {
+    if (answeredKeys.length > 0) {
+      const matchedOnly = originalQuestions.filter((q) => q.id in studentAnswers);
+      if (matchedOnly.length > 0) {
         if (matchedOnly.length >= expectedTotalQuestions) {
           questionsToScore = matchedOnly.slice(0, expectedTotalQuestions);
         } else {
@@ -340,9 +343,11 @@ export function calculateExamScore(
           const remainingPool = originalQuestions.filter((q) => !matchedIds.has(q.id));
           questionsToScore = [...matchedOnly, ...remainingPool.slice(0, expectedTotalQuestions - matchedOnly.length)];
         }
-      } else if (originalQuestions.length > 30 && matchedOnly.length <= 40) {
-        questionsToScore = matchedOnly;
+      } else {
+        questionsToScore = originalQuestions.slice(0, expectedTotalQuestions);
       }
+    } else {
+      questionsToScore = originalQuestions.slice(0, expectedTotalQuestions);
     }
   }
 

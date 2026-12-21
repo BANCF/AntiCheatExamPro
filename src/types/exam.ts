@@ -66,6 +66,7 @@ export interface ClassRoom {
   subject: string; // Môn học, ví dụ: "Tin học"
   teacherName?: string;
   pinCode: string; // Mã PIN bảo mật riêng cho bài thi của lớp này (VD: "2026", "1234")
+  hasPin?: boolean; // Có đặt mã PIN hay không (trả về khi không có token giáo viên)
   examTitle?: string; // Tên bài thi riêng cho lớp
   examConfig?: Partial<ExamConfig>; // Cấu hình riêng cho bài thi lớp này (thời gian, số câu, pdf...)
   isActive: boolean; // Trạng thái mở phòng thi (true: đang mở, false: đóng)
@@ -141,6 +142,8 @@ export type SubmissionStatus = 'SUBMITTED' | 'FORCE_SUBMITTED';
 
 export interface SubmissionRecord {
   submission_id: string;
+  attempt_id?: string;
+  question_ids?: string[];
   exam_id?: string;
   exam_title?: string;
   student_name: string;

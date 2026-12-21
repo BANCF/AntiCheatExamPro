@@ -1,43 +1,41 @@
-import { Question, ExamConfig, SubmissionRecord, ExamSessionState, ClassRoom, TeacherAccount } from '../types/exam';
-import { DEFAULT_QUESTION_BANK, DEFAULT_EXAM_CONFIG } from '../data/defaultQuestionBank';
-import { DEFAULT_CLASSES, DEFAULT_TEACHERS } from '../data/defaultClasses';
+import {
+  ExamConfig,
+  SubmissionRecord,
+  ExamSessionState,
+  ClassRoom,
+  TeacherAccount,
+  StudentAnswers,
+  SubmissionStatus,
+  ViolationLog
+} from '../types/exam';
+import { DEFAULT_EXAM_CONFIG } from '../data/defaultExamConfig';
 
 const STORAGE_KEYS = {
-  QUESTION_BANK: 'anticheat_exam_bank_v1',
   EXAM_CONFIG: 'anticheat_exam_config_v1',
   SUBMISSIONS: 'anticheat_exam_submissions_v1',
   ACTIVE_SESSION: 'anticheat_active_session_v1',
+  PENDING_SUBMISSIONS: 'anticheat_pending_submissions_v1',
   CLASSES: 'anticheat_classes_v1',
   TEACHERS: 'anticheat_teachers_v1'
 };
 
-export function getStoredQuestionBank(): Question[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.QUESTION_BANK);
-    if (!raw) return DEFAULT_QUESTION_BANK;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      const existingIds = new Set(parsed.map((q: Question) => q.id));
-      const missing = DEFAULT_QUESTION_BANK.filter((q) => !existingIds.has(q.id));
-      if (missing.length > 0) {
-        const merged = [...parsed, ...missing];
-        saveQuestionBank(merged);
-        return merged;
-      }
-      return parsed;
-    }
-    return DEFAULT_QUESTION_BANK;
-  } catch {
-    return DEFAULT_QUESTION_BANK;
-  }
-}
+const MAX_SESSION_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-export function saveQuestionBank(bank: Question[]): void {
-  try {
-    localStorage.setItem(STORAGE_KEYS.QUESTION_BANK, JSON.stringify(bank));
-  } catch (err) {
-    console.error('Failed to save question bank to localStorage:', err);
-  }
+export type StoredExamSession = ExamSessionState & {
+  deadline_ms?: number;
+};
+
+export interface PendingSubmissionPayload {
+  attempt_id: string;
+  student_name: string;
+  student_class: string;
+  assigned_code: string;
+  answers: StudentAnswers;
+  status: SubmissionStatus;
+  violations_log: ViolationLog[];
+  question_ids: string[];
+  submit_time: string;
+  exam_title?: string;
 }
 
 export function getStoredExamConfig(): ExamConfig {
@@ -62,7 +60,8 @@ export function getStoredSubmissions(): SubmissionRecord[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }
@@ -78,21 +77,25 @@ export function saveSubmissions(submissions: SubmissionRecord[]): void {
 
 export function addSubmission(submission: SubmissionRecord): SubmissionRecord[] {
   const current = getStoredSubmissions();
-  // Filter out any duplicate submission id
   const updated = [submission, ...current.filter((s) => s.submission_id !== submission.submission_id)];
   saveSubmissions(updated);
   return updated;
 }
 
-export function getStoredActiveSession(): ExamSessionState | null {
+export function getStoredActiveSession(): StoredExamSession | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
     if (!raw) return null;
-    const session = JSON.parse(raw) as ExamSessionState;
-    // Check if session has expired
-    const elapsed = Math.floor((Date.now() - new Date(session.start_time).getTime()) / 1000);
-    if (elapsed > session.duration_seconds + 300) {
-      // Expired by more than 5 minutes
+    const session = JSON.parse(raw) as StoredExamSession;
+    const startMs = new Date(session.start_time).getTime();
+    const referenceMs = Number.isFinite(startMs)
+      ? startMs
+      : typeof session.deadline_ms === 'number'
+        ? session.deadline_ms - (session.duration_seconds || 0) * 1000
+        : NaN;
+
+    // Only discard sessions older than 24h; expired-but-recent sessions must be auto-submitted
+    if (Number.isFinite(referenceMs) && Date.now() - referenceMs > MAX_SESSION_AGE_MS) {
       clearActiveSession();
       return null;
     }
@@ -102,11 +105,23 @@ export function getStoredActiveSession(): ExamSessionState | null {
   }
 }
 
-export function saveActiveSession(session: ExamSessionState): void {
+export function saveActiveSession(session: StoredExamSession): void {
   try {
     localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(session));
   } catch (err) {
-    console.error('Failed to save active session:', err);
+    console.error('Failed to save active session, retrying without inline pdf_url:', err);
+    if (session.effective_config?.pdf_url) {
+      try {
+        const { pdf_url: _drop, ...restConfig } = session.effective_config;
+        const strippedSession: StoredExamSession = {
+          ...session,
+          effective_config: restConfig as ExamConfig
+        };
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(strippedSession));
+      } catch (retryErr) {
+        console.error('Retry save active session without pdf_url also failed:', retryErr);
+      }
+    }
   }
 }
 
@@ -118,18 +133,59 @@ export function clearActiveSession(): void {
   }
 }
 
+export function getPendingSubmissions(): Record<string, PendingSubmissionPayload> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.PENDING_SUBMISSIONS);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, PendingSubmissionPayload>;
+    }
+    return {};
+  } catch {
+    return {};
+  }
+}
+
+export function getPendingSubmission(attemptId: string): PendingSubmissionPayload | null {
+  const all = getPendingSubmissions();
+  return all[attemptId] || null;
+}
+
+export function savePendingSubmission(payload: PendingSubmissionPayload): void {
+  try {
+    const all = getPendingSubmissions();
+    all[payload.attempt_id] = payload;
+    localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSIONS, JSON.stringify(all));
+  } catch (err) {
+    console.error('Failed to save pending submission to localStorage:', err);
+  }
+}
+
+export function removePendingSubmission(attemptId: string): void {
+  try {
+    const all = getPendingSubmissions();
+    if (attemptId in all) {
+      delete all[attemptId];
+      if (Object.keys(all).length === 0) {
+        localStorage.removeItem(STORAGE_KEYS.PENDING_SUBMISSIONS);
+      } else {
+        localStorage.setItem(STORAGE_KEYS.PENDING_SUBMISSIONS, JSON.stringify(all));
+      }
+    }
+  } catch (err) {
+    console.error('Failed to remove pending submission from localStorage:', err);
+  }
+}
+
 export function getStoredClasses(): ClassRoom[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.CLASSES);
-    if (raw === null) return DEFAULT_CLASSES;
+    if (raw === null) return [];
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      // Respect user deletions and additions — NEVER resurrect deleted default classes
-      return parsed;
-    }
-    return DEFAULT_CLASSES;
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return DEFAULT_CLASSES;
+    return [];
   }
 }
 
@@ -156,11 +212,11 @@ export function saveStoredClasses(classes: ClassRoom[]): void {
 export function getStoredTeachers(): TeacherAccount[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.TEACHERS);
-    if (!raw) return DEFAULT_TEACHERS;
+    if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_TEACHERS;
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return DEFAULT_TEACHERS;
+    return [];
   }
 }
 
@@ -171,4 +227,3 @@ export function saveStoredTeachers(teachers: TeacherAccount[]): void {
     console.error('Failed to save teachers to localStorage:', err);
   }
 }
-

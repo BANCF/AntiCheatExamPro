@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { SubmissionRecord, Question, ClassRoom, ExamConfig } from '../../types/exam';
 import { exportGradebookToExcel } from '../../utils/excelHelper';
-import { fetchSubmissionsApi } from '../../services/api';
+import { fetchSubmissionsApi, saveSubmissionRecordApi } from '../../services/api';
 import { getStoredSubmissions, saveSubmissions, getStoredExamConfig } from '../../utils/storage';
 import { calculateExamScore } from '../../utils/randomEngine';
 import { getSocket } from '../../services/socket';
@@ -302,6 +302,21 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
     );
   }, [submissions]);
 
+  // Helper: pick exact questions for a submission if question_ids is recorded (B9)
+  const getQuestionsForSubmission = (sub: SubmissionRecord, isPdf: boolean): Question[] => {
+    const subQuestionIds = (sub as SubmissionRecord & { question_ids?: string[] }).question_ids;
+    if (!isPdf && Array.isArray(subQuestionIds) && subQuestionIds.length > 0) {
+      const bankMap = new Map(bank.map((q) => [q.id, q]));
+      const matched = subQuestionIds
+        .map((id) => bankMap.get(id))
+        .filter((q): q is Question => Boolean(q));
+      if (matched.length > 0) {
+        return matched;
+      }
+    }
+    return bank;
+  };
+
   // Recalculate grades for all submissions using updated calculation logic
   const handleRecalculateAllSubmissions = async () => {
     if (submissions.length === 0) return;
@@ -315,7 +330,13 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
         (c) => c.code.trim().toUpperCase() === sub.student_class.trim().toUpperCase()
       );
       const classCfg = matchedClass?.examConfig || {};
-      const effectiveTotal = classCfg.total_questions_to_pick ?? (sub.total_questions || 40);
+      const isPdf = classCfg.exam_mode === 'pdf';
+      const questionsForSub = getQuestionsForSubmission(sub, isPdf);
+      const subQuestionIds = (sub as SubmissionRecord & { question_ids?: string[] }).question_ids;
+      const effectiveTotal =
+        !isPdf && Array.isArray(subQuestionIds) && subQuestionIds.length > 0
+          ? questionsForSub.length
+          : (classCfg.total_questions_to_pick ?? (sub.total_questions || 40));
 
       const effectiveConfig: ExamConfig = {
         ...globalConfig,
@@ -326,7 +347,7 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
         distribution: classCfg.distribution || globalConfig.distribution
       };
 
-      const scoreRes = calculateExamScore(sub.student_answers, bank, effectiveConfig);
+      const scoreRes = calculateExamScore(sub.student_answers, questionsForSub, effectiveConfig);
 
       return {
         ...sub,
@@ -343,21 +364,18 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
     setSubmissions(recalculatedList);
     saveSubmissions(recalculatedList);
 
-    // Sync recalculated submissions to server in background
-    try {
-      await Promise.all(
-        recalculatedList.map((rec) =>
-          fetch('/api/submissions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(rec)
-          }).catch(() => null)
-        )
-      );
-    } catch {}
+    // Sync recalculated submissions to server via authenticated api.ts
+    const results = await Promise.all(
+      recalculatedList.map((rec) => saveSubmissionRecordApi(rec))
+    );
+    const failedCount = results.filter((r) => !r.ok).length;
 
     setIsRefreshing(false);
-    showToast(`✅ Đã chấm lại thành công ${recalculatedList.length} bài thi! Điểm số đã được khôi phục chính xác.`);
+    if (failedCount > 0) {
+      showToast(`⚠️ Đã chấm lại ${recalculatedList.length} bài nhưng ${failedCount} bài chưa lưu được lên máy chủ!`);
+    } else {
+      showToast(`✅ Đã chấm lại thành công ${recalculatedList.length} bài thi! Điểm số đã được khôi phục chính xác.`);
+    }
   };
 
   // Helper to resolve question details for modal
@@ -382,7 +400,13 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
     );
     const globalConfig = getStoredExamConfig();
     const classCfg = matchedClass?.examConfig || {};
-    const effectiveTotal = classCfg.total_questions_to_pick ?? (selectedSubmission.total_questions || 40);
+    const isPdf = classCfg.exam_mode === 'pdf';
+    const questionsForSub = getQuestionsForSubmission(selectedSubmission, isPdf);
+    const subQuestionIds = (selectedSubmission as SubmissionRecord & { question_ids?: string[] }).question_ids;
+    const effectiveTotal =
+      !isPdf && Array.isArray(subQuestionIds) && subQuestionIds.length > 0
+        ? questionsForSub.length
+        : (classCfg.total_questions_to_pick ?? (selectedSubmission.total_questions || 40));
     const effectiveConfig: ExamConfig = {
       ...globalConfig,
       ...classCfg,
@@ -391,7 +415,7 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
       total_questions_to_pick: effectiveTotal,
       distribution: classCfg.distribution || globalConfig.distribution
     };
-    const res = calculateExamScore(selectedSubmission.student_answers, bank, effectiveConfig);
+    const res = calculateExamScore(selectedSubmission.student_answers, questionsForSub, effectiveConfig);
     return {
       calculatedScore: res.calculatedScore,
       earnedPoints: res.earnedPoints,
@@ -1181,7 +1205,11 @@ export const GradebookTab: React.FC<GradebookTabProps> = ({
                   }
 
                   // 2. QUESTION BANK EXAM MODE: RENDER FULL QUESTION CARDS
-                  const studentAnswerKeys = Object.keys(selectedSubmission.student_answers || {});
+                  const recordedQuestionIds = (selectedSubmission as SubmissionRecord & { question_ids?: string[] }).question_ids;
+                  const studentAnswerKeys =
+                    Array.isArray(recordedQuestionIds) && recordedQuestionIds.length > 0
+                      ? recordedQuestionIds
+                      : Object.keys(selectedSubmission.student_answers || {});
                   if (studentAnswerKeys.length === 0) {
                     return (
                       <div className="p-8 text-center text-slate-400 text-xs">

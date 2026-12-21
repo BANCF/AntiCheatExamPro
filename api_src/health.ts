@@ -7,8 +7,12 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const health = await checkRedisHealth();
     let totalSubmissions = 0;
     if (health.connected) {
-      const submissions = await getSubmissions();
-      totalSubmissions = submissions.length;
+      try {
+        const submissions = await getSubmissions();
+        totalSubmissions = submissions.length;
+      } catch {
+        totalSubmissions = 0;
+      }
     }
 
     res.setHeader('X-Storage-Persistent', String(health.connected));
