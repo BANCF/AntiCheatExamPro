@@ -11538,6 +11538,105 @@ function getQuestionClassification(q) {
   return { grade, subject, term };
 }
 
+// src/utils/questionSimilarity.ts
+var FILLER_WORDS = /* @__PURE__ */ new Set([
+  "sau",
+  "\u0111\xE2y",
+  "n\xE0o",
+  "g\xEC",
+  "l\xE0",
+  "m\u1ED9t",
+  "c\xE1c",
+  "nh\u1EEFng",
+  "\u0111\u01B0\u1EE3c",
+  "c\u1EE7a",
+  "trong",
+  "em",
+  "c\xF3",
+  "th\u1EC3",
+  "\u0111\u1EC3",
+  "d\xF9ng",
+  "s\u1EED",
+  "d\u1EE5ng",
+  "khi",
+  "th\xEC",
+  "v\xE0",
+  "v\u1EDBi",
+  "cho",
+  "nh\u01B0",
+  "th\u01B0\u1EDDng",
+  "hi\u1EC7n",
+  "nay",
+  "h\xE3y",
+  "bao",
+  "g\u1ED3m",
+  "\u0111\xF3",
+  "n\xE0y",
+  "\u1EDF",
+  "tr\xEAn",
+  "th\u1EBF",
+  "ra",
+  "sao"
+]);
+var POLARITY_WORDS = ["kh\xF4ng", "sai", "ch\u01B0a"];
+var fingerprintCache = /* @__PURE__ */ new WeakMap();
+function normalizeQuestionText(text) {
+  return String(text ?? "").normalize("NFC").toLowerCase().replace(/^\s*(câu|cau)\s*\d+\s*[.:)-]?\s*/i, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function words(text) {
+  const n = normalizeQuestionText(text);
+  return n ? n.split(" ") : [];
+}
+function jaccard(a, b) {
+  if (a.size === 0 && b.size === 0) return 1;
+  let shared = 0;
+  for (const w of a) if (b.has(w)) shared++;
+  return shared / (a.size + b.size - shared);
+}
+function fingerprint(q) {
+  const cached = fingerprintCache.get(q);
+  if (cached) return cached;
+  const promptAll = words(q.prompt);
+  const parts = q.type === "single_choice" ? q.options : q.items;
+  const content = (Array.isArray(parts) ? parts : []).flatMap((p) => words(p?.text ?? ""));
+  const fp = {
+    type: q.type,
+    prompt: promptAll.join(" "),
+    promptWords: new Set(promptAll.filter((w) => !FILLER_WORDS.has(w))),
+    contentWords: new Set(content),
+    numbers: (promptAll.join(" ").match(/[a-z]*\d+[a-z\d]*/g) || []).sort().join(","),
+    polarity: POLARITY_WORDS.filter((w) => promptAll.includes(w)).join(","),
+    emphasis: (String(q.prompt ?? "").normalize("NFC").match(/[\p{L}]+/gu) || []).filter((w) => w.length >= 2 && w === w.toUpperCase() && w !== w.toLowerCase()).map((w) => w.toLowerCase()).sort().join(","),
+    paperTags: (Array.isArray(q.tags) ? q.tags : []).filter((t) => /^ma_de_/i.test(String(t)))
+  };
+  fingerprintCache.set(q, fp);
+  return fp;
+}
+function areDuplicateQuestions(a, b) {
+  if (a === b || a.id === b.id) return true;
+  const fa = fingerprint(a);
+  const fb = fingerprint(b);
+  if (fa.type !== fb.type) return false;
+  if (fa.numbers !== fb.numbers || fa.polarity !== fb.polarity) return false;
+  const contentSim = jaccard(fa.contentWords, fb.contentWords);
+  if (fa.paperTags.some((t) => fb.paperTags.includes(t))) {
+    return fa.prompt === fb.prompt && contentSim >= 0.99;
+  }
+  if (fa.emphasis && fb.emphasis && fa.emphasis !== fb.emphasis) return false;
+  if (fa.prompt === fb.prompt) {
+    return fa.promptWords.size >= 6 || contentSim >= 0.2;
+  }
+  const promptSim = jaccard(fa.promptWords, fb.promptWords);
+  return promptSim >= 0.35 && promptSim + contentSim >= 1;
+}
+function pickDistinctQuestions(questions) {
+  const kept = [];
+  for (const q of questions) {
+    if (!kept.some((k) => areDuplicateQuestions(k, q))) kept.push(q);
+  }
+  return kept;
+}
+
 // src/utils/randomEngine.ts
 function createPRNG(seed) {
   let s = Math.floor(seed);
@@ -11588,8 +11687,8 @@ function generateStudentExam(seedInput, bank, config, customAssignedCode) {
   }
   const singleChoicePool = pool.filter((q) => q.type === "single_choice");
   const trueFalsePool = pool.filter((q) => q.type === "true_false");
-  const shuffledSingle = shuffleArray(singleChoicePool, prng);
-  const shuffledTF = shuffleArray(trueFalsePool, prng);
+  const shuffledSingle = pickDistinctQuestions(shuffleArray(singleChoicePool, prng));
+  const shuffledTF = pickDistinctQuestions(shuffleArray(trueFalsePool, prng));
   let desiredTotal = Number(config.total_questions_to_pick) || 0;
   if (!desiredTotal) {
     if (config.distribution) {

@@ -11,6 +11,7 @@ import {
   SubmissionStatus
 } from '../types/exam';
 import { getQuestionClassification } from './questionClassification';
+import { pickDistinctQuestions } from './questionSimilarity';
 
 /**
  * Seedable Pseudo-Random Number Generator (Mulberry32)
@@ -95,9 +96,10 @@ export function generateStudentExam(
   const singleChoicePool = pool.filter((q) => q.type === 'single_choice');
   const trueFalsePool = pool.filter((q) => q.type === 'true_false');
 
-  // Shuffle pools
-  const shuffledSingle = shuffleArray(singleChoicePool, prng);
-  const shuffledTF = shuffleArray(trueFalsePool, prng);
+  // Shuffle pools, then keep one copy of each question: the same question often exists in several
+  // sources (đề cương, đề mẫu...) under different IDs and must not appear twice in one paper.
+  const shuffledSingle = pickDistinctQuestions(shuffleArray(singleChoicePool, prng));
+  const shuffledTF = pickDistinctQuestions(shuffleArray(trueFalsePool, prng));
 
   // Determine desired total questions to pick
   let desiredTotal = Number(config.total_questions_to_pick) || 0;
